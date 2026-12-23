@@ -1,0 +1,18 @@
+services:
+  security-lab:
+    build:
+      context: ../..
+      dockerfile: examples/security-lab/Dockerfile
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    volumes:
+      - results:/results
+    command: ["lab", "--mode", "replay"]
+volumes:
+  results:

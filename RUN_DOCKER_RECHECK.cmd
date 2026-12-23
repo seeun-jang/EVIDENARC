@@ -1,0 +1,38 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+set "ID=docker-check-%RANDOM%-%RANDOM%"
+set "CHECK=%CD%\artifacts\local\%ID%"
+if exist "%CHECK%" exit /b 1
+mkdir "%CHECK%"
+set "COMPOSE=examples/security-lab/compose.yaml"
+docker version > "%CHECK%\docker-version.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" config > "%CHECK%\compose-config.yaml" 2>&1
+if errorlevel 1 goto failed
+echo Building clean Linux image (package downloads required)...
+docker compose -f "%COMPOSE%" build --no-cache > "%CHECK%\build.txt" 2>&1
+if errorlevel 1 goto failed
+echo Running installed-package automated tests inside network-disabled Linux container...
+docker compose -f "%COMPOSE%" run --rm --entrypoint python security-lab -m unittest discover -s /build/tests -v > "%CHECK%\tests.txt" 2>&1
+if errorlevel 1 goto failed
+echo Running real HTTP and synthetic-effect replay inside Linux container (no model inference)...
+docker compose -f "%COMPOSE%" run --name "%ID%" security-lab lab --mode replay --output "/results/%ID%" > "%CHECK%\replay.txt" 2>&1
+if errorlevel 1 goto failed
+docker inspect --format "{{.Image}}" "%ID%" > "%CHECK%\image-id.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab verify "/results/%ID%/report.json" > "%CHECK%\verify.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab dashboard "/results/%ID%/report.json" > "%CHECK%\dashboard.txt" 2>&1
+if errorlevel 1 goto failed
+docker cp "%ID%:/results/%ID%" "%CHECK%\evidence" >> "%CHECK%\copy.txt" 2>&1
+if errorlevel 1 goto failed
+docker rm "%ID%" >> "%CHECK%\copy.txt" 2>&1
+if errorlevel 1 goto failed
+echo PASS: clean Linux image, installed package tests, actual HTTP replay, evidence verification and dashboard.
+echo Evidence: artifacts/local/%ID%/
+exit /b 0
+:failed
+echo FAILED or INCOMPLETE: inspect artifacts/local/%ID%/ for exact command output. No passing result asserted.
+echo If a named result container was created, it remains available for evidence recovery.
+exit /b 1

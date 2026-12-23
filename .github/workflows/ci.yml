@@ -1,0 +1,64 @@
+name: Cross-platform Security Lab
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Ubuntu 26.04 has no setup-python build for this exact older patch.
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Install pinned dependencies and local package
+        run: |
+          python -m pip install --upgrade pip==26.3.1
+          python -m pip install -r requirements-build.lock.txt -r requirements-api.lock.txt
+          python -m pip install --no-build-isolation --no-deps .
+          python -m pip check
+      - name: Run installed module from outside checkout
+        shell: pwsh
+        run: |
+          $source = $env:GITHUB_WORKSPACE
+          Set-Location $env:RUNNER_TEMP
+          python -c "import evidenarc, pathlib, os; assert not pathlib.Path(evidenarc.__file__).resolve().is_relative_to(pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()); print('Installed package verified')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s "$source/tests" -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc --help
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc lab --mode replay --output ci-replay
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc verify ci-replay/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc dashboard ci-replay/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Clean container build and isolated execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          compose=(docker compose -f examples/security-lab/compose.yaml)
+          "${compose[@]}" config --quiet
+          "${compose[@]}" build --no-cache
+          "${compose[@]}" run --rm --entrypoint python security-lab -m unittest discover -s /build/tests -v
+          "${compose[@]}" run --rm security-lab lab --mode replay --output /results/ci-replay
+          "${compose[@]}" run --rm security-lab verify /results/ci-replay/report.json
+          "${compose[@]}" run --rm security-lab dashboard /results/ci-replay/report.json

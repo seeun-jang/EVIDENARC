@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidenarc"
+version = "0.2.0.dev0"
+description = "Runtime authorization and reproducible adversarial testing for AI coding agents"
+readme = "PACKAGE.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+keywords = ["ai-agents", "security", "authorization", "adversarial-testing", "audit"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.urls]
+Repository = "https://github.com/seeun-jang/EVIDENARC"
+Documentation = "https://github.com/seeun-jang/EVIDENARC/blob/main/README.md"
+Issues = "https://github.com/seeun-jang/EVIDENARC/issues"
+Security = "https://github.com/seeun-jang/EVIDENARC/blob/main/SECURITY.md"
+
+[project.optional-dependencies]
+api = ["fastapi==0.168.4", "uvicorn==0.58.0"]
+
+[project.scripts]
+evidenarc = "evidenarc.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["evidenarc*"]
+exclude = ["tests*", "examples*"]
+
+[tool.setuptools]
+include-package-data = false

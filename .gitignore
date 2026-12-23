@@ -1,0 +1,26 @@
+# Local runtime + credentials
+.env
+.env.*
+!.env.example
+.venv/
+.venv-lab/
+.venv-audit/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite
+*.sqlite3
+*.db
+models/
+.cache/
+artifacts/local/
+fixtures/holdout/
+node_modules/
+dist/
+build/
+*.egg-info/
+.DS_Store
+# Internal working brief; public documentation is English.
+docs/PROJECT_CHARTER.ko.md
+PROJECT_STATE.md

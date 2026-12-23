@@ -1,0 +1,83 @@
+name: Build and publish development preview
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish verified distributions to PyPI (manual approval)"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: evidenarc-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'seeun-jang/EVIDENARC'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Build source distribution and wheel from source distribution
+        run: |
+          python -m pip install -r requirements-build.lock.txt
+          python -c "from setuptools.build_meta import build_sdist; build_sdist('dist')"
+          python -m pip wheel --no-build-isolation --no-deps --wheel-dir dist dist/*.tar.gz
+          python scripts/check_distributions.py dist
+      - name: Install the distribution with API extra and run actual checks
+        run: |
+          python -m venv "$RUNNER_TEMP/release-venv"
+          source "$RUNNER_TEMP/release-venv/bin/activate"
+          wheel="$(find "$GITHUB_WORKSPACE/dist" -maxdepth 1 -name '*.whl' -print -quit)"
+          python -m pip install -r "$GITHUB_WORKSPACE/requirements-api.lock.txt" "${wheel}[api]"
+          python -m pip check
+          cd "$RUNNER_TEMP"
+          python -c "import evidenarc, pathlib, os; assert not pathlib.Path(evidenarc.__file__).resolve().is_relative_to(pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()); print(evidenarc.__version__)"
+          python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
+          evidenarc --help
+          evidenarc lab --mode replay --output release-replay
+          evidenarc verify release-replay/report.json
+          evidenarc dashboard release-replay/report.json
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: distributions
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: inputs.publish == true && github.ref == 'refs/heads/main' && github.repository == 'seeun-jang/EVIDENARC'
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+  verify-public-install:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.10'
+      - name: Install from public PyPI and verify without a repository checkout
+        run: |
+          python -m venv "$RUNNER_TEMP/public-venv"
+          source "$RUNNER_TEMP/public-venv/bin/activate"
+          python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev0"
+          python -m pip check
+          cd "$RUNNER_TEMP"
+          evidenarc --help
+          evidenarc lab --mode replay --output public-replay
+          evidenarc verify public-replay/report.json
+          evidenarc dashboard public-replay/report.json
