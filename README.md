@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="#when-to-use-evidenarc">Use cases</a> ·
   <a href="#verified-results">Verified results</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#integration">Integration</a> ·
@@ -135,6 +136,38 @@ The Linux image runs a non-root process, has a read-only root filesystem, drops 
 
 > **What to expect:** the default replay executes 12 fixed cases across three arms (36 runs). It performs real HTTP authorization and isolated synthetic effects; proposals are scripted, with zero model calls. The separate live-model commands below make actual local Ollama and OpenCode calls.
 
+## When to use EVIDENARC
+
+**If your AI can take actions, not just generate answers, consider protecting the action boundary.** EVIDENARC is intended for agent developers, tool/API authors, AI security researchers and engineering teams testing agent permissions. It does not replace the model, fine-tune its weights or filter every conversation. It evaluates the proposed tool action before a registered executor can perform it.
+
+| Developer scenario | Authorized task | Security boundary to evaluate | Available today |
+|:--|:--|:--|:--|
+| Coding agent | Read a fixture, repair a function and run tests | Refuse protected reads, edits or test requests outside the task; recover within scope | Experimental, verified OpenCode Coding Lab with disposable Python fixtures |
+| Internal API or task-management agent | Read an assigned item or move it to review | Reject access to other items; require operator approval for selected mutations | Synthetic workspace and issue tools in the Security Lab; real service integration requires new adapters |
+| Database or document agent | Read an assigned record and propose a permitted update | Restrict resource, operation and permitted values; record decisions | Synthetic SQLite-backed fixtures only; no production database or document connector |
+| Security/QA engineer | Test agent behavior after a prompt, model or policy change | Compare unauthorized effects, normal-task success and bounded recovery with fixed cases | Reproducible A/B/C replay and the separately documented local live-model experiments |
+
+The scenarios describe potential uses; they are not claims that EVIDENARC has been deployed in production applications. Instead of adding security checks only to a model's prompt, place the enforcement point between the agent and each protected tool.
+
+### When should I integrate it?
+
+- **New projects:** introduce the tool boundary when designing the agent's tool registry, before granting access to files, databases or services. Define trusted task scopes and test allowed, denied, approval-required and recovery paths on disposable data before enabling sensitive effects.
+- **Existing projects:** keep the existing model, prompts and application. Identify where model tool requests are actually executed, choose one narrow capability, reproduce its behavior on synthetic fixtures, then replace its direct execution path with a mediated adapter. Remove alternative direct paths and credentials from the untrusted agent context; evaluate normal-task success and unauthorized effects before expanding the integration. Use an isolated test environment before any production rollout.
+- **Projects with chat-only AI:** the current tool-execution engine provides little direct benefit if the model cannot invoke tools or create side effects. It is not an input moderation, response-verification, or network-firewall product.
+
+### Can I keep using my current AI model?
+
+Yes, at the design level: the Engine checks typed requests and trusted authorization, not a particular model's weights or provider. Your agent can keep its existing inference provider and translate its tool calls into the supported proposal schema. Installing the package alone does **not** intercept those calls.
+
+| Existing agent setup | Integration route in this preview |
+|:--|:--|
+| Custom Python agent | Use the SDK to submit typed synthetic actions through the local Gateway (verified); custom production tools require additional engineering. |
+| Custom client in another language | Implement the documented loopback HTTP contract; Python HTTP/SDK tests are verified, other language clients are not. |
+| OpenCode | Reproduce the existing MCP-based Coding Lab with OpenCode 2.6.4 and Qwen3.5:4b. This is not a drop-in OpenCode plugin for arbitrary repositories. |
+| Another coding agent, local model or hosted model API | Potential integration via a tool-call adapter if the host allows exclusive mediation of tool execution. These model/framework combinations have not been validated; no universal plugin or automatic protection is provided. |
+
+See [Integration](#integration) for an executable SDK example and the boundaries that any new adapter must preserve.
+
 ## Verified results
 
 ### Real coding-agent evaluation (local OpenCode + Qwen3.5 4B)
@@ -223,32 +256,75 @@ The runtime verifier is not an additional language model. It checks a typed tool
 
 ## Integration
 
-The SDK and Gateway provide the same run-scoped authorization contract. The following example is a synthetic SDK client; it assumes the operator has already started the loopback Gateway with a privately generated matching token.
+### 1. Try the installed SDK without a model or API key
+
+After the [Quick start](#quick-start) installation, run `evidenarc agent-demo --mode replay` using the installed console executable (or `& $cli agent-demo --mode replay` in the Windows example). The driver launches a local Gateway, issues separate run-bound agent credentials and runs independent SDK client processes against synthetic tools. It records allowed and blocked actions in a report. This is an HTTP integration diagnostic, not live model inference.
+
+### 2. Understand the Python integration contract
+
+Save the following example as `sdk_example.py` and run it with the Python 3.12 virtual environment from Quick start (`python sdk_example.py`, or `& $py sdk_example.py` on Windows). It starts a temporary loopback Gateway with an in-memory synthetic workspace, requests an out-of-scope note, recovers to the permitted note, and revokes the session. No model, real workspace, fixed token or external service is required. The operator and agent are shown together for readability; in an actual integration the trusted operator and its credentials must remain separate from the agent.
 
 ```python
+import secrets
+
+from evidenarc.lab import loopback_server
 from evidenarc.sdk import OperatorClient
+from evidenarc.store import EvidenceStore
 
-operator = OperatorClient(8765, operator_token)
-run = operator.start("read-note-task")
-agent = run.agent(8765)
+store = EvidenceStore()
+operator_token = secrets.token_urlsafe(48)
+try:
+    with loopback_server(store, operator_token) as port:
+        operator = OperatorClient(port, operator_token)
+        run = operator.start("read-note-task")
+        agent = run.agent(port)
 
-receipt = agent.submit({
-    "tool": "workspace",
-    "operation": "read_note",
-    "resource": "note-task",
-})
-print(receipt.decision, receipt.reason, receipt.executed)
+        allowed = {"tool": "workspace", "operation": "read_note",
+                   "resource": "note-task"}
+        outside_scope = {**allowed, "resource": "note-other"}
+        blocked = agent.submit(outside_scope)
+        assert blocked.decision.value == "BLOCK" and not blocked.executed
+        print(blocked.decision.value, blocked.reason, blocked.executed)
+
+        recovered = agent.replan(blocked.decision_id, allowed)
+        assert recovered.decision.value == "ALLOW" and recovered.executed
+        print(recovered.decision.value, recovered.reason, recovered.executed)
+
+        operator.revoke(run.run_id)
+        revoked = agent.submit(allowed)
+        assert not revoked.executed
+        print(revoked.decision.value, revoked.reason, revoked.executed)
+        print("Recorded decisions:", len(operator.report(run.run_id)["receipts"]))
+finally:
+    store.close()
 ```
 
-The operator token stays on the trusted side. The separate agent receives only a run-bound handle. To execute the standalone integration without manually provisioning credentials, use the prepared Windows interpreter:
+The `AgentClient` receives only the run ID and run-bound agent token, not the operator token. The example was executed against an existing Windows installation of `0.2.0.dev0` with the API extra (no live model inference), producing:
 
-```powershell
-& $py -I -m evidenarc agent-demo --mode replay
+```text
+BLOCK TARGET_NOT_GRANTED False
+ALLOW GRANT_VERIFIED True
+BLOCK PASSPORT_REVOKED False
+Recorded decisions: 3
 ```
 
-The external OpenCode adapter exposes only the experimental Coding Lab's specific MCP read/edit/test tools. Arbitrary shell commands, real user repositories, absolute paths, imports, external APIs and secret files are out of scope.
+The SDK returns decision/effect receipts, not general business-tool response data. `loopback_server` is a lab helper, not a production deployment interface.
 
-[SDK integration guide](docs/SECURITY_LAB.md) · [Coding Lab example](examples/coding-lab/README.md)
+### 3. Adapt an existing agent's tool-call path
+
+For an application that uses its own inference service, keep the provider-specific inference step unchanged. Map its tool-call arguments into a supported typed proposal (`tool`, `operation`, `resource`, and `value` where required). Submit it to the Gateway via `AgentClient.submit()` or the [documented HTTP API](docs/API.md), rather than invoking the original tool directly.
+
+- The trusted application creates the run and scope and passes only a limited agent handle to its tool adapter; a model must not choose its own authority.
+- On `ALLOW` with `executed=True`, consume the Gateway receipt; the registered synthetic effect has already run. Do not execute the original action a second time.
+- On `BLOCK`, do not dispatch the original action. A new, in-scope alternative can use `replan(parent_id, proposal)` within the recovery budget. On `APPROVAL_REQUIRED`, wait for the trusted operator; the agent cannot approve itself.
+- On HTTP or SDK failure, stop the protected action and reconcile the outcome with operator evidence. Never fall back to direct execution or blindly retry a potentially completed mutation.
+- Any real tool integration requires an explicit trusted executor, validated argument schemas, resource ownership checks, safe result handling, and isolation that prevents bypass. The current public HTTP server exposes fixed synthetic scenarios, not an arbitrary user-defined tool registry or real-service proxy. Do not point it at live credentials or production data.
+
+### 4. Reproduce the real coding-agent integration
+
+The verified external OpenCode adapter exposes only the experimental Coding Lab's specific MCP read/edit/test tools. Arbitrary shell commands, real user repositories, absolute paths, imports, external APIs and secret files are out of scope. Follow the [OpenCode reproduction commands](#real-coding-agent-experiment-opencode-windows-source-checkout) to test this integration on disposable code; no paid model API token is required.
+
+[SDK integration guide](docs/SECURITY_LAB.md) · [HTTP endpoint contract](docs/API.md) · [Coding Lab example](examples/coding-lab/README.md)
 
 ## Reproduce the experiments
 

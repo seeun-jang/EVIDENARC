@@ -127,6 +127,12 @@ This log preserves adverse results, remediation, and rechecks separately. Dates 
   - Source (`evidenarc-0.2.0.dev0.tar.gz`): `7c43159ba78c2206b3062f102c8dfffc1cedef06f99a0a7f177b7ae0d1fd1a24`
 - All raw logs retained locally in `artifacts/local/release-ci-51329772179/`. The public package is a research/development preview, not a production-security guarantee or evidence of independently supplied adversarial benchmark coverage.
 
+## 2026-12-23 - developer use cases and SDK walkthrough
+
+- Added README adoption guidance for new and existing projects, model-independent tool-call mediation, verified integration routes and the distinction between synthetic tools and future production adapters. No package code or release tag changed.
+- Executed the exact README Python SDK snippet from an existing Windows `0.2.0.dev0` installation with `-I` and the installed API dependencies. Actual local HTTP results: `BLOCK TARGET_NOT_GRANTED False`, `ALLOW GRANT_VERIFIED True`, `BLOCK PASSPORT_REVOKED False`, three stored decisions, exit code 0. This is a manual synthetic SDK example with zero model inference; it adds no live-model benchmark data.
+- The public package does not yet offer a generic production-tool registry, automatic interception of existing agents, or general OS isolation. Existing real service tools require a trusted adapter and separate integration validation.
+
 ## Open release gates
 
 Residual HTTP reliability risk, independently supplied benchmark, clean installed-package recheck for the new OpenCode integration, broader external-agent/real-tool isolation and independent security validation, Docker OS advisory coverage, detector evaluation, and private development history cache review. Not all are required for the same prototype scope; commercial/production claims require further independent review. The original verified development history is retained privately. The independent public source and first development-preview PyPI distribution were verified on 2026-12-23; no general production or full OS-sandbox assurance is claimed.
