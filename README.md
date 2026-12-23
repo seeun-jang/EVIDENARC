@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2D8659"></a>
+  <a href="https://pypi.org/project/evidenarc/0.2.0.dev0/"><img alt="PyPI: 0.2.0.dev0" src="https://img.shields.io/badge/PyPI-0.2.0.dev0-3775A9?logo=pypi&amp;logoColor=white"></a>
   <a href="#quick-start"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3475A7?logo=python&amp;logoColor=white"></a>
   <a href="docs/API.md"><img alt="FastAPI Gateway" src="https://img.shields.io/badge/Gateway-FastAPI-009688?logo=fastapi&amp;logoColor=white"></a>
   <a href="examples/security-lab/README.md"><img alt="Docker Lab" src="https://img.shields.io/badge/Lab-Docker-2496ED?logo=docker&amp;logoColor=white"></a>
@@ -32,11 +33,42 @@ Evidence + Arc. EVIDENARC is a model-independent runtime authorization and repro
 
 ## Quick start
 
-Install the **Python package from this repository**. Python **3.12** is required; the package is not yet published on PyPI. The following installs the pinned build and API dependencies and the local source package.
+**EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev0/) as version 0.2.0.dev0.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateway.
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv-evidenarc
+$py = ".\.venv-evidenarc\Scripts\python.exe"
+& $py -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev0"
+& $py -m pip check
+$cli = ".\.venv-evidenarc\Scripts\evidenarc.exe"
+$run = "evidenarc-run-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+& $cli lab --mode replay --output $run
+& $cli verify "$run/report.json"
+& $cli dashboard "$run/report.json"
+```
+
+**Linux (POSIX shell)**
+
+```bash
+python3.12 -m venv .venv-evidenarc
+source .venv-evidenarc/bin/activate
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev0"
+python -m pip check
+run="evidenarc-run-$(date +%Y%m%d-%H%M%S)"
+evidenarc lab --mode replay --output "$run"
+evidenarc verify "$run/report.json"
+evidenarc dashboard "$run/report.json"
+```
+
+The [public release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51329772179) built and audited the wheel and source distribution, passed all 58 installed-package tests, published via PyPI Trusted Publishing with attestations, and independently installed the exact package from PyPI on Ubuntu 24.04 without a source checkout. The downloaded package passed `pip check`, 36 actual HTTP replay runs, 42 reconciled decision/event pairs and dashboard generation. The PyPI run used scripted proposals, not live model inference.
 
 > **Supply-chain safety:** Public registries may contain typosquatted package names. Verify the exact name `evidenarc` and the official source repository before installing; use a separate virtual environment per project and pin versions. Our API and build lock files fix versions, not artifact hashes. Ordinary dependency resolution without these locks may select different transitive versions.
 
-### Windows (PowerShell)
+### Source-checkout installation with pinned dependencies (Windows PowerShell)
+
+For experiments requiring the source checkout, including the experimental external OpenCode integration, use the lock files below.
 
 ```powershell
 git clone https://github.com/seeun-jang/EVIDENARC.git
@@ -153,6 +185,8 @@ Actual Qwen3:0.6b local inference, 12 initial and 2 recovery calls, 36 isolated 
 | OpenCode npm advisory audit | 0 reported known findings |
 | Report recomputation and offline dashboard | Verified |
 | Pre-release GitHub-hosted CI (Windows, Ubuntu 24.04, Docker) | **3/3 jobs passed**; each 58/58 installed-package tests and 36 actual HTTP replay runs / 42 independently reconciled receipt pairs; Run 51323065943 (private pre-release run 51323065943; retained in the private development archive) |
+| Public GitHub-hosted CI (Windows, Ubuntu 24.04, Docker) | **3/3 passed**, 58/58 tests per environment, 36 HTTP replay runs and 42 independently reconciled receipt pairs per environment. [Public run 51326341786](https://github.com/seeun-jang/EVIDENARC/actions/runs/51326341786) |
+| PyPI release and independent public-index installation | **3/3 workflow jobs passed**; 58/58 wheel tests, trusted publication, then 36 HTTP replay runs / 42 reconciled receipt pairs from the PyPI-installed package. [Release run 51329772179](https://github.com/seeun-jang/EVIDENARC/actions/runs/51329772179) |
 
 The original development repository is retained privately; this public repository starts from a reviewed source snapshot without the old Git history. The public [Actions page](https://github.com/seeun-jang/EVIDENARC/actions) runs the checks again independently.
 
