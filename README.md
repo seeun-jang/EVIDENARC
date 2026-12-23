@@ -34,6 +34,12 @@ Evidence + Arc. EVIDENARC is a model-independent runtime authorization and repro
 
 > **New in `0.2.0.dev1`:** an opt-in [registered application tool SDK and loopback HTTP adapter](docs/REGISTERED_TOOLS.md). Developers can register their own trusted Python callbacks, explicit schemas and task-scoped permissions rather than being limited to the original fixed Security Lab vocabulary. The previous development preview [`0.2.0.dev0`](https://pypi.org/project/evidenarc/0.2.0.dev0/) remains available.
 
+## Challenge submission
+
+**[Technical report (PDF)](docs/EVIDENARC_Technical_Report.pdf)** · [Accessible Markdown report](docs/TECHNICAL_REPORT.md) · [AgentDojo evaluation and reproducibility](docs/AGENTDOJO_EVALUATION.md) · [Sanitized external live results](docs/evidence/agentdojo-live-summary.json)
+
+The submission report separates actual local-model experiments, scripted replay, and the limited external benchmark. It includes observed failures, denominators, explicit threat boundaries and reproducibility instructions. The published package remains v0.2.0.dev1.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev1/) as version 0.2.0.dev1.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

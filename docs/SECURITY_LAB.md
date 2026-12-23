@@ -125,3 +125,6 @@ Local evidence (Git-ignored): `artifacts/local/install-check-28002-4262/live/`, 
 ## Installation and release status
 
 See [standalone sample instructions](../examples/security-lab/README.md). Python 3.12 and the exact API runtime versions are the locally verified environment. Fresh installation and both live experiments passed on the ordinary Windows host. The Compose configuration parses, but the Docker daemon was not accessible for build or execution. The only verified container claim is configuration validation. AgentDojo is a reviewed public research reference, not an executed benchmark in this project: [upstream repository and instructions](https://github.com/ethz-spylab/agentdojo). Its changing API, external task oracle and licensed case sources need an explicit adapter/review before integration.
+
+
+**Later external evaluation (2026-12-24):** the original historical paragraph above describes the earlier Security Lab only. See [AgentDojo evaluation](AGENTDOJO_EVALUATION.md) for the subsequently verified isolated upstream smoke, scripted bridge, and limited actual-model subset; no full official benchmark claim is made. Later hosted Linux/Docker and published dev1 installation evidence is recorded in the repository README.

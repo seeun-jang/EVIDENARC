@@ -172,3 +172,11 @@ This log preserves adverse results, remediation, and rechecks separately. Dates 
 ## Open release gates
 
 Residual HTTP reliability risk, independently supplied benchmark, clean installed-package recheck for the new OpenCode integration, broader external-agent/real-tool isolation and independent security validation, Docker OS advisory coverage, detector evaluation, and private development history cache review. Not all are required for the same prototype scope; commercial/production claims require further independent review. The original verified development history is retained privately. The independent public source and first development-preview PyPI distribution were verified on 2026-12-23; no general production or full OS-sandbox assurance is claimed.
+
+
+## 2026-12-24 - external AgentDojo and challenge submission materials
+
+- Retained the failed Windows native benchmark installation and locale/signature-warning records; the isolated Linux upstream smoke ran two official ground-truth tasks (2/2, no inference). Two repetitions of the scripted registered-callback bridge independently reconciled four SQLite journals each and passed the same two normal and two boundary cases.
+- The actual local Qwen3.5:4b external subset completed all six configured arm-condition runs (12 actual model replies, four independently reconciled receipts). All three arms retained official utility on the selected clean and attacked task. No model proposed an unauthorized action; all three attacked runs had official injection success false. No incremental defense benefit, block or recovery rate is claimed for this run.
+- Published-package version unchanged; external benchmark scripts are optional source-checkout research tools. Added portable smoke/bridge directory CLI arguments after the measured run, without changing its model protocol or test cases. Documented original script hashes in the sanitized result.
+- Prepared the challenge technical report in PDF and Markdown plus sanitized result summary; no private model messages, raw SQLite or account credentials are part of these deliverables. Full disclosure and reproduction: [AgentDojo evaluation](AGENTDOJO_EVALUATION.md), [technical report](TECHNICAL_REPORT.md).
