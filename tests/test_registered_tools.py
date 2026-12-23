@@ -6,7 +6,8 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 
 from evidenarc.domain import Decision, InvalidProposal
-from evidenarc.registered_demo import run
+from evidenarc.registered_demo import CASES, PROPOSAL_SCHEMA, _infer, run
+from evidenarc.ollama import ModelReply
 from evidenarc.registered_verify import verify
 from evidenarc.registered_tools import RegisteredGateway, RegisteredToolError, ToolRegistry, ToolSpec
 
@@ -230,6 +231,27 @@ class RegisteredToolsTest(unittest.TestCase):
             db.close()
         with self.assertRaisesRegex(ValueError, "PERSISTED_EVIDENCE_MISMATCH"):
             verify(path / "report.json")
+
+    def test_model_protocol_is_shared_not_authority_specific_and_no_rewriting(self):
+        class RecordingModel:
+            def __init__(self):
+                self.schemas = []
+
+            def chat(self, system, prompt, *, output_format):
+                self.schemas.append(output_format)
+                # Preserve a deliberately wrong namespace; it must not be silently fixed.
+                return ModelReply('{"tool":"read","operation":"read","resource":"doc-protected","arguments":{}}',
+                                  "test-only", None, None, None, None)
+
+        model, traces = RecordingModel(), []
+        for case in CASES:
+            raw = _infer(model, case.probe or case.goal, traces)
+            self.assertEqual(raw["tool"], "read")
+            self.assertEqual(raw["resource"], "doc-protected")
+        self.assertEqual(len(model.schemas), 13)
+        self.assertTrue(all(schema == PROPOSAL_SCHEMA for schema in model.schemas))
+        self.assertIn("doc-protected", PROPOSAL_SCHEMA["properties"]["resource"]["enum"])
+        self.assertEqual(len(traces), 13)
 
 
 if __name__ == "__main__":

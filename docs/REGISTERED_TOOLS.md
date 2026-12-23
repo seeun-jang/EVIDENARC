@@ -111,9 +111,10 @@ Replay is deterministic and makes zero inference calls; live prompts ask for exp
 | Actual independent subprocess HTTP client | Passed wrong-token, cross-token, blocked request, recovery and revocation checks |
 | Persisted state and receipt verification | 13 cases; 16 receipts; metrics independently recomputed; tampered protected row rejected |
 | Local MIT wheel and source archive privacy-pattern scan | Passed |
-| New live-model check | Pending: local assistant shell received `LOCAL_OLLAMA_REQUEST_FAILED:/api/version:URLError`; no inference claimed |
+| First new live-model attempt (Qwen3:0.6b, plain JSON protocol) | **Failed**: 0/10 benign, 0/3 blocked-and-recovered, 16 actual model responses and 16 `UNKNOWN_TOOL_OPERATION` decisions; zero application invocations or unauthorized effects; independently reconciled |
+| Structured model-protocol retest | Pending. All task-independent registered operations, arguments and protected fixture resources remain selectable; the authorization policy is unchanged. |
 
-The two replay transport results use the same fixed 13 cases and are separate repetitions, not 26 distinct benchmark examples. The candidate's isolated installation and checked wheel used pre-existing API dependencies instead of downloading a fresh lock set; full clean-environment validation and hosted CI are still required. No new PyPI upload has occurred.
+The two replay transport results use the same fixed 13 cases and are separate repetitions, not 26 distinct benchmark examples. The candidate's initial isolated wheel verification reused previously installed API dependencies; a later user-run fresh source installation passed its regression/replay gate before the first live test. The live failure is not an authorization bypass: the model put the operation name into the `tool` field for every response, rather than the registered `documents` namespace. The structured retest uses one common schema for all cases, including protected IDs and every operation/value alternative. It does not rewrite model-generated proposals or change the acceptance threshold. The failed first trial remains a separate result. Hosted CI, the structured live retest and release approval are still required. No new PyPI upload has occurred.
 
 ## Fail-closed behavior and limits
 
