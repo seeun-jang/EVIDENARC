@@ -1,6 +1,6 @@
 # Security policy
 
-EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. The owner approved public release of `0.2.0.dev0` (fixed synthetic tools and the experimental Coding Lab), and approved `0.2.0.dev1` registration preview publication contingent on successful hosted validation. Neither is a general network firewall, a production sandbox, or a claim of prompt-injection immunity.
+EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. The owner approved public releases of `0.2.0.dev0` (fixed synthetic tools and the experimental Coding Lab) and `0.2.0.dev1` (registered application tools); both are available on PyPI. Neither is a general network firewall, a production sandbox, or a claim of prompt-injection immunity.
 
 ## Supported research scope
 
@@ -10,7 +10,7 @@ EVIDENARC is a local research/developer preview for deterministic authorization 
 - The separate baseline is offline, synthetic-only, and deliberately not a Gateway API route. Replay is always labeled distinctly from actual model inference.
 - The HTTP SDK does not follow redirects, honor proxy environment variables, or retry ambiguous writes. The recovery route accepts only the latest blocked decision in the same run, and at most two linked replan submissions. Every proposal is checked against the unchanged passport.
 
-## Registered application tools (source candidate)
+## Registered application tools (v0.2.0.dev1)
 
 - Application-owned trusted callbacks can be bound to exact scalar schemas, logical resources and explicitly permitted argument combinations. Only the host registers callbacks, issues grants, approves and revokes. A model must not receive direct executor access, credentials, or unrestricted Python execution within the trusted application.
 - The optional local HTTP adapter accepts only run-bound credentials for previously bound agent handles. It has no operator/registration endpoints. The host must use loopback, forbid alternate execution routes, and enforce real application ownership and input/output constraints within each trusted callback.

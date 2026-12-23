@@ -2,6 +2,22 @@
 
 The project remains in development. The owner approved the MIT source license and GitHub upload/remote testing on December 23, 2026 (KST). The owner subsequently approved a clean public source snapshot and first PyPI development preview. The original development repository remains private; this snapshot does not import its Git history. Model redistribution is not included.
 
+## Current release: v0.2.0.dev1 (2026-12-24 KST)
+
+The owner approved publication of the registered application tool preview contingent on passing hosted CI. [GitHub release](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev1) and [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev1/) now identify the same verified development preview. The previous release is preserved.
+
+| Gate | Observed result |
+|---|---|
+| Actual local model with registered application callbacks | 10/10 benign, 3/3 explicit blocked-and-recovered boundary probes; 13 invocations, 16 completed responses and reconciled receipts, zero unauthorized effects or execution failures. The initial 0/10 and 0/3 model-protocol failure is retained. |
+| [Hosted CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/51381491964) | 75/75 on each of Windows, Ubuntu, Docker; original and registered replay verified (scripted proposals, no live inference). |
+| [Release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51382229069) | 75/75 installed-wheel tests, distribution checks and trusted publication with attestations; independent public PyPI install passed after retrying only the initial failed index-resolution job. |
+| Privacy and source identity | 96 candidate paths, 142 historical object paths, six commits; zero selected pattern findings; noreply commit identity checked. |
+| Scope | Non-production preview. No verified general sandbox, independent external attack benchmark, production identity service or universal tool interception. |
+
+See [registered tools](REGISTERED_TOOLS.md) and [engineering log](ENGINEERING_LOG.md) for the complete observed conditions, publication hashes and failed-install record.
+
+## Historical release review (v0.2.0.dev0)
+
 | Gate | Status |
 |---|---|
 | Frozen core policy identity | Verified unchanged |

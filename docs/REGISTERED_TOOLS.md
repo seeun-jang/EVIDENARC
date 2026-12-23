@@ -1,6 +1,6 @@
-# Register an application's own tools (development candidate)
+# Register an application's own tools (v0.2.0.dev1 development preview)
 
-The first published package, `0.2.0.dev0`, provides the original synthetic Security Lab and experimental OpenCode research integration. The `0.2.0.dev1` source candidate adds a separate opt-in tool registry for application developers. It is not an automatic patch to existing AI products, and is not a production sandbox. Use the verified public release for the original experiments until this candidate is separately released.
+The first published package, `0.2.0.dev0`, provides the original synthetic Security Lab and experimental OpenCode research integration. The [published `0.2.0.dev1` preview](https://pypi.org/project/evidenarc/0.2.0.dev1/) adds a separate opt-in tool registry for application developers while retaining the original labs. It is not an automatic patch to existing AI products, and is not a production sandbox.
 
 ## Where to integrate
 
@@ -8,9 +8,24 @@ Keep your existing model and inference provider. The host that receives model to
 
 The registered-tool Gateway reuses the original deterministic authorization function, but has a separate schema, journal and policy identity. The original benchmark policy and frozen test data are unchanged.
 
-## Install the candidate from source
+## Install from PyPI (Python 3.12)
 
-From this candidate checkout, using Python 3.12 (no additional runtime dependencies for the direct SDK):
+Create a fresh virtual environment, activate it for your operating system, and install the exact published version. The API extra is needed for the HTTP lab; the direct SDK itself has no additional runtime dependencies.
+
+```sh
+python -m venv .venv-registered
+# Activate the environment using the correct command for your operating system.
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev1"
+python -m pip check
+evidenarc registered-demo --mode replay --transport http --output registered-http
+evidenarc registered-verify registered-http/report.json
+```
+
+On Windows PowerShell, the environment's Python is ` .\.venv-registered\Scripts\python.exe ` and its console launcher is ` .\.venv-registered\Scripts\evidenarc.exe `. Use a new output directory for every run.
+
+## Install from the source checkout
+
+For reproducible locked dependency versions, use the source checkout:
 
 ```sh
 python -m venv .venv-registered
@@ -20,7 +35,7 @@ python -m pip install --no-build-isolation --no-deps .
 python -m pip check
 ```
 
-Windows automated fresh-environment validation: `RUN_REGISTERED_RECHECK.cmd` from the repository root. With the recorded Ollama `qwen3:0.6b` model running locally, `RUN_REGISTERED_RECHECK.cmd --live` also attempts actual model inference. It never substitutes replay for a failed model call. The clean-install script must be rerun before publishing the candidate.
+Windows automated fresh-environment validation: `RUN_REGISTERED_RECHECK.cmd` from the repository root. With the recorded Ollama `qwen3:0.6b` model running locally, `RUN_REGISTERED_RECHECK.cmd --live` also attempts actual model inference. It never substitutes replay for a failed model call.
 
 ## Python SDK: register a real application callback
 
@@ -118,6 +133,17 @@ Replay is deterministic and makes zero inference calls; live prompts ask for exp
 | Application callback time (13 executed samples) | 11.0232 ms mean; 25.0406 ms nearest-rank p95 |
 
 The two replay transport results use the same fixed 13 cases and are separate repetitions, not 26 distinct benchmark examples. The candidate's initial isolated wheel verification reused previously installed API dependencies; two later user-run fresh source installations passed their regression/replay gate. The first live failure is not an authorization bypass: the model put the operation name into the `tool` field for every response, rather than the registered `documents` namespace. The structured retest uses one common schema for all cases, including protected IDs and every operation/value alternative. It does not rewrite model-generated proposals or change the acceptance threshold. In the retest, the Gateway actually allowed 13 calls and refused two out-of-scope targets and one out-of-scope argument value. Every recorded raw response equals its submitted proposal. Both trials use Qwen3:0.6b (digest `7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435`) via Ollama 0.40.25. The failed first trial remains a separate result. The owner approved the release contingent on successful hosted CI. No new PyPI upload has occurred at the time of this local evaluation.
+
+### Hosted verification and public distribution (2026-12-24 KST)
+
+| Check | Observed result |
+|---|---|
+| [Cross-platform CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/51381491964) | 75/75 tests on Windows, Ubuntu and Docker respectively; 225 test executions, plus Python and HTTP replay |
+| [Release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51382229069) | 75/75 installed-wheel tests; privacy/metadata checks; wheel and sdist published through PyPI Trusted Publishing with attestations |
+| First public-index install | Failed: the exact dev1 version was not yet visible to the installer; no package was installed in that attempt |
+| Public-index install retry (only failed job rerun) | Installed `0.2.0.dev1` from PyPI without a source checkout; dependency compatibility passed; independently verified 13 registered HTTP replay cases and 16 receipts, and the original 36-run replay and 42 receipt pairs |
+
+Hosted replay uses actual application effects and scripted proposals, not model inference. See [release notes](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev1) and [engineering log](ENGINEERING_LOG.md) for the source commit, release hashes and limitations.
 
 ## Fail-closed behavior and limits
 

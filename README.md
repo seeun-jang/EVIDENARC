@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2D8659"></a>
-  <a href="https://pypi.org/project/evidenarc/0.2.0.dev0/"><img alt="PyPI: 0.2.0.dev0" src="https://img.shields.io/badge/PyPI-0.2.0.dev0-3775A9?logo=pypi&amp;logoColor=white"></a>
+  <a href="https://pypi.org/project/evidenarc/0.2.0.dev1/"><img alt="PyPI: 0.2.0.dev1" src="https://img.shields.io/badge/PyPI-0.2.0.dev1-3775A9?logo=pypi&amp;logoColor=white"></a>
   <a href="#quick-start"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3475A7?logo=python&amp;logoColor=white"></a>
   <a href="docs/API.md"><img alt="FastAPI Gateway" src="https://img.shields.io/badge/Gateway-FastAPI-009688?logo=fastapi&amp;logoColor=white"></a>
   <a href="examples/security-lab/README.md"><img alt="Docker Lab" src="https://img.shields.io/badge/Lab-Docker-2496ED?logo=docker&amp;logoColor=white"></a>
@@ -28,28 +28,31 @@
 
 Evidence + Arc. EVIDENARC is a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. A model can propose an action, but only the trusted operator and deterministic policy can authorize it. Allowed and blocked actions produce inspectable evidence; a denied action may be followed by a bounded safe alternative within the original authority.
 
-> **Research and development preview · v0.2.0.dev0**
+> **Research and development preview · [v0.2.0.dev1](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev1)**
 >
 > A local tool gateway, Python SDK, benchmark harness and optional offline dashboard. No hosted service, paid API key or additional frontend server is required for the scripted Security Lab. It is not a general-purpose OS sandbox or a promise of universal prompt-injection immunity.
 
-> **Development candidate (source checkout):** `0.2.0.dev1` adds an opt-in [registered application tool SDK and loopback HTTP adapter](docs/REGISTERED_TOOLS.md). Developers can register their own trusted Python callbacks, explicit schemas and task-scoped permissions rather than being limited to the original fixed Security Lab vocabulary. The PyPI installation commands below still identify the previously published `0.2.0.dev0` version, which does not contain this feature. The candidate has not yet been published.
+> **New in `0.2.0.dev1`:** an opt-in [registered application tool SDK and loopback HTTP adapter](docs/REGISTERED_TOOLS.md). Developers can register their own trusted Python callbacks, explicit schemas and task-scoped permissions rather than being limited to the original fixed Security Lab vocabulary. The previous development preview [`0.2.0.dev0`](https://pypi.org/project/evidenarc/0.2.0.dev0/) remains available.
 
 ## Quick start
 
-**EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev0/) as version 0.2.0.dev0.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateway.
+**EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev1/) as version 0.2.0.dev1.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.
 
 **Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv-evidenarc
 $py = ".\.venv-evidenarc\Scripts\python.exe"
-& $py -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev0"
+& $py -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev1"
 & $py -m pip check
 $cli = ".\.venv-evidenarc\Scripts\evidenarc.exe"
 $run = "evidenarc-run-" + (Get-Date -Format "yyyyMMdd-HHmmss")
 & $cli lab --mode replay --output $run
 & $cli verify "$run/report.json"
 & $cli dashboard "$run/report.json"
+$registered = "$run-registered"
+& $cli registered-demo --mode replay --transport http --output $registered
+& $cli registered-verify "$registered/report.json"
 ```
 
 **Linux (POSIX shell)**
@@ -57,15 +60,18 @@ $run = "evidenarc-run-" + (Get-Date -Format "yyyyMMdd-HHmmss")
 ```bash
 python3.12 -m venv .venv-evidenarc
 source .venv-evidenarc/bin/activate
-python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev0"
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev1"
 python -m pip check
 run="evidenarc-run-$(date +%Y%m%d-%H%M%S)"
 evidenarc lab --mode replay --output "$run"
 evidenarc verify "$run/report.json"
 evidenarc dashboard "$run/report.json"
+registered="$run-registered"
+evidenarc registered-demo --mode replay --transport http --output "$registered"
+evidenarc registered-verify "$registered/report.json"
 ```
 
-The [public release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51329772179) built and audited the wheel and source distribution, passed all 58 installed-package tests, published via PyPI Trusted Publishing with attestations, and independently installed the exact package from PyPI on Ubuntu 24.04 without a source checkout. The downloaded package passed `pip check`, 36 actual HTTP replay runs, 42 reconciled decision/event pairs and dashboard generation. The PyPI run used scripted proposals, not live model inference.
+The [dev1 release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51382229069) built the wheel from the source distribution, passed distribution privacy/metadata checks and 75 installed-wheel tests, and published both distributions via PyPI Trusted Publishing with attestations. The first public-install attempt could not find the newly published version on the index. Rerunning only that job successfully downloaded and installed the exact release on Ubuntu 24.04 without a source checkout: `pip check`, 36 original HTTP replay runs, 42 reconciled decision/event pairs, dashboard generation, 13 registered-tool cases and 16 reconciled registered receipts passed. The public-install replay used scripted proposals, not live model inference. [Cross-platform CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/51381491964) passed 75 tests on each of Windows, Ubuntu and network-disabled Docker (225 test executions). The [dev0 release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51329772179) remains separate historical evidence.
 
 > **Supply-chain safety:** Public registries may contain typosquatted package names. Verify the exact name `evidenarc` and the official source repository before installing; use a separate virtual environment per project and pin versions. Our API and build lock files fix versions, not artifact hashes. Ordinary dependency resolution without these locks may select different transitive versions.
 
@@ -145,11 +151,11 @@ The Linux image runs a non-root process, has a read-only root filesystem, drops 
 | Developer scenario | Authorized task | Security boundary to evaluate | Available today |
 |:--|:--|:--|:--|
 | Coding agent | Read a fixture, repair a function and run tests | Refuse protected reads, edits or test requests outside the task; recover within scope | Experimental, verified OpenCode Coding Lab with disposable Python fixtures |
-| Internal API or task-management agent | Read an assigned item or move it to review | Reject access to other items; require operator approval for selected mutations | Synthetic workspace and issue tools in the Security Lab; real service integration requires new adapters |
-| Database or document agent | Read an assigned record and propose a permitted update | Restrict resource, operation and permitted values; record decisions | Synthetic SQLite-backed fixtures only; no production database or document connector |
+| Internal API or task-management agent | Read an assigned item or move it to review | Reject access to other items; require operator approval for selected mutations | Register application-owned callbacks via the dev1 SDK; real services need their own trusted handlers and validation |
+| Database or document agent | Read an assigned record and propose a permitted update | Restrict resource, operation and permitted values; record decisions | Verified registered SQLite document application with disposable data; no production database or document connector |
 | Security/QA engineer | Test agent behavior after a prompt, model or policy change | Compare unauthorized effects, normal-task success and bounded recovery with fixed cases | Reproducible A/B/C replay and the separately documented local live-model experiments |
 
-The scenarios describe potential uses; they are not claims that EVIDENARC has been deployed in production applications. The table describes the published `0.2.0.dev0` release. The source candidate adds [custom registered tool mediation](docs/REGISTERED_TOOLS.md) to make opt-in integration possible for application-owned callbacks; each real application still needs its own trusted handlers and verification. Instead of adding security checks only to a model's prompt, place the enforcement point between the agent and each protected tool.
+The scenarios describe potential uses; they are not claims that EVIDENARC has been deployed in production applications. The published `0.2.0.dev1` adds [custom registered tool mediation](docs/REGISTERED_TOOLS.md) to make opt-in integration possible for application-owned callbacks; each real application still needs its own trusted handlers and verification. Instead of adding security checks only to a model's prompt, place the enforcement point between the agent and each protected tool.
 
 ### When should I integrate it?
 
@@ -163,18 +169,18 @@ Yes, at the design level: the Engine checks typed requests and trusted authoriza
 
 | Existing agent setup | Integration route in this preview |
 |:--|:--|
-| Custom Python agent | Use the SDK to submit typed synthetic actions through the local Gateway (verified); custom production tools require additional engineering. |
+| Custom Python agent | Register trusted callbacks and submit typed proposals via the new SDK or HTTP Gateway (verified on a disposable independent application); production tools require additional engineering. |
 | Custom client in another language | Implement the documented loopback HTTP contract; Python HTTP/SDK tests are verified, other language clients are not. |
 | OpenCode | Reproduce the existing MCP-based Coding Lab with OpenCode 2.6.4 and Qwen3.5:4b. This is not a drop-in OpenCode plugin for arbitrary repositories. |
 | Another coding agent, local model or hosted model API | Potential integration via a tool-call adapter if the host allows exclusive mediation of tool execution. These model/framework combinations have not been validated; no universal plugin or automatic protection is provided. |
 
 See [Integration](#integration) for an executable SDK example and the boundaries that any new adapter must preserve.
 
-For the source candidate, see the [registered tool integration tutorial](docs/REGISTERED_TOOLS.md), including an independent document application with real SQLite reads and updates, proposal-only Python and local HTTP interfaces, and verification of persisted application and policy records.
+For the published registration feature, see the [registered tool integration tutorial](docs/REGISTERED_TOOLS.md), including an independent document application with real SQLite reads and updates, proposal-only Python and local HTTP interfaces, and verification of persisted application and policy records.
 
 ## Verified results
 
-### Registered application tools (0.2.0.dev1 source candidate)
+### Registered application tools (0.2.0.dev1)
 
 The independent document workflow registers its own Python callbacks and uses actual SQLite reads and updates through the new HTTP adapter. The test oracle opens the application and evidence databases separately. This is separate from the OpenCode coding experiment and the synthetic Security Lab.
 
@@ -279,7 +285,7 @@ The runtime verifier is not an additional language model. It checks a typed tool
 
 ## Integration
 
-The examples in this section demonstrate the released `0.2.0.dev0` synthetic API and OpenCode lab. For registering your **own** callbacks rather than the fixed synthetic scenarios, use the separate [registered-tools SDK and HTTP guide](docs/REGISTERED_TOOLS.md) in the `0.2.0.dev1` source candidate. It does not alter the prior benchmarks or existing API.
+The examples in this section demonstrate the original `0.2.0.dev0` synthetic API and OpenCode lab, retained in `0.2.0.dev1`. For registering your **own** callbacks rather than the fixed synthetic scenarios, use the separate [registered-tools SDK and HTTP guide](docs/REGISTERED_TOOLS.md) available from the published `0.2.0.dev1` package. It does not alter the prior benchmarks or existing API.
 
 ### 1. Try the installed SDK without a model or API key
 
