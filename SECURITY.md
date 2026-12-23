@@ -1,6 +1,6 @@
 # Security policy
 
-EVIDENARC is a local research prototype for deterministic authorization of a fixed set of synthetic tools. It is not a general network firewall, a production sandbox, or a claim of prompt-injection immunity. The project owner has not approved public release yet.
+EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. The owner approved public release of `0.2.0.dev0` (fixed synthetic tools and the experimental Coding Lab). The separate `0.2.0.dev1` registration candidate is not yet approved or published. Neither is a general network firewall, a production sandbox, or a claim of prompt-injection immunity.
 
 ## Supported research scope
 
@@ -9,6 +9,13 @@ EVIDENARC is a local research prototype for deterministic authorization of a fix
 - Strict structured tool vocabulary, no arbitrary shell/network/filesystem or real accounts. Synthetic state and decision/action records are committed atomically. Failure never authorizes bypass or direct execution.
 - The separate baseline is offline, synthetic-only, and deliberately not a Gateway API route. Replay is always labeled distinctly from actual model inference.
 - The HTTP SDK does not follow redirects, honor proxy environment variables, or retry ambiguous writes. The recovery route accepts only the latest blocked decision in the same run, and at most two linked replan submissions. Every proposal is checked against the unchanged passport.
+
+## Registered application tools (source candidate)
+
+- Application-owned trusted callbacks can be bound to exact scalar schemas, logical resources and explicitly permitted argument combinations. Only the host registers callbacks, issues grants, approves and revokes. A model must not receive direct executor access, credentials, or unrestricted Python execution within the trusted application.
+- The optional local HTTP adapter accepts only run-bound credentials for previously bound agent handles. It has no operator/registration endpoints. The host must use loopback, forbid alternate execution routes, and enforce real application ownership and input/output constraints within each trusted callback.
+- An intent is durably journaled before registered callback execution. Arbitrary external database or other business effects are not atomic with journal finalization. An exception or uncertain outcome halts that run; inspect actual state instead of retrying. This candidate does not provide a hard callback timeout, isolation of hostile code, exactly-once execution across crashes, or forensic authenticity against a malicious host.
+- The registered application lab uses only disposable generated SQLite documents, not production accounts or databases. See [the registration guide](docs/REGISTERED_TOOLS.md) for supported types, interfaces and limits.
 
 ## Limitations and deployment
 

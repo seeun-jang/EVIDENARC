@@ -9,8 +9,8 @@ import sys
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    parser = argparse.ArgumentParser(prog="evidenarc", description="EVIDENARC local synthetic Security Lab")
-    parser.add_argument("command", choices=("lab", "gateway", "api-test", "report", "verify", "dashboard", "agent-demo"))
+    parser = argparse.ArgumentParser(prog="evidenarc", description="EVIDENARC local runtime authorization labs")
+    parser.add_argument("command", choices=("lab", "gateway", "api-test", "report", "verify", "dashboard", "agent-demo", "registered-demo", "registered-verify"))
     if not argv or argv[0] in ("-h", "--help"):
         parser.print_help()
         return
@@ -33,6 +33,12 @@ def main(argv=None):
     elif command == "agent-demo":
         from .agent_example import demo_main
         demo_main(args)
+    elif command == "registered-demo":
+        from .registered_demo import main as registered
+        registered(args)
+    elif command == "registered-verify":
+        from .registered_verify import main as registered_check
+        registered_check(args)
     else:
         if args:
             parser.error(f"{command} accepts no additional arguments")

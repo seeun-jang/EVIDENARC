@@ -32,6 +32,8 @@ Evidence + Arc. EVIDENARC is a model-independent runtime authorization and repro
 >
 > A local tool gateway, Python SDK, benchmark harness and optional offline dashboard. No hosted service, paid API key or additional frontend server is required for the scripted Security Lab. It is not a general-purpose OS sandbox or a promise of universal prompt-injection immunity.
 
+> **Development candidate (source checkout):** `0.2.0.dev1` adds an opt-in [registered application tool SDK and loopback HTTP adapter](docs/REGISTERED_TOOLS.md). Developers can register their own trusted Python callbacks, explicit schemas and task-scoped permissions rather than being limited to the original fixed Security Lab vocabulary. The PyPI installation commands below still identify the previously published `0.2.0.dev0` version, which does not contain this feature. The candidate has not yet been published.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev0/) as version 0.2.0.dev0.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateway.
@@ -147,7 +149,7 @@ The Linux image runs a non-root process, has a read-only root filesystem, drops 
 | Database or document agent | Read an assigned record and propose a permitted update | Restrict resource, operation and permitted values; record decisions | Synthetic SQLite-backed fixtures only; no production database or document connector |
 | Security/QA engineer | Test agent behavior after a prompt, model or policy change | Compare unauthorized effects, normal-task success and bounded recovery with fixed cases | Reproducible A/B/C replay and the separately documented local live-model experiments |
 
-The scenarios describe potential uses; they are not claims that EVIDENARC has been deployed in production applications. Instead of adding security checks only to a model's prompt, place the enforcement point between the agent and each protected tool.
+The scenarios describe potential uses; they are not claims that EVIDENARC has been deployed in production applications. The table describes the published `0.2.0.dev0` release. The source candidate adds [custom registered tool mediation](docs/REGISTERED_TOOLS.md) to make opt-in integration possible for application-owned callbacks; each real application still needs its own trusted handlers and verification. Instead of adding security checks only to a model's prompt, place the enforcement point between the agent and each protected tool.
 
 ### When should I integrate it?
 
@@ -167,6 +169,8 @@ Yes, at the design level: the Engine checks typed requests and trusted authoriza
 | Another coding agent, local model or hosted model API | Potential integration via a tool-call adapter if the host allows exclusive mediation of tool execution. These model/framework combinations have not been validated; no universal plugin or automatic protection is provided. |
 
 See [Integration](#integration) for an executable SDK example and the boundaries that any new adapter must preserve.
+
+For the source candidate, see the [registered tool integration tutorial](docs/REGISTERED_TOOLS.md), including an independent document application with real SQLite reads and updates, proposal-only Python and local HTTP interfaces, and verification of persisted application and policy records.
 
 ## Verified results
 
@@ -255,6 +259,8 @@ The runtime verifier is not an additional language model. It checks a typed tool
 [Architecture and threat model](docs/ARCHITECTURE.md) · [HTTP API](docs/API.md)
 
 ## Integration
+
+The examples in this section demonstrate the released `0.2.0.dev0` synthetic API and OpenCode lab. For registering your **own** callbacks rather than the fixed synthetic scenarios, use the separate [registered-tools SDK and HTTP guide](docs/REGISTERED_TOOLS.md) in the `0.2.0.dev1` source candidate. It does not alter the prior benchmarks or existing API.
 
 ### 1. Try the installed SDK without a model or API key
 

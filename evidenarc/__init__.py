@@ -1,3 +1,3 @@
-"""EVIDENARC: local, synthetic-only runtime authorization prototype."""
+"""EVIDENARC: local runtime authorization and adversarial testing preview."""
 
-__version__ = "0.2.0.dev0"
+__version__ = "0.2.0.dev1"

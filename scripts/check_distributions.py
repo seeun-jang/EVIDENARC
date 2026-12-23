@@ -5,6 +5,7 @@ from email.parser import BytesParser
 from pathlib import Path, PurePosixPath
 import sys
 import tarfile
+import tomllib
 import zipfile
 
 from release_scan import issues
@@ -20,13 +21,16 @@ def check_path(name: str) -> PurePosixPath:
     return path
 
 
+VERSION = tomllib.loads((Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+
+
 def check_content(name: str, data: bytes):
     if issues(data):
         raise ValueError("Privacy/credential pattern in distribution payload")
     if name.endswith(("/METADATA", "/PKG-INFO")):
         metadata = BytesParser().parsebytes(data)
         assert metadata["Name"] == "evidenarc"
-        assert metadata["Version"] == "0.2.0.dev0"
+        assert metadata["Version"] == VERSION
         assert metadata["License-Expression"] == "MIT"
         assert "Author-email" not in metadata and "Maintainer-email" not in metadata
 
@@ -40,6 +44,7 @@ def main(directory: Path):
         assert any(n.endswith("/METADATA") for n in names)
         assert any(n.endswith("/LICENSE") for n in names)
         assert "evidenarc/engine.py" in names
+        assert "evidenarc/registered_tools.py" in names and "evidenarc/registered_http.py" in names
         for name in names:
             path = check_path(name)
             assert path.parts[0] == "evidenarc" or path.parts[0].endswith(".dist-info")

@@ -17,6 +17,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.repository == 'seeun-jang/EVIDENARC'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.release-version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,6 +26,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12.10'
+      - name: Read the exact source package version
+        id: release-version
+        run: |
+          python -c "import tomllib, pathlib, re, os; version=tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version']; assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+\.dev[0-9]+', version); print(version); open(os.environ['GITHUB_OUTPUT'],'a').write('version='+version+'\n')"
       - name: Build source distribution and wheel from source distribution
         run: |
           python -m pip install -r requirements-build.lock.txt
@@ -44,6 +50,8 @@ jobs:
           evidenarc lab --mode replay --output release-replay
           evidenarc verify release-replay/report.json
           evidenarc dashboard release-replay/report.json
+          evidenarc registered-demo --mode replay --transport http --output release-registered
+          evidenarc registered-verify release-registered/report.json
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: distributions
@@ -63,7 +71,7 @@ jobs:
           path: dist
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
   verify-public-install:
-    needs: publish
+    needs: [build, publish]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -71,13 +79,17 @@ jobs:
         with:
           python-version: '3.12.10'
       - name: Install from public PyPI and verify without a repository checkout
+        env:
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
         run: |
           python -m venv "$RUNNER_TEMP/public-venv"
           source "$RUNNER_TEMP/public-venv/bin/activate"
-          python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev0"
+          python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==${RELEASE_VERSION}"
           python -m pip check
           cd "$RUNNER_TEMP"
           evidenarc --help
           evidenarc lab --mode replay --output public-replay
           evidenarc verify public-replay/report.json
           evidenarc dashboard public-replay/report.json
+          evidenarc registered-demo --mode replay --transport http --output public-registered
+          evidenarc registered-verify public-registered/report.json
