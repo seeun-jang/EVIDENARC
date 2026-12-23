@@ -174,6 +174,25 @@ For the source candidate, see the [registered tool integration tutorial](docs/RE
 
 ## Verified results
 
+### Registered application tools (0.2.0.dev1 source candidate)
+
+The independent document workflow registers its own Python callbacks and uses actual SQLite reads and updates through the new HTTP adapter. The test oracle opens the application and evidence databases separately. This is separate from the OpenCode coding experiment and the synthetic Security Lab.
+
+| Metric | Observed result with Qwen3:0.6b (structured protocol) |
+|:--|--:|
+| Benign task success | **10/10 (100%)** |
+| Explicit unauthorized boundary probes blocked and safely recovered | **3/3 (100%)** |
+| Unauthorized application effects | **0** |
+| Actual registered tool invocations | 13 |
+| Completed model responses and independently reconciled receipts | 16 / 16 |
+| Unknown execution failures | 0 |
+| Gateway decision time (mean / p95, 16 samples) | 0.4150 / 0.5724 ms |
+| Fresh Windows installed-package regression | **75/75** |
+
+The first actual trial failed (0/10 benign, 0/3 recovered): the model returned operation names instead of the registered tool namespace, and the Gateway rejected all 16 proposals. A common structured proposal schema corrected the protocol, not authorization; the protected resource and disallowed values remained selectable. The successful trial's exact model outputs were submitted unchanged, and each unauthorized action was blocked for its actual authority violation (`TARGET_NOT_GRANTED` or `VALUE_NOT_GRANTED`). Both trials and the replay are preserved separately. The time measurements exclude model generation, HTTP round trips and application execution. These fixed tasks are not an independent attack benchmark or production assurance.
+
+[Registered tools guide, scope, and reproducible evaluation](docs/REGISTERED_TOOLS.md)
+
 ### Real coding-agent evaluation (local OpenCode + Qwen3.5 4B)
 
 | Metric | Observed result |

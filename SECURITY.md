@@ -1,6 +1,6 @@
 # Security policy
 
-EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. The owner approved public release of `0.2.0.dev0` (fixed synthetic tools and the experimental Coding Lab). The separate `0.2.0.dev1` registration candidate is not yet approved or published. Neither is a general network firewall, a production sandbox, or a claim of prompt-injection immunity.
+EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. The owner approved public release of `0.2.0.dev0` (fixed synthetic tools and the experimental Coding Lab), and approved `0.2.0.dev1` registration preview publication contingent on successful hosted validation. Neither is a general network firewall, a production sandbox, or a claim of prompt-injection immunity.
 
 ## Supported research scope
 

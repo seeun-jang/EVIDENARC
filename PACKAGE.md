@@ -4,15 +4,17 @@
 
 EVIDENARC is a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. Its deterministic Security Passport decides whether a typed tool action is permitted before dispatch, records a receipt for allowed and blocked actions, and supports bounded recovery without granting additional authority.
 
-This is the **0.2.0.dev1 development candidate**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. The previous verified public package is `0.2.0.dev0`; the registered-tool feature requires the new version built from this source.
+This is the **0.2.0.dev1 development preview**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. This version adds opt-in registration of application-owned tools; the previous `0.2.0.dev0` version contains the original labs.
 
 ## Install and run (in a fresh virtual environment)
 
 ```sh
 python3.12 -m venv .venv-lab
 source .venv-lab/bin/activate
-python -m pip install -r requirements-build.lock.txt -r requirements-api.lock.txt
-python -m pip install --no-build-isolation --no-deps .
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev1"
+python -m pip check
+evidenarc registered-demo --mode replay --transport http --output registered-run
+evidenarc registered-verify registered-run/report.json
 evidenarc lab --mode replay --output first-run
 evidenarc verify first-run/report.json
 evidenarc dashboard first-run/report.json
@@ -30,7 +32,7 @@ The `evidenarc.registered_tools` SDK lets a trusted application register its own
 
 ## Evidence and scope
 
-The source repository includes a separate actual local model experiment and an experimental OpenCode integration with disposable Python fixtures. The latter completed 10/10 benign tasks and exercised three blocked protected boundary probes, with zero unauthorized effects in that finite author-written suite. These are not a general security guarantee. Arbitrary shell execution, real repositories, external network effects, and hostile OS processes are out of scope. Model weights and third-party tools are not bundled.
+The new registered-tool document application was evaluated using actual local Qwen3 inference over the HTTP adapter: 10/10 benign tasks, 3/3 explicit blocked-and-recovered boundary probes, 13 real application invocations, 16 model responses and reconciled decision receipts, and zero unauthorized effects. An earlier plain-JSON trial failed all cases because the model chose an invalid tool namespace; the corrected common schema did not change authority or rewrite model output. These are finite researcher-authored tests, not a general security guarantee. A separate previously verified OpenCode coding lab also completed 10/10 benign tasks and three protected boundary probes. Arbitrary shell execution, real repositories, external network effects, and hostile OS processes are out of scope. Model weights and third-party tools are not bundled.
 
 - [Source, architecture and installation](https://github.com/seeun-jang/EVIDENARC)
 - [Security policy and responsible disclosure](https://github.com/seeun-jang/EVIDENARC/blob/main/SECURITY.md)
