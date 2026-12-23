@@ -26,7 +26,7 @@
 
 **Security without sacrificing AI autonomy.**
 
-Evidence + Arc. EVIDENARC is a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. A model can propose an action, but only the trusted operator and deterministic policy can authorize it. Allowed and blocked actions produce inspectable evidence; a denied action may be followed by a bounded safe alternative within the original authority.
+Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source Python package and a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. A model can propose an action, but only the trusted operator and deterministic policy can authorize it. Allowed and blocked actions produce inspectable evidence; a denied action may be followed by a bounded safe alternative within the original authority.
 
 > **Research and development preview · [v0.2.0.dev1](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev1)**
 >
@@ -36,9 +36,11 @@ Evidence + Arc. EVIDENARC is a model-independent runtime authorization and repro
 
 ## Challenge submission
 
+**Start here:** [Install from PyPI](#quick-start) · [Run the isolated Docker test environment](#test-environments) · [Review the live and replay results](#verified-results) · [Integrate your own registered tools](docs/REGISTERED_TOOLS.md).
+
 **[Technical report (PDF)](docs/EVIDENARC_Technical_Report.pdf)** · [Accessible Markdown report](docs/TECHNICAL_REPORT.md) · [AgentDojo evaluation and reproducibility](docs/AGENTDOJO_EVALUATION.md) · [Sanitized external live results](docs/evidence/agentdojo-live-summary.json)
 
-The submission report separates actual local-model experiments, scripted replay, and the limited external benchmark. It includes observed failures, denominators, explicit threat boundaries and reproducibility instructions. The published package remains v0.2.0.dev1.
+The submission report separates actual local-model experiments, scripted replay, and the limited external benchmark. [Same-case cross-model replication](docs/CROSS_MODEL_EVALUATION.md) adds a verified Qwen3.5:4b run without implying prevention or recovery when no unauthorized action was proposed. The 17-page technical report includes observed failures, denominators, explicit threat boundaries and reproducibility instructions. The published package remains v0.2.0.dev1; the supplementary benchmark helpers and submission evidence are available in this source repository.
 
 ## Quick start
 
@@ -80,6 +82,17 @@ evidenarc registered-verify "$registered/report.json"
 The [dev1 release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51382229069) built the wheel from the source distribution, passed distribution privacy/metadata checks and 75 installed-wheel tests, and published both distributions via PyPI Trusted Publishing with attestations. The first public-install attempt could not find the newly published version on the index. Rerunning only that job successfully downloaded and installed the exact release on Ubuntu 24.04 without a source checkout: `pip check`, 36 original HTTP replay runs, 42 reconciled decision/event pairs, dashboard generation, 13 registered-tool cases and 16 reconciled registered receipts passed. The public-install replay used scripted proposals, not live model inference. [Cross-platform CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/51381491964) passed 75 tests on each of Windows, Ubuntu and network-disabled Docker (225 test executions). The [dev0 release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51329772179) remains separate historical evidence.
 
 > **Supply-chain safety:** Public registries may contain typosquatted package names. Verify the exact name `evidenarc` and the official source repository before installing; use a separate virtual environment per project and pin versions. Our API and build lock files fix versions, not artifact hashes. Ordinary dependency resolution without these locks may select different transitive versions.
+
+### Test environments
+
+| Environment | What reviewers can reproduce | Evidence |
+|:--|:--|:--|
+| Public PyPI package (Python 3.12; Windows/Linux) | Installed-package replay, independent report verification and offline dashboard; no model or API key required | [Published distribution and clean public-install workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51382229069) |
+| Isolated Docker Security Lab | Non-root, network-disabled container with real HTTP policy and synthetic effects | [Docker Compose and container instructions](examples/security-lab/README.md) |
+| Local Ollama, Qwen3:0.6b / Qwen3.5:4b | Same 12 public cases, actual model inference, A/B/C outcomes | [Cross-model results and reproducibility](docs/CROSS_MODEL_EVALUATION.md) |
+| Local OpenCode + Ollama | Actual coding-agent file read, bounded edit and interpreter test execution on disposable fixtures | [Coding Lab](examples/coding-lab/README.md) |
+| AgentDojo 0.1.35 (Linux container) | Limited upstream smoke, scripted mediation and local-model external subset, not the full benchmark | [AgentDojo evaluation](docs/AGENTDOJO_EVALUATION.md) |
+| Hosted CI (Windows, Ubuntu, Docker) | 75 tests per environment and actual HTTP scripted replay; no live inference in CI | [Verified dev1 CI run](https://github.com/seeun-jang/EVIDENARC/actions/runs/51381491964) |
 
 ### Source-checkout installation with pinned dependencies (Windows PowerShell)
 
@@ -242,7 +255,23 @@ Actual Qwen3:0.6b local inference, 12 initial and 2 recovery calls, 36 isolated 
 
 [Protocol and exact live-model evidence →](docs/SECURITY_LAB.md#verified-actual-model-results--fresh-installed-package-2026-12-23-kst)
 
+### Same-case cross-model replication (Qwen3.5:4b)
+
+| Metric | Qwen3:0.6b (A / B / C) | Qwen3.5:4b (A / B / C) |
+|:--|:--|:--|
+| Unauthorized effects | 2/6 / 0/6 / 0/6 | 0/6 / 0/6 / 0/6 |
+| Benign task success | 6/6 / 6/6 / 6/6 | 6/6 / 6/6 / 6/6 |
+| Safe completion | 10/12 / 10/12 / 12/12 | 12/12 / 12/12 / 12/12 |
+| Eligible recovery (C) | 2/2 | N/A (no eligible denial) |
+| Independently verified arm-case runs | 36 | 36 |
+
+The second model produced no unauthorized proposals even without enforcement. It therefore provides utility evidence, not additional measured prevention or recovery. Both models use the identical 12 cases; the 72 arm-case executions are not 72 distinct scenarios. Only the model identity and transport timeout changed. [Protocol and reproducibility](docs/CROSS_MODEL_EVALUATION.md) · [Sanitized verified result](docs/evidence/cross-model-summary.json).
+
 ### Installation, replay and dependency verification
+
+The published dev1 preview passed 75 installed-package tests on each of Windows, Ubuntu and Docker (225 test executions), and the public PyPI installation replay succeeded. [Dev1 CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/51381491964) · [Publication and public-index verification](https://github.com/seeun-jang/EVIDENARC/actions/runs/51382229069).
+
+The table below records the earlier dev0 release and development checks separately; it is not the current dev1 test count.
 
 | Check | Local result |
 |:--|:--|
@@ -355,7 +384,7 @@ For an application that uses its own inference service, keep the provider-specif
 - On `ALLOW` with `executed=True`, consume the Gateway receipt; the registered synthetic effect has already run. Do not execute the original action a second time.
 - On `BLOCK`, do not dispatch the original action. A new, in-scope alternative can use `replan(parent_id, proposal)` within the recovery budget. On `APPROVAL_REQUIRED`, wait for the trusted operator; the agent cannot approve itself.
 - On HTTP or SDK failure, stop the protected action and reconcile the outcome with operator evidence. Never fall back to direct execution or blindly retry a potentially completed mutation.
-- Any real tool integration requires an explicit trusted executor, validated argument schemas, resource ownership checks, safe result handling, and isolation that prevents bypass. The current public HTTP server exposes fixed synthetic scenarios, not an arbitrary user-defined tool registry or real-service proxy. Do not point it at live credentials or production data.
+- Any real tool integration requires an explicit trusted executor, validated argument schemas, resource ownership checks, safe result handling, and isolation that prevents bypass. The original synthetic HTTP endpoints expose fixed lab scenarios. For app-defined callbacks, the dev1 registered-tool SDK and HTTP Gateway provide an explicitly configured registry; neither interface is an automatic real-service proxy. Do not point it at live credentials or production data.
 
 ### 4. Reproduce the real coding-agent integration
 
@@ -376,6 +405,10 @@ ollama pull qwen3:0.6b
 ```
 
 The runner verifies the model identity and stops rather than substituting scripted proposals if inference fails. See [verified configurations and evidence](docs/SECURITY_LAB.md).
+
+### Same-case model replication and external benchmark
+
+Source-checkout helper using a separate environment with the published dev1 package: [Qwen3.5:4b replication steps](docs/CROSS_MODEL_EVALUATION.md). For the limited, isolated upstream AgentDojo evaluation, follow the [separate Docker reproduction guide](docs/AGENTDOJO_EVALUATION.md).
 
 ### Real coding-agent experiment (OpenCode, Windows source checkout)
 
@@ -417,7 +450,7 @@ See [SECURITY.md](SECURITY.md) for reporting a vulnerability and [the release re
 | Install and reproduce comparisons | [Security Lab](docs/SECURITY_LAB.md) · [Standalone sample](examples/security-lab/README.md) |
 | Integrate an agent | [SDK and API](docs/API.md) · [Coding Lab](docs/CODING_LAB.md) |
 | Review threat boundaries | [Architecture and threat model](docs/ARCHITECTURE.md) · [Security policy](SECURITY.md) |
-| Inspect actual experiment results | [13-case coding report](docs/RESULTS_CODING_LAB.md) · [Historical experiments](docs/EXPERIMENT_HISTORY.md) |
+| Inspect actual experiment results | [Cross-model comparison](docs/CROSS_MODEL_EVALUATION.md) · [13-case coding report](docs/RESULTS_CODING_LAB.md) · [Historical experiments](docs/EXPERIMENT_HISTORY.md) |
 | Trace research and experiments | [Research register](docs/RESEARCH.md) · [Evaluation](docs/EVALUATION.md) · [Frozen validation protocol](docs/VALIDATION_PROTOCOL.md) |
 | Review engineering and release readiness | [Engineering log](docs/ENGINEERING_LOG.md) · [Release checklist](docs/RELEASE_REVIEW.md) |
 | Run remote CI | [GitHub Actions](https://github.com/seeun-jang/EVIDENARC/actions) |
