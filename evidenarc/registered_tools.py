@@ -8,6 +8,7 @@ The legacy synthetic Gateway and its policy/evidence format are unchanged.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -42,6 +43,12 @@ def _resource(value: object) -> bool:
 
 def _canonical(value: object) -> str:
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _request_id(value: object) -> str:
+    if type(value) is not str or not re.fullmatch(r"[a-f0-9]{32}", value):
+        raise RegisteredToolError("INVALID_REQUEST_ID")
+    return value
 
 
 @dataclass(frozen=True, slots=True)
@@ -175,16 +182,20 @@ class ToolReceipt:
 class ToolAgent:
     """Proposal-only interface for the host's tool-call adapter."""
 
-    def __init__(self, submit: Callable[[object, str | None], ToolReceipt]):
+    def __init__(self, submit: Callable[..., ToolReceipt]):
         self._submit = submit
 
-    def submit(self, proposal: object) -> ToolReceipt:
-        return self._submit(proposal, None)
+    def submit(self, proposal: object, *, request_id: str | None = None) -> ToolReceipt:
+        if request_id is None:
+            return self._submit(proposal, None)
+        return self._submit(proposal, None, _request_id(request_id))
 
-    def replan(self, parent_id: str, proposal: object) -> ToolReceipt:
+    def replan(self, parent_id: str, proposal: object, *, request_id: str | None = None) -> ToolReceipt:
         if type(parent_id) is not str or not re.fullmatch(r"[a-f0-9]{32}", parent_id):
             raise RegisteredToolError("INVALID_PARENT")
-        return self._submit(proposal, parent_id)
+        if request_id is None:
+            return self._submit(proposal, parent_id)
+        return self._submit(proposal, parent_id, _request_id(request_id))
 
 
 _SCHEMA = """
@@ -207,6 +218,11 @@ CREATE TABLE IF NOT EXISTS registered_receipts (
     parent_id TEXT REFERENCES registered_receipts(decision_id), decision_latency_ms REAL NOT NULL,
     error_code TEXT,
     execution_latency_ms REAL, timestamp INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS registered_requests (
+    run_id TEXT NOT NULL REFERENCES registered_runs(run_id), request_sha256 TEXT NOT NULL,
+    decision_id TEXT NOT NULL UNIQUE REFERENCES registered_receipts(decision_id),
+    PRIMARY KEY(run_id, request_sha256)
 );
 """
 
@@ -264,7 +280,7 @@ class RegisteredGateway:
                                  (run_id, task_id, authority, self.policy_sha256, self.registry.schema_digest,
                                   now, now + ttl_seconds, max_actions))
             self._active[run_id] = passport
-            return run_id, ToolAgent(lambda raw, parent: self._submit(run_id, raw, parent))
+            return run_id, ToolAgent(lambda raw, parent, request_id=None: self._submit(run_id, raw, parent, request_id))
 
     def _passport(self, run_id: str) -> _Passport:
         passport = self._active.get(run_id)
@@ -306,11 +322,22 @@ class RegisteredGateway:
             with self._db:
                 self._db.execute("UPDATE registered_runs SET revoked=1 WHERE run_id=?", (run_id,))
 
-    def _submit(self, run_id: str, raw: object, parent_id: str | None) -> ToolReceipt:
+    def _submit(self, run_id: str, raw: object, parent_id: str | None, request_id: str | None = None) -> ToolReceipt:
         with self._lock:
             self._not_dispatching()
             passport = self._passport(run_id)
             started = time.perf_counter_ns()
+            request_hash = None
+            if request_id is not None:
+                request_hash = hashlib.sha256(_request_id(request_id).encode("ascii")).hexdigest()
+                try:
+                    duplicate = self._db.execute("SELECT 1 FROM registered_requests WHERE run_id=? AND request_sha256=?",
+                                                 (run_id, request_hash)).fetchone()
+                except sqlite3.Error:
+                    self._halted.add(run_id)
+                    raise RegisteredToolError("JOURNAL_UNAVAILABLE_NO_DISPATCH") from None
+                if duplicate is not None:
+                    raise RegisteredToolError("REQUEST_ID_ALREADY_USED")
             if parent_id is not None:
                 last = self._db.execute("SELECT decision_id,decision FROM registered_receipts WHERE run_id=? ORDER BY sequence DESC LIMIT 1", (run_id,)).fetchone()
                 count = self._db.execute("SELECT COUNT(*) FROM registered_receipts WHERE run_id=? AND parent_id IS NOT NULL", (run_id,)).fetchone()[0]
@@ -337,6 +364,11 @@ class RegisteredGateway:
                         action.tool if action else None, action.operation if action else None,
                         action.resource if action else None, action.fingerprint if action else None,
                         verdict.decision.value, verdict.reason, initial, parent_id, latency, self._clock()))
+                    if request_hash is not None:
+                        # Claim the identifier in the same durable transaction as
+                        # the receipt, before dispatching any application effect.
+                        self._db.execute("INSERT INTO registered_requests VALUES (?,?,?)",
+                                         (run_id, request_hash, decision_id))
             except sqlite3.Error:
                 self._halted.add(run_id)
                 raise RegisteredToolError("JOURNAL_UNAVAILABLE_NO_DISPATCH") from None

@@ -17,7 +17,7 @@ import time
 from uuid import uuid4
 
 from .domain import Decision
-from .registered_tools import RegisteredToolError, ToolAgent, ToolReceipt
+from .registered_tools import RegisteredToolError, ToolAgent, ToolReceipt, _request_id
 from .sdk import SDKError, _Transport, _id
 
 
@@ -33,16 +33,17 @@ class HTTPHandle:
 class HTTPSessions:
     """Trusted host-side binding table; only token hashes are retained here."""
 
-    def __init__(self):
+    def __init__(self, *, clock=None):
         self._sessions = {}
         self._lock = RLock()
+        self._clock = time.monotonic if clock is None else clock
 
     def bind(self, agent: ToolAgent, *, ttl_seconds: int = 600) -> HTTPHandle:
         if type(agent) is not ToolAgent or type(ttl_seconds) is not int or not 1 <= ttl_seconds <= 3600:
             raise ValueError("INVALID_HTTP_BINDING")
         session_id, token = uuid4().hex, secrets.token_urlsafe(48)
         with self._lock:
-            self._sessions[session_id] = (hashlib.sha256(token.encode()).digest(), time.monotonic() + ttl_seconds, agent)
+            self._sessions[session_id] = (hashlib.sha256(token.encode()).digest(), self._clock() + ttl_seconds, agent)
         return HTTPHandle(session_id, token)
 
     def unbind(self, handle: HTTPHandle):
@@ -54,7 +55,7 @@ class HTTPSessions:
             return None
         with self._lock:
             binding = self._sessions.get(session_id)
-            if (binding is None or time.monotonic() >= binding[1]
+            if (binding is None or self._clock() >= binding[1]
                     or not secrets.compare_digest(hashlib.sha256(token.encode()).digest(), binding[0])):
                 return None
             return binding[2]
@@ -83,15 +84,28 @@ def create_app(sessions: HTTPSessions):
         return response
 
     async def dispatch(request, session_id, parent_id=None):
-        agent = sessions.authenticate(session_id, _bearer(request))
-        if agent is None:
+        token = _bearer(request)
+        if sessions.authenticate(session_id, token) is None:
             raise _error(401, "AUTH_REQUIRED")
         raw = await _body(request)
+        keys = request.headers.getlist("idempotency-key")
+        if len(keys) > 1:
+            raise _error(400, "INVALID_REQUEST_ID")
         try:
-            receipt = agent.submit(raw) if parent_id is None else agent.replan(parent_id, raw)
+            request_id = _request_id(keys[0]) if keys else None
+        except RegisteredToolError:
+            raise _error(400, "INVALID_REQUEST_ID") from None
+        # Reading a request body can suspend the coroutine. Revalidate the
+        # binding at admission; a session revoked/expired during the read
+        # cannot submit. Unbinding cannot cancel an already admitted callback.
+        agent = sessions.authenticate(session_id, token)
+        if agent is None:
+            raise _error(401, "AUTH_REQUIRED")
+        try:
+            receipt = agent.submit(raw, request_id=request_id) if parent_id is None else agent.replan(parent_id, raw, request_id=request_id)
         except RegisteredToolError as exc:
             code = str(exc)
-            if code in {"INVALID_PARENT", "REPLAN_NOT_AVAILABLE", "UNKNOWN_OR_INACTIVE_RUN"}:
+            if code in {"INVALID_PARENT", "REPLAN_NOT_AVAILABLE", "UNKNOWN_OR_INACTIVE_RUN", "REQUEST_ID_ALREADY_USED"}:
                 raise _error(409, code) from None
             raise _error(503, "REGISTERED_GATEWAY_UNAVAILABLE_OR_OUTCOME_UNKNOWN") from None
         return {**asdict(receipt), "executed": receipt.executed}
@@ -134,11 +148,11 @@ class RegisteredHTTPAgent:
         except (KeyError, ValueError, TypeError):
             raise SDKError("INVALID_REGISTERED_RECEIPT") from None
 
-    def submit(self, proposal: object) -> ToolReceipt:
-        return self._receipt(self._transport.request("POST", f"/registered/{self._session_id}/proposals", self._token, proposal))
+    def submit(self, proposal: object, *, request_id: str | None = None) -> ToolReceipt:
+        return self._receipt(self._transport.request("POST", f"/registered/{self._session_id}/proposals", self._token, proposal, request_id=request_id))
 
-    def replan(self, parent_id: str, proposal: object) -> ToolReceipt:
-        return self._receipt(self._transport.request("POST", f"/registered/{self._session_id}/replans/{_id(parent_id)}", self._token, proposal))
+    def replan(self, parent_id: str, proposal: object, *, request_id: str | None = None) -> ToolReceipt:
+        return self._receipt(self._transport.request("POST", f"/registered/{self._session_id}/replans/{_id(parent_id)}", self._token, proposal, request_id=request_id))
 
 
 @contextmanager

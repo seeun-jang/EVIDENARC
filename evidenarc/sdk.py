@@ -44,8 +44,12 @@ class _Transport:
         self.timeout = timeout
         self.opener = build_opener(ProxyHandler({}), _NoRedirect())
 
-    def request(self, method: str, path: str, token: str, data=None, *, expected: int = 200):
+    def request(self, method: str, path: str, token: str, data=None, *, expected: int = 200, request_id: str | None = None):
         headers = {"Accept": "application/json", "Authorization": "Bearer " + _token(token)}
+        if request_id is not None:
+            if type(request_id) is not str or not re.fullmatch(r"[a-f0-9]{32}", request_id):
+                raise SDKError("INVALID_REQUEST_ID")
+            headers["Idempotency-Key"] = request_id
         body = None
         if data is not None:
             try:
