@@ -19,9 +19,13 @@ call RUN_DEPENDENCY_AUDIT.cmd > "%CHECK%\dependency-audit.log" 2>&1
 set "AUDIT_EXIT=%ERRORLEVEL%"
 cd /d "%~dp0"
 echo Dependency audit exit code: %AUDIT_EXIT%
-echo Windows install: %WIN_EXIT%> "%CHECK%\exit-codes.txt"
-echo Linux Docker: %DOCKER_EXIT%>> "%CHECK%\exit-codes.txt"
-echo Dependency audit: %AUDIT_EXIT%>> "%CHECK%\exit-codes.txt"
+(
+  echo Windows install: %WIN_EXIT%
+  echo Linux Docker: %DOCKER_EXIT%
+  echo Dependency audit: %AUDIT_EXIT%
+) > "%CHECK%\exit-codes.txt"
+if not exist "%CHECK%\exit-codes.txt" exit /b 1
+for %%F in ("%CHECK%\exit-codes.txt") do if %%~zF LEQ 0 exit /b 1
 echo Evidence: %CHECK%
 if not "%WIN_EXIT%"=="0" exit /b 1
 if not "%DOCKER_EXIT%"=="0" exit /b 1

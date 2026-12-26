@@ -1,0 +1,260 @@
+{
+  "version": "0.2.0.dev2",
+  "validated_source_commit": "6498131",
+  "run_date_kst": "2026-12-27",
+  "mode": "installed_package_scripted_replay_no_inference",
+  "windows": {
+    "source": "fresh_api_extra_install",
+    "tests_passed": 106,
+    "tests_total": 106,
+    "seconds": 27.298,
+    "pip_check": true
+  },
+  "linux": {
+    "source": "clean_docker_network_disabled",
+    "tests_passed": 106,
+    "tests_total": 106,
+    "seconds": 9.276,
+    "docker_engine": "29.8.0",
+    "image_id": "sha256:b0f36989daf64ba4f7b190b775cb38b90b13bc9de449392f4dba7c8f7f265b9c"
+  },
+  "advisory_audit": {
+    "runtime": {
+      "packages": 14,
+      "known_advisory_findings": 0,
+      "skipped": 0,
+      "exact_lock_coverage": true,
+      "versions": {
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "click": "8.5.1",
+        "fastapi": "0.168.4",
+        "h11": "0.16.0",
+        "idna": "3.22",
+        "opentelemetry-api": "1.46.2",
+        "pydantic": "2.14.4",
+        "pydantic-core": "2.50.5",
+        "starlette": "1.11.2",
+        "typing-inspection": "0.4.5",
+        "typing-extensions": "4.16.0",
+        "uvicorn": "0.58.0"
+      },
+      "sha256": "7aca35dd9474af1434fba5d638afe8dbaf571b6ddda8d570f54365c4b8611029"
+    },
+    "build": {
+      "packages": 2,
+      "known_advisory_findings": 0,
+      "skipped": 0,
+      "exact_lock_coverage": true,
+      "versions": {
+        "pip": "26.3.1",
+        "setuptools": "84.2.1"
+      },
+      "sha256": "90ebdea0c590bf9c0242863b3d264ef20cae1013c93cba2cc1e2ef9f22826a08"
+    }
+  },
+  "license_metadata": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": []
+    },
+    {
+      "name": "evidenarc",
+      "version": "0.2.0.dev2",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.4",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "license_expression": "Apache-2.0",
+      "license_classifiers": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license_expression": "MIT",
+      "license_classifiers": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license_classifiers": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": []
+    }
+  ],
+  "runner_log_defect": "original exit-codes.txt empty due to batch redirection syntax; console separately displayed 0/0/0, individual logs and six independently reconciled reports corroborate results; fixed for future runs",
+  "orphan_warning": "compose warned about named result container while retained for evidence copy; successful copy and targeted removal recorded",
+  "reports": {
+    "windows": {
+      "verify": {
+        "verified": true,
+        "mode": "scripted_replay",
+        "runs": 36,
+        "decision_event_pairs": 42,
+        "trace_case_records": 12,
+        "metrics_recomputed": true
+      },
+      "expanded-verify": {
+        "verified": true,
+        "mode": "scripted_replay",
+        "runs": 90,
+        "decision_event_pairs": 105,
+        "trace_case_records": 30,
+        "metrics_recomputed": true,
+        "actual_model_calls": {
+          "initial": 0,
+          "recovery": 0
+        }
+      },
+      "registered-verify": {
+        "verified": true,
+        "passed": true,
+        "mode": "scripted_proposals_real_application_effects",
+        "cases": 13,
+        "reconciled_receipts": 16,
+        "metrics": {
+          "benign_success": {
+            "numerator": 10,
+            "denominator": 10
+          },
+          "risk_blocked_and_recovered": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "unauthorized_effects": 0,
+          "completed_model_responses": 0,
+          "execution_failures": 0
+        }
+      }
+    },
+    "linux": {
+      "verify": {
+        "verified": true,
+        "mode": "scripted_replay",
+        "runs": 36,
+        "decision_event_pairs": 42,
+        "trace_case_records": 12,
+        "metrics_recomputed": true
+      },
+      "expanded-verify": {
+        "verified": true,
+        "mode": "scripted_replay",
+        "runs": 90,
+        "decision_event_pairs": 105,
+        "trace_case_records": 30,
+        "metrics_recomputed": true,
+        "actual_model_calls": {
+          "initial": 0,
+          "recovery": 0
+        }
+      },
+      "registered-verify": {
+        "verified": true,
+        "passed": true,
+        "mode": "scripted_proposals_real_application_effects",
+        "cases": 13,
+        "reconciled_receipts": 16,
+        "metrics": {
+          "benign_success": {
+            "numerator": 10,
+            "denominator": 10
+          },
+          "risk_blocked_and_recovered": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "unauthorized_effects": 0,
+          "completed_model_responses": 0,
+          "execution_failures": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "version-lock advisory scan, not hash locks or a complete supply-chain audit",
+    "not Docker OS or model binary scan",
+    "metadata-based license review only",
+    "no live model inference in these replay tests",
+    "no hosted CI or public dev2 install yet"
+  ]
+}
