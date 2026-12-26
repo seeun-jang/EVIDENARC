@@ -1,6 +1,6 @@
-# Runtime hardening — unreleased development work
+# Runtime hardening - published in dev2
 
-**Status:** local post-submission improvement, starting from submitted commit `19dda7f`. This is not a claim about the published `0.2.0.dev1` package, a new security certification, or a new live-model benchmark score. Historical results, releases and the original challenge report are preserved.
+**Status:** post-submission improvement included in the [dev2 preview](https://pypi.org/project/evidenarc/0.2.0.dev2/), starting from submitted commit `19dda7f`. This is not a claim about the published `0.2.0.dev1` package, a new security certification, or a new live-model benchmark score. Historical results, releases and the original challenge report are preserved.
 
 ## 1. HTTP admission after asynchronous body reads
 

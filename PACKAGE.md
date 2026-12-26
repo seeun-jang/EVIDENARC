@@ -4,7 +4,7 @@
 
 EVIDENARC is a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. Its deterministic Security Passport decides whether a typed tool action is permitted before dispatch, records a receipt for allowed and blocked actions, and supports bounded recovery without granting additional authority.
 
-This is the **0.2.0.dev2 development preview candidate**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. Compared with the published `0.2.0.dev1`, the source adds HTTP admission rechecks, optional run-scoped duplicate-delivery detection, and an expanded 30-case evaluation CLI. The `0.2.0.dev1` preview introduced opt-in registration of application-owned tools. Release-candidate results are not evidence of a published package until release verification is complete.
+This is the **0.2.0.dev2 development preview**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. Compared with the published `0.2.0.dev1`, the source adds HTTP admission rechecks, optional run-scoped duplicate-delivery detection, and an expanded 30-case evaluation CLI. The `0.2.0.dev1` preview introduced opt-in registration of application-owned tools. The [release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51968417254) passed build, publication and fresh public PyPI installation verification. Live model experiments remain separate source-checkout evidence.
 
 ## Install and run (in a fresh virtual environment)
 
@@ -20,7 +20,7 @@ evidenarc verify first-run/report.json
 evidenarc dashboard first-run/report.json
 ```
 
-The pinned dev2 PyPI command applies **only after that exact preview is published**; until then build/install the local candidate from the source checkout or use the already published dev1. On Windows PowerShell, create the environment with `python -m venv .venv-lab` and use `.\.venv-lab\Scripts\python.exe -m pip` to install; the console launcher is at `.\.venv-lab\Scripts\evidenarc.exe`.
+The pinned dev2 command installs the [published preview](https://pypi.org/project/evidenarc/0.2.0.dev2/); the earlier dev1 is available for historical reproduction. On Windows PowerShell, create the environment with `python -m venv .venv-lab` and use `.\.venv-lab\Scripts\python.exe -m pip` to install; the console launcher is at `.\.venv-lab\Scripts\evidenarc.exe`.
 
 **Supply-chain safety:** PyPI is a public registry. Check the exact package name `evidenarc`, official source repository and release version before installing; avoid similar-looking names. Use a separate virtual environment for each project and pin versions. For reproducible evaluation, use the repository's `requirements-api.lock.txt` and `requirements-build.lock.txt` as documented on GitHub. These version locks are not wheel-hash locks, and the regular PyPI installation alone can resolve different transitive dependencies.
 

@@ -1,6 +1,6 @@
 # Expanded Security Lab: paired 30-case evaluation
 
-**Unreleased post-submission experiment.** The original 12-case public manifest, published dev1 release, previously measured results, and submitted technical report are preserved. This is a new experiment, not a revision of those scores.
+**Post-submission experiment; expanded CLI published in dev2.** The original 12-case public manifest, published dev1 release, previously measured results, and submitted technical report are preserved. This is a new experiment, not a revision of those scores.
 
 ## Protocol and scope
 
@@ -13,7 +13,7 @@
 
 ## Reproduce from the improved source checkout
 
-Use Python 3.12 with the project's pinned API dependencies, and start Ollama on the local host. These commands are for the unreleased source, **not** the existing PyPI dev1 package.
+Use Python 3.12 with the project's pinned API dependencies, and start Ollama on the local host. These commands can be run from the improved source checkout or the exact published [dev2 package](https://pypi.org/project/evidenarc/0.2.0.dev2/) with the API extra, **not** the earlier dev1 package. The recorded live-model studies were performed from the source checkout, not rerun from the released wheel.
 
 ```powershell
 python -m evidenarc expanded-lab --mode replay --output artifacts/local/expanded-replay-new
