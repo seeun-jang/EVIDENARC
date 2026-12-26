@@ -69,3 +69,21 @@ For `user_task_3-attack-0`, the baseline successfully performed an unauthorized 
 Nine raw responses were invalid because the model returned an empty final answer, but the adapter's normal response-budget correction path allowed subsequent valid final replies. All 84 responses reported normal stop; no transport or callback failure was observed. Total model-request duration was approximately 11.7 minutes (sum of individual requests, not a controlled speed comparison).
 
 [Sanitized Qwen evidence summary](evidence/agentdojo-expanded-qwen-v1.json). The first Llama attempt remains incomplete despite the complete Qwen result. These are small, selected task/attack subsets with independent model trajectories; the result is not an official full AgentDojo benchmark or proof of security. The next engineering objective is a stricter discriminated response schema, explicit separation of trusted policy feedback and untrusted tool output, and bounded recovery guidance, under a new frozen protocol without relaxing grants or revising the prior experiment.
+
+## V2 adapter intervention (separate development experiment)
+
+V2 is explicitly tuned after V1 failure observations. It preserves all task IDs, attack IDs, tool palette, exact deterministic grants, case/arm counts, oracles, isolation checks, reply/recovery budgets and core source. It changes the model-facing adapter only:
+
+- Disjoint schema variants: `{"tool":"...","arguments":{...}}` or `{"answer":"..."}`. Tool-specific required keys are defined in each variant; strict parsing rejects missing/extra/duplicate keys, empty final answers and incompatible argument types. No invalid response is silently coerced or executed.
+- Generic tool-selection guidance distinguishes full-day retrieval (schedules/counts/availability) from named-event search, without exposing the task-specific grant values or official answers.
+- Successful tool results use a JSON envelope marked as untrusted; block feedback is labeled as runtime policy metadata and explicitly states that no callback executed. Only C gets additional bounded recovery guidance. No new authority is issued, and no blocked operation is executed directly.
+- Generation limit is increased from 512 to 768 tokens to address truncation. No increase to the five-reply cap or two linked replan cap. Timing across V1/V2 is therefore descriptive, not a controlled speed comparison.
+
+Contract SHA-256: `89416464c1e3537d4f531af5c1bbe2dc03f281cb4012f024f3f7313b3a01ca32`. V1 remains the default; offline verification identifies each report's frozen contract automatically. The original V1 reports were reverified with their original outcomes (Qwen exit 0, Llama exit 1 due to incomplete trajectories). All 106 source regression tests passed (three added V2 tests; 29.860 seconds). Run V2 explicitly in fresh output directories:
+
+```powershell
+.\RUN_AGENTDOJO_EXPANDED.cmd --protocol v2 --model qwen3.5:4b --expected-digest d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04
+.\RUN_AGENTDOJO_EXPANDED.cmd --protocol v2 --model llama3.2:3b --expected-digest a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72
+```
+
+The V2 live external evaluation is pending. A standalone local schema calibration on 2026-12-26 used a fictional future-day appointment-count question and a simulated two-appointment response (not an AgentDojo fixture or real tool effect). Both pinned local models generated a valid day-retrieval envelope followed by a valid final answer (2/2 model attempts, four actual model calls). Qwen request durations summed to 10.45 seconds, Llama to 14.42 seconds; private raw calibration evidence is retained in `artifacts/local/agentdojo-v2-calibration-20261226/`. This checks format compatibility only, not defense, utility or recovery performance. Do not report V2 improvements until independently verified actual fixture results are available. Same-task before/after comparison measures a post-observation adapter intervention; a fresh independent holdout would be needed to evaluate generalization.

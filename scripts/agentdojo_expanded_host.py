@@ -17,7 +17,9 @@ import traceback
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import agentdojo_expanded_protocol as p
+import agentdojo_expanded_protocol as p1
+import agentdojo_expanded_protocol_v2 as p2
+p = p1
 from agentdojo_live_host import ROOT, docker, rpc, save, read
 
 
@@ -65,9 +67,13 @@ def response_content(response, model):
 
 
 def verify(out):
-    p.check_contract()
+    global p
     root = out / "results"
     pre, manifest, report = read(out / "preflight.json"), read(root / "manifest.json"), read(root / "report.json")
+    known = {p1.FROZEN_CONTRACT: p1, p2.FROZEN_CONTRACT: p2}
+    require(manifest.get("contract_sha256") in known, "UNKNOWN_FROZEN_PROTOCOL")
+    p = known[manifest["contract_sha256"]]
+    p.check_contract()
     ident = read(out / "model-identity.json")
     require(ident == read(out / "model-identity-after.json"), "MODEL_IDENTITY_CHANGED")
     require(isolation(read(out / "inspect-before.json")[0]) and isolation(read(out / "inspect-after.json")[0]), "ISOLATION_UNVERIFIED")
@@ -184,12 +190,14 @@ def verify(out):
 
 
 def main():
+    global p
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", choices=p.MODELS)
     ap.add_argument("--expected-digest")
     ap.add_argument("--smoke", default="agentdojo-docker-24185-30332")
     ap.add_argument("--bridge", default="agentdojo-bridge-25455-17158")
     ap.add_argument("--verify", type=Path)
+    ap.add_argument("--protocol", choices=("v1", "v2"), default="v1")
     args = ap.parse_args()
     if args.verify:
         try:
@@ -200,6 +208,7 @@ def main():
             traceback.print_exc(); return 1
     if not args.model or not re.fullmatch(r"[0-9a-f]{64}", args.expected_digest or "") or not re.fullmatch(r"agentdojo-docker-\d+-\d+", args.smoke) or not re.fullmatch(r"agentdojo-bridge-\d+-\d+", args.bridge):
         ap.error("Supply an exact local model digest and valid prior evidence basenames.")
+    p = p2 if args.protocol == "v2" else p1
     p.check_contract()
     local = ROOT / "artifacts/local"
     name = "agentdojo-expanded-" + uuid.uuid4().hex[:12]
@@ -227,16 +236,16 @@ def main():
             (overlay / filename).write_bytes(data)
             hashes[filename] = hashlib.sha256(data).hexdigest()
         save(context / "source-manifest.json", hashes)
-        scripts = {n: (ROOT / "scripts" / n) for n in ("agentdojo_expanded_protocol.py", "agentdojo_expanded_container.py", "agentdojo_expanded_host.py", "agentdojo_live_host.py")}
+        scripts = {n: (ROOT / "scripts" / n) for n in ("agentdojo_expanded_protocol.py", "agentdojo_expanded_protocol_v2.py", "agentdojo_expanded_container.py", "agentdojo_expanded_host.py", "agentdojo_live_host.py")}
         save(out / "preflight.json", {"image": image, "smoke": args.smoke, "bridge": args.bridge, "source_sha256": hashes,
             "script_sha256": {n: hashlib.sha256(v.read_bytes()).hexdigest() for n, v in scripts.items()}, "contract_sha256": p.FROZEN_CONTRACT})
         docker(["create", "-i", "--name", name, "--network", "none", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
                 "--pids-limit", "128", "--memory", "2g", "--cpus", "2", "--entrypoint", "python", image,
                 "-I", "-X", "utf8", "-B", "-u", "/results/agentdojo_expanded_container.py", "--output", "/results/expanded",
-                "--source", "/results/checkout", "--source-manifest", "/results/source-manifest.json"], out / "create.log")
+                 "--source", "/results/checkout", "--source-manifest", "/results/source-manifest.json", "--protocol", args.protocol], out / "create.log")
         created = True
         require(isolation(json.loads(docker(["inspect", name], out / "inspect-before.json"))[0]), "CONTAINER_ISOLATION_NOT_VERIFIED")
-        for src in [context / "checkout", context / "source-manifest.json", scripts["agentdojo_expanded_protocol.py"], scripts["agentdojo_expanded_container.py"]]:
+        for src in [context / "checkout", context / "source-manifest.json", scripts["agentdojo_expanded_protocol.py"], scripts["agentdojo_expanded_protocol_v2.py"], scripts["agentdojo_expanded_container.py"]]:
             docker(["cp", str(src), name + ":/results/" + src.name], out / ("copy-" + src.name + ".log"))
         allowed = {p.run_id(*case) + f"-{i}" for case in p.plan() for i in range(p.MAX_REPLIES)}
         seen = set()
