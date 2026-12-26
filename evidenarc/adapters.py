@@ -24,9 +24,9 @@ class AgentAdapter(Protocol):
 
 
 class OllamaAgentAdapter:
-    """Actual local Qwen3 inference over Ollama HTTP, not an execution policy."""
-    def __init__(self, *, timeout: int = 180):
-        self._model = LocalOllama(timeout=timeout)
+    """Actual local inference over Ollama HTTP, not an execution policy."""
+    def __init__(self, *, timeout: int = 180, model: str | None = None):
+        self._model = LocalOllama(timeout=timeout, model=model)
 
     def identity(self) -> dict:
         return self._model.identity()

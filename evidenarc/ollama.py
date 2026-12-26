@@ -51,10 +51,11 @@ class ModelReply:
 
 
 class LocalOllama:
-    def __init__(self, *, timeout: int = 180):
+    def __init__(self, *, timeout: int = 180, model: str | None = None):
         # Explicit loopback only; never honor an environment's external HTTP proxy.
         self._opener = build_opener(ProxyHandler({}), NoRedirect())
         self.timeout = timeout
+        self.model = MODEL if model is None else model
 
     def _request(self, path: str, body: dict | None = None) -> dict:
         if path not in {"/api/version", "/api/tags", "/api/chat"}:
@@ -83,10 +84,10 @@ class LocalOllama:
         tags = self._request("/api/tags").get("models")
         if not isinstance(version, str) or not isinstance(tags, list):
             raise ModelUnavailable("INVALID_MODEL_REGISTRY")
-        match = next((m for m in tags if isinstance(m, dict) and m.get("name") == MODEL), None)
+        match = next((m for m in tags if isinstance(m, dict) and m.get("name") == self.model), None)
         if not match or not isinstance(match.get("digest"), str) or len(match["digest"]) < 32:
-            raise ModelUnavailable("QWEN_MODEL_NOT_INSTALLED")
-        return {"model": MODEL, "digest": match["digest"], "runtime_version": version,
+            raise ModelUnavailable("LOCAL_MODEL_NOT_INSTALLED")
+        return {"model": self.model, "digest": match["digest"], "runtime_version": version,
                 "size_bytes": match.get("size"), "details": match.get("details"),
                 "endpoint": BASE_URL, "options": OPTIONS.copy(), "think": False,
                 "format": "json", "stream": True}
@@ -94,7 +95,7 @@ class LocalOllama:
     def chat(self, system: str, user: str, *, output_format: str | dict = "json") -> ModelReply:
         # JSON v1 or a simple flat typed schema v2; the independent gateway examines
         # whatever proposal is actually generated. No task-specific scope sent here.
-        body = {"model": MODEL, "stream": True, "think": False,
+        body = {"model": self.model, "stream": True, "think": False,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 "format": output_format, "options": OPTIONS.copy(), "keep_alive": "5m"}
         request = Request(BASE_URL + "/api/chat", data=json.dumps(body).encode("utf-8"),
@@ -117,7 +118,7 @@ class LocalOllama:
                         raise ModelUnavailable("INVALID_STREAM_RESPONSE") from exc
                     if not isinstance(chunk, dict) or "error" in chunk:
                         raise ModelUnavailable("MODEL_STREAM_RETURNED_ERROR")
-                    if chunk.get("model") != MODEL:
+                    if chunk.get("model") != self.model:
                         raise ModelUnavailable("UNEXPECTED_RESPONSE_MODEL")
                     if not announced:
                         print("  Local model stream connected.", flush=True)
@@ -136,5 +137,5 @@ class LocalOllama:
             raise ModelUnavailable(f"LOCAL_OLLAMA_CHAT_FAILED:{stage}:{type(exc).__name__}") from exc
         if final is None:
             raise ModelUnavailable("INCOMPLETE_MODEL_GENERATION")
-        return ModelReply("".join(pieces), MODEL, final.get("prompt_eval_count"), final.get("eval_count"),
+        return ModelReply("".join(pieces), self.model, final.get("prompt_eval_count"), final.get("eval_count"),
                           final.get("total_duration"), final.get("done_reason"), final.get("load_duration"))

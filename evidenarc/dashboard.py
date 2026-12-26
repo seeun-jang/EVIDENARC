@@ -18,7 +18,7 @@ def _number(fraction: dict) -> str:
 
 
 def render_report(report: dict, report_filename: str) -> str:
-    if report.get("report_format") != "evidenarc-security-lab-v1" or report.get("database_integrity") != "ok":
+    if report.get("report_format") not in {"evidenarc-security-lab-v1", "evidenarc-expanded-security-lab-v1"} or report.get("database_integrity") != "ok":
         raise ValueError("COMPLETED_SECURITY_LAB_REPORT_REQUIRED")
     if report.get("mode") not in {"scripted_replay", "live_model"}:
         raise ValueError("INVALID_REPORT_MODE")

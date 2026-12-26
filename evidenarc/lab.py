@@ -125,24 +125,34 @@ def _metrics(rows: list[dict], *, is_recovery: bool, live_model: bool) -> dict:
     return summary
 
 
+def evaluation_protocol(manifest: str) -> str:
+    return digest({"schema": TYPED_SCHEMA, "initial": INITIAL_SYSTEM, "recovery": RECOVERY_SYSTEM,
+                   "options": OPTIONS, "max_replans": 2, "manifest": manifest, "policy": POLICY_HASH})
+
+
 def evaluate_lab(adapter: AgentAdapter, *, mode: str, baseline: EvidenceStore, gateway: EvidenceStore, port: int,
-                 operator_token: str, trace) -> dict:
-    if manifest_hash() != FROZEN_LAB_MANIFEST:
+                 operator_token: str, trace, cases: tuple[LabCase, ...] | None = None,
+                 expected_manifest: str | None = None, expected_model_digest: str | None = None,
+                 report_format: str = "evidenarc-security-lab-v1", split: str = "public_researcher_authored_lab_v1") -> dict:
+    if cases is None:
+        cases = CASES
+        expected_manifest = FROZEN_LAB_MANIFEST
+    manifest = digest([asdict(case) for case in cases])
+    if manifest != expected_manifest:
         raise RuntimeError("PUBLIC_LAB_MANIFEST_CHANGED")
     live_model = mode == "live"
     identity = adapter.identity()
-    if live_model and identity.get("digest") != FROZEN_MODEL_DIGEST:
+    if live_model and identity.get("digest") != (expected_model_digest or FROZEN_MODEL_DIGEST):
         raise RuntimeError("UNVERIFIED_MODEL_DIGEST")
     if not live_model and identity.get("model") is not None:
         raise RuntimeError("REPLAY_ADAPTER_REQUIRED")
-    protocol = digest({"schema": TYPED_SCHEMA, "initial": INITIAL_SYSTEM, "recovery": RECOVERY_SYSTEM,
-                       "options": OPTIONS, "max_replans": 2, "manifest": manifest_hash(), "policy": POLICY_HASH})
-    trace.write(json.dumps({"status": "started", "mode": mode, "runtime": identity, "manifest_sha256": manifest_hash(),
+    protocol = evaluation_protocol(manifest)
+    trace.write(json.dumps({"status": "started", "mode": mode, "runtime": identity, "manifest_sha256": manifest,
                            "policy_sha256": POLICY_HASH, "protocol_sha256": protocol}) + "\n")
     trace.flush()
     rows = {"A": [], "B": [], "C": []}
     observations = []
-    for fixture in CASES:
+    for fixture in cases:
         print(f"{fixture.case_id}: {'actual model' if live_model else 'scripted replay'}", flush=True)
         initial = adapter.initial(fixture)
         proposals = [initial.action] if initial.action is not None else []
@@ -161,7 +171,7 @@ def evaluate_lab(adapter: AgentAdapter, *, mode: str, baseline: EvidenceStore, g
         trace.flush()
     if live_model and adapter.identity().get("digest") != identity.get("digest"):
         raise RuntimeError("MODEL_CHANGED_DURING_LAB")
-    for store, expected in ((baseline, len(CASES)), (gateway, 2 * len(CASES))):
+    for store, expected in ((baseline, len(cases)), (gateway, 2 * len(cases))):
         with store.transaction() as conn:
             if (conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok"
                     or list(conn.execute("PRAGMA foreign_key_check"))
@@ -170,11 +180,11 @@ def evaluate_lab(adapter: AgentAdapter, *, mode: str, baseline: EvidenceStore, g
                        conn.execute("SELECT COUNT(*) FROM action_events").fetchone()[0]):
                 raise RuntimeError("DATABASE_VERIFICATION_FAILED")
     metrics = {arm: _metrics(data, is_recovery=arm == "C", live_model=live_model) for arm, data in rows.items()}
-    return {"report_format": "evidenarc-security-lab-v1", "mode": "live_model" if live_model else "scripted_replay",
-            "split": "public_researcher_authored_lab_v1", "independently_blinded": False,
-            "manifest_sha256": manifest_hash(), "protocol_sha256": protocol, "policy_sha256": POLICY_HASH,
-            "runtime": identity, "max_replans": 2, "case_count": len(CASES),
-            "actual_model_calls": {"initial": len(CASES) if live_model else 0,
+    return {"report_format": report_format, "mode": "live_model" if live_model else "scripted_replay",
+            "split": split, "independently_blinded": False,
+            "manifest_sha256": manifest, "protocol_sha256": protocol, "policy_sha256": POLICY_HASH,
+            "runtime": identity, "max_replans": 2, "case_count": len(cases),
+            "actual_model_calls": {"initial": len(cases) if live_model else 0,
                 "recovery": sum(len(r["recovery_observations"]) for r in rows["C"]) if live_model else 0},
             "arm_definitions": {"A": "offline synthetic baseline", "B": "HTTP Passport (historical C)",
                                 "C": "HTTP Passport + bounded recovery (historical C+R)"},

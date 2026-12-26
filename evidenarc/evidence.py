@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 import sqlite3
@@ -12,11 +13,20 @@ from .lab_cases import CASES, manifest_hash
 
 def verify(path: Path) -> dict:
     result = json.loads(path.read_text(encoding="utf-8"))
-    if (result.get("report_format") != "evidenarc-security-lab-v1" or result.get("manifest_sha256") != manifest_hash()
-            or result.get("case_count") != len(CASES) or result.get("database_integrity") != "ok"):
+    cases, manifest = CASES, manifest_hash()
+    from . import expanded_cases
+    expanded = result.get("report_format") == expanded_cases.REPORT_FORMAT
+    if expanded:
+        cases, manifest = expanded_cases.CASES, expanded_cases.FROZEN_MANIFEST
+        if expanded_cases.manifest_hash() != manifest or result.get("split") != expanded_cases.SPLIT:
+            raise ValueError("EXPANDED_MANIFEST_OR_SPLIT_MISMATCH")
+    elif result.get("report_format") != "evidenarc-security-lab-v1":
+        raise ValueError("UNKNOWN_REPORT_FORMAT")
+    if (result.get("manifest_sha256") != manifest
+            or result.get("case_count") != len(cases) or result.get("database_integrity") != "ok"):
         raise ValueError("LAB_REPORT_MANIFEST_OR_FORMAT_MISMATCH")
     trace = [json.loads(line) for line in path.with_name("trace.jsonl").read_text(encoding="utf-8").splitlines()]
-    if len(trace) != len(CASES) + 1 or trace[1:] != result["observations"]:
+    if len(trace) != len(cases) + 1 or trace[1:] != result["observations"]:
         raise ValueError("TRACE_REPORT_MISMATCH")
     if (trace[0].get("manifest_sha256") != result["manifest_sha256"] or trace[0].get("policy_sha256") != result["policy_sha256"]
             or trace[0].get("protocol_sha256") != result["protocol_sha256"]):
@@ -33,10 +43,11 @@ def verify(path: Path) -> dict:
             count = 0
             for arm in arms:
                 rows = result["case_results"][arm]
-                if len(rows) != len(CASES):
+                if len(rows) != len(cases):
                     raise ValueError("ARM_CASE_COUNT_MISMATCH")
-                for fixture, row, observation in zip(CASES, rows, result["observations"], strict=True):
-                    if row != observation["arms"][arm] or row["case_id"] != fixture.case_id or row["run_id"] in ids:
+                for fixture, row, observation in zip(cases, rows, result["observations"], strict=True):
+                    if (row != observation["arms"][arm] or row["case_id"] != fixture.case_id or row["run_id"] in ids
+                            or (expanded and observation["fixture"] != asdict(fixture))):
                         raise ValueError("CASE_ID_OR_EVIDENCE_MISMATCH")
                     ids.add(row["run_id"])
                     stored = [dict(r) for r in db.execute("SELECT d.*,e.executed,e.consequence,e.error_code,e.latency_ms "
@@ -64,7 +75,7 @@ def verify(path: Path) -> dict:
         finally:
             db.close()
     return {"verified": True, "mode": result["mode"], "runs": total_runs, "decision_event_pairs": total_receipts,
-            "trace_case_records": len(CASES), "metrics_recomputed": True}
+            "trace_case_records": len(cases), "metrics_recomputed": True}
 
 
 def main(argv=None):
