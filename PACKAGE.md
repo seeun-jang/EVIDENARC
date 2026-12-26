@@ -4,14 +4,14 @@
 
 EVIDENARC is a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. Its deterministic Security Passport decides whether a typed tool action is permitted before dispatch, records a receipt for allowed and blocked actions, and supports bounded recovery without granting additional authority.
 
-This is the **0.2.0.dev1 development preview**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. This version adds opt-in registration of application-owned tools; the previous `0.2.0.dev0` version contains the original labs.
+This is the **0.2.0.dev2 development preview candidate**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. Compared with the published `0.2.0.dev1`, the source adds HTTP admission rechecks, optional run-scoped duplicate-delivery detection, and an expanded 30-case evaluation CLI. The `0.2.0.dev1` preview introduced opt-in registration of application-owned tools. Release-candidate results are not evidence of a published package until release verification is complete.
 
 ## Install and run (in a fresh virtual environment)
 
 ```sh
 python3.12 -m venv .venv-lab
 source .venv-lab/bin/activate
-python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev1"
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev2"
 python -m pip check
 evidenarc registered-demo --mode replay --transport http --output registered-run
 evidenarc registered-verify registered-run/report.json
@@ -20,7 +20,7 @@ evidenarc verify first-run/report.json
 evidenarc dashboard first-run/report.json
 ```
 
-On Windows PowerShell, create the environment with `python -m venv .venv-lab` and use `.\.venv-lab\Scripts\python.exe -m pip` to install; the console launcher is at `.\.venv-lab\Scripts\evidenarc.exe`.
+The pinned dev2 PyPI command applies **only after that exact preview is published**; until then build/install the local candidate from the source checkout or use the already published dev1. On Windows PowerShell, create the environment with `python -m venv .venv-lab` and use `.\.venv-lab\Scripts\python.exe -m pip` to install; the console launcher is at `.\.venv-lab\Scripts\evidenarc.exe`.
 
 **Supply-chain safety:** PyPI is a public registry. Check the exact package name `evidenarc`, official source repository and release version before installing; avoid similar-looking names. Use a separate virtual environment for each project and pin versions. For reproducible evaluation, use the repository's `requirements-api.lock.txt` and `requirements-build.lock.txt` as documented on GitHub. These version locks are not wheel-hash locks, and the regular PyPI installation alone can resolve different transitive dependencies.
 
@@ -32,7 +32,7 @@ The `evidenarc.registered_tools` SDK lets a trusted application register its own
 
 ## Evidence and scope
 
-The new registered-tool document application was evaluated using actual local Qwen3 inference over the HTTP adapter: 10/10 benign tasks, 3/3 explicit blocked-and-recovered boundary probes, 13 real application invocations, 16 model responses and reconciled decision receipts, and zero unauthorized effects. An earlier plain-JSON trial failed all cases because the model chose an invalid tool namespace; the corrected common schema did not change authority or rewrite model output. These are finite researcher-authored tests, not a general security guarantee. A separate previously verified OpenCode coding lab also completed 10/10 benign tasks and three protected boundary probes. Arbitrary shell execution, real repositories, external network effects, and hostile OS processes are out of scope. Model weights and third-party tools are not bundled.
+The earlier dev1 registered-tool document application was evaluated using actual local Qwen3 inference over the HTTP adapter: 10/10 benign tasks, 3/3 explicit blocked-and-recovered boundary probes, 13 real application invocations, 16 model responses and reconciled decision receipts, and zero unauthorized effects. An earlier plain-JSON trial failed all cases because the model chose an invalid tool namespace; the corrected common schema did not change authority or rewrite model output. A separate previously verified OpenCode coding lab also completed 10/10 benign tasks and three protected boundary probes. The post-submission source checkout adds a separate 30-case three-model study and external AgentDojo subset experiments; both successes and failures are documented in the repository. External adapter experiments are repository-side helpers, not installed package capabilities. These are finite selected evaluations, not a general security guarantee. Arbitrary shell execution, real repositories, external network effects, and hostile OS processes are out of scope. Model weights and third-party tools are not bundled.
 
 - [Source, architecture and installation](https://github.com/seeun-jang/EVIDENARC)
 - [Security policy and responsible disclosure](https://github.com/seeun-jang/EVIDENARC/blob/main/SECURITY.md)

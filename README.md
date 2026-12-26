@@ -42,7 +42,7 @@ Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source P
 
 The submission report separates actual local-model experiments, scripted replay, and the limited external benchmark. [Same-case cross-model replication](docs/CROSS_MODEL_EVALUATION.md) adds a verified Qwen3.5:4b run without implying prevention or recovery when no unauthorized action was proposed. The 17-page technical report includes observed failures, denominators, explicit threat boundaries and reproducibility instructions. The published package remains v0.2.0.dev1; the supplementary benchmark helpers and submission evidence are available in this source repository.
 
-**Unreleased improvement branch:** [Runtime hardening](docs/RUNTIME_HARDENING.md) and the [30-case expanded evaluation](docs/EXPANDED_EVALUATION.md) are separate post-submission source-checkout work. They are not features or results of the published dev1 package. The original report and release are unchanged.
+**Unreleased `0.2.0.dev2` candidate:** [Runtime hardening](docs/RUNTIME_HARDENING.md), the [30-case expanded three-model evaluation](docs/EXPANDED_EVALUATION.md), and the [expanded AgentDojo experiments](docs/AGENTDOJO_EXPANDED.md) are separate post-submission source-checkout work. The external study includes both successful Qwen recovery and failed Llama utility; the results are model-dependent, and three of four external runs are incomplete. These are not features or results of the published dev1 package. See the [release-candidate verification checklist](docs/DEV2_RELEASE_CANDIDATE.md) for current status. The original report and release are unchanged.
 
 ## Quick start
 

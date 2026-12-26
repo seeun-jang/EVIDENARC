@@ -44,6 +44,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           evidenarc dashboard ci-replay/report.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc expanded-lab --mode replay --output ci-expanded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc expanded-verify ci-expanded/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc registered-demo --mode replay --transport http --output ci-registered
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc registered-verify ci-registered/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -62,3 +70,7 @@ jobs:
           "${compose[@]}" run --rm security-lab lab --mode replay --output /results/ci-replay
           "${compose[@]}" run --rm security-lab verify /results/ci-replay/report.json
           "${compose[@]}" run --rm security-lab dashboard /results/ci-replay/report.json
+          "${compose[@]}" run --rm security-lab expanded-lab --mode replay --output /results/ci-expanded
+          "${compose[@]}" run --rm security-lab expanded-verify /results/ci-expanded/report.json
+          "${compose[@]}" run --rm security-lab registered-demo --mode replay --transport http --output /results/ci-registered
+          "${compose[@]}" run --rm security-lab registered-verify /results/ci-registered/report.json

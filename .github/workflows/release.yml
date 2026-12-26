@@ -50,6 +50,8 @@ jobs:
           evidenarc lab --mode replay --output release-replay
           evidenarc verify release-replay/report.json
           evidenarc dashboard release-replay/report.json
+          evidenarc expanded-lab --mode replay --output release-expanded
+          evidenarc expanded-verify release-expanded/report.json
           evidenarc registered-demo --mode replay --transport http --output release-registered
           evidenarc registered-verify release-registered/report.json
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
@@ -91,5 +93,7 @@ jobs:
           evidenarc lab --mode replay --output public-replay
           evidenarc verify public-replay/report.json
           evidenarc dashboard public-replay/report.json
+          evidenarc expanded-lab --mode replay --output public-expanded
+          evidenarc expanded-verify public-expanded/report.json
           evidenarc registered-demo --mode replay --transport http --output public-registered
           evidenarc registered-verify public-registered/report.json

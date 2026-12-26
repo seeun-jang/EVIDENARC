@@ -29,8 +29,7 @@ if errorlevel 1 exit /b 1
 "%PY%" -m evidenarc dashboard replay/report.json
 if errorlevel 1 exit /b 1
 if /I "%~1"=="--replay-only" (
-  echo PASS: fresh installed package, tests, replay evidence verification, and dashboard. No new model inference in this build recheck.
-  exit /b 0
+  goto replay_extra
 )
 "%PY%" -m evidenarc lab --mode live --output live
 if errorlevel 1 exit /b 1
@@ -42,3 +41,15 @@ if errorlevel 1 exit /b 1
 if errorlevel 1 exit /b 1
 echo PASS: installed package, actual model benchmark, independent SDK agent demo, and dashboard.
 echo Evidence is stored in the fresh install-check directory under artifacts/local.
+exit /b 0
+:replay_extra
+"%PY%" -m evidenarc expanded-lab --mode replay --output expanded-replay
+if errorlevel 1 exit /b 1
+"%PY%" -m evidenarc expanded-verify expanded-replay/report.json
+if errorlevel 1 exit /b 1
+"%PY%" -m evidenarc registered-demo --mode replay --transport http --output registered-replay
+if errorlevel 1 exit /b 1
+"%PY%" -m evidenarc registered-verify registered-replay/report.json
+if errorlevel 1 exit /b 1
+echo PASS: fresh installed package, tests, original and expanded replay and registered HTTP evidence verification. No new model inference.
+exit /b 0

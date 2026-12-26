@@ -3,9 +3,10 @@
 FROM python:3.12.10-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /build
-COPY pyproject.toml README.md PACKAGE.md LICENSE requirements-api.lock.txt requirements-build.lock.txt ./
+COPY pyproject.toml README.md PACKAGE.md LICENSE MANIFEST.in requirements-api.lock.txt requirements-build.lock.txt ./
 COPY evidenarc ./evidenarc
 COPY tests ./tests
+COPY scripts/agentdojo_expanded_protocol.py scripts/agentdojo_expanded_protocol_v2.py scripts/agentdojo_expanded_host.py scripts/agentdojo_live_host.py ./scripts/
 RUN python -m pip install --no-cache-dir --upgrade pip==26.3.1 \
     && python -m pip install --no-cache-dir -r requirements-build.lock.txt -r requirements-api.lock.txt \
     && python -m pip install --no-build-isolation --no-deps . \

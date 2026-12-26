@@ -1,0 +1,6 @@
+# Include the repository-side helpers required by the source-distribution tests.
+# They are not installed as Python packages in the wheel.
+include scripts/agentdojo_expanded_protocol.py
+include scripts/agentdojo_expanded_protocol_v2.py
+include scripts/agentdojo_expanded_host.py
+include scripts/agentdojo_live_host.py

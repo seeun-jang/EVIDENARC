@@ -25,11 +25,23 @@ docker compose -f "%COMPOSE%" run --rm security-lab verify "/results/%ID%/report
 if errorlevel 1 goto failed
 docker compose -f "%COMPOSE%" run --rm security-lab dashboard "/results/%ID%/report.json" > "%CHECK%\dashboard.txt" 2>&1
 if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab expanded-lab --mode replay --output "/results/%ID%-expanded" > "%CHECK%\expanded-replay.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab expanded-verify "/results/%ID%-expanded/report.json" > "%CHECK%\expanded-verify.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab registered-demo --mode replay --transport http --output "/results/%ID%-registered" > "%CHECK%\registered-replay.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab registered-verify "/results/%ID%-registered/report.json" > "%CHECK%\registered-verify.txt" 2>&1
+if errorlevel 1 goto failed
 docker cp "%ID%:/results/%ID%" "%CHECK%\evidence" >> "%CHECK%\copy.txt" 2>&1
+if errorlevel 1 goto failed
+docker cp "%ID%:/results/%ID%-expanded" "%CHECK%\expanded-evidence" >> "%CHECK%\copy.txt" 2>&1
+if errorlevel 1 goto failed
+docker cp "%ID%:/results/%ID%-registered" "%CHECK%\registered-evidence" >> "%CHECK%\copy.txt" 2>&1
 if errorlevel 1 goto failed
 docker rm "%ID%" >> "%CHECK%\copy.txt" 2>&1
 if errorlevel 1 goto failed
-echo PASS: clean Linux image, installed package tests, actual HTTP replay, evidence verification and dashboard.
+echo PASS: clean Linux image, installed package tests, original and expanded replay, registered HTTP replay, and evidence verification.
 echo Evidence: artifacts/local/%ID%/
 exit /b 0
 :failed
