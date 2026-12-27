@@ -105,6 +105,8 @@ def create_app(sessions: HTTPSessions):
             receipt = agent.submit(raw, request_id=request_id) if parent_id is None else agent.replan(parent_id, raw, request_id=request_id)
         except RegisteredToolError as exc:
             code = str(exc)
+            if code == "PROPOSAL_BUDGET_EXHAUSTED":
+                raise _error(429, code) from None
             if code in {"INVALID_PARENT", "REPLAN_NOT_AVAILABLE", "UNKNOWN_OR_INACTIVE_RUN", "REQUEST_ID_ALREADY_USED"}:
                 raise _error(409, code) from None
             raise _error(503, "REGISTERED_GATEWAY_UNAVAILABLE_OR_OUTCOME_UNKNOWN") from None

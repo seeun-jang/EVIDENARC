@@ -52,6 +52,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           evidenarc registered-verify ci-registered/report.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc native-demo --mode replay --output ci-native
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc native-verify ci-native/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -74,3 +78,5 @@ jobs:
           "${compose[@]}" run --rm security-lab expanded-verify /results/ci-expanded/report.json
           "${compose[@]}" run --rm security-lab registered-demo --mode replay --transport http --output /results/ci-registered
           "${compose[@]}" run --rm security-lab registered-verify /results/ci-registered/report.json
+          "${compose[@]}" run --rm security-lab native-demo --mode replay --output /results/ci-native
+          "${compose[@]}" run --rm security-lab native-verify /results/ci-native/report.json

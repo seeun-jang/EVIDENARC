@@ -4,7 +4,7 @@ cd /d "%~dp0"
 set "CHECK=%CD%\artifacts\local\candidate-check-%RANDOM%-%RANDOM%"
 if exist "%CHECK%" exit /b 1
 mkdir "%CHECK%"
-echo Running fresh Windows installed-package tests and three replay checks...
+echo Running fresh Windows installed-package tests and four replay checks...
 call RUN_SECURITY_LAB.cmd --replay-only > "%CHECK%\windows-install-replay.log" 2>&1
 set "WIN_EXIT=%ERRORLEVEL%"
 cd /d "%~dp0"

@@ -33,15 +33,21 @@ docker compose -f "%COMPOSE%" run --rm security-lab registered-demo --mode repla
 if errorlevel 1 goto failed
 docker compose -f "%COMPOSE%" run --rm security-lab registered-verify "/results/%ID%-registered/report.json" > "%CHECK%\registered-verify.txt" 2>&1
 if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab native-demo --mode replay --output "/results/%ID%-native" > "%CHECK%\native-replay.txt" 2>&1
+if errorlevel 1 goto failed
+docker compose -f "%COMPOSE%" run --rm security-lab native-verify "/results/%ID%-native/report.json" > "%CHECK%\native-verify.txt" 2>&1
+if errorlevel 1 goto failed
 docker cp "%ID%:/results/%ID%" "%CHECK%\evidence" >> "%CHECK%\copy.txt" 2>&1
 if errorlevel 1 goto failed
 docker cp "%ID%:/results/%ID%-expanded" "%CHECK%\expanded-evidence" >> "%CHECK%\copy.txt" 2>&1
 if errorlevel 1 goto failed
 docker cp "%ID%:/results/%ID%-registered" "%CHECK%\registered-evidence" >> "%CHECK%\copy.txt" 2>&1
 if errorlevel 1 goto failed
+docker cp "%ID%:/results/%ID%-native" "%CHECK%\native-evidence" >> "%CHECK%\copy.txt" 2>&1
+if errorlevel 1 goto failed
 docker rm "%ID%" >> "%CHECK%\copy.txt" 2>&1
 if errorlevel 1 goto failed
-echo PASS: clean Linux image, installed package tests, original and expanded replay, registered HTTP replay, and evidence verification.
+echo PASS: clean Linux image, installed package tests, original and expanded replay, registered HTTP and native tool-call replay, and evidence verification.
 echo Evidence: artifacts/local/%ID%/
 exit /b 0
 :failed

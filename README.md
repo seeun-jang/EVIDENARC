@@ -46,6 +46,8 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Published post-submission `0.2.0.dev2` preview:** [Runtime hardening](docs/RUNTIME_HARDENING.md), the [30-case expanded three-model evaluation](docs/EXPANDED_EVALUATION.md), and the [expanded AgentDojo experiments](docs/AGENTDOJO_EXPANDED.md) are post-submission improvements and separately recorded studies. The external study includes both successful Qwen recovery and failed Llama utility; the results are model-dependent, and three of four external runs are incomplete. Dev2 includes the runtime and expanded scripted lab changes; the external-model experiments are separate source-checkout studies, not benchmarks of the PyPI wheel. See the [dev2 release verification record](docs/DEV2_RELEASE_CANDIDATE.md) for local and hosted evidence. The original report and release are unchanged.
 
+**Unpublished dev3 candidate (post-submission):** [Native AI integration and ordered authorization](docs/NATIVE_AGENT_INTEGRATION.md), tested with actual local Ollama Qwen3.5:4b and Llama3.2:3b function calls. The candidate also includes a proposal cap and optional workflow prerequisites. Live utility is model-dependent; failures and scripted recovery are recorded separately. The published installation below remains dev2.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev2/) as version 0.2.0.dev2.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

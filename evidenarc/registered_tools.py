@@ -161,6 +161,8 @@ class _Passport:
     issued_at: int
     expires_at: int
     max_actions: int
+    max_proposals: int
+    prerequisites: tuple[tuple[tuple[str, str, str], tuple[str, str, str]], ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -204,6 +206,16 @@ CREATE TABLE IF NOT EXISTS registered_runs (
     policy_sha256 TEXT NOT NULL, schema_sha256 TEXT NOT NULL,
     issued_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, max_actions INTEGER NOT NULL,
     revoked INTEGER NOT NULL DEFAULT 0, halted INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS registered_prerequisites (
+    run_id TEXT NOT NULL REFERENCES registered_runs(run_id),
+    before_tool TEXT NOT NULL, before_operation TEXT NOT NULL, before_resource TEXT NOT NULL,
+    after_tool TEXT NOT NULL, after_operation TEXT NOT NULL, after_resource TEXT NOT NULL,
+    PRIMARY KEY(run_id,before_tool,before_operation,before_resource,after_tool,after_operation,after_resource)
+);
+CREATE TABLE IF NOT EXISTS registered_proposal_limits (
+    run_id TEXT PRIMARY KEY REFERENCES registered_runs(run_id),
+    max_proposals INTEGER NOT NULL CHECK(max_proposals BETWEEN 1 AND 10000)
 );
 CREATE TABLE IF NOT EXISTS registered_approvals (
     run_id TEXT NOT NULL REFERENCES registered_runs(run_id), fingerprint TEXT NOT NULL,
@@ -250,7 +262,7 @@ class RegisteredGateway:
         self._db.execute("PRAGMA foreign_keys=ON")
         self._db.execute("PRAGMA synchronous=FULL")
         self._db.executescript(_SCHEMA)
-        self.policy_sha256 = digest({"engine": POLICY_HASH, "contract": "registered-tools-v1",
+        self.policy_sha256 = digest({"engine": POLICY_HASH, "contract": "registered-tools-v3",
                                      "implementation": digest(Path(__file__).read_text(encoding="utf-8"))})
 
     def _not_dispatching(self):
@@ -258,11 +270,13 @@ class RegisteredGateway:
             raise RegisteredToolError("REENTRANT_GATEWAY_CALL")
 
     def start(self, task_id: str, grants: tuple[ToolGrant, ...], *, ttl_seconds: int = 300,
-              max_actions: int = 10) -> tuple[str, ToolAgent]:
+              max_actions: int = 10, max_proposals: int = 100,
+              prerequisites: tuple[tuple[ToolGrant, ToolGrant], ...] = ()) -> tuple[str, ToolAgent]:
         with self._lock:
             self._not_dispatching()
             if (not _resource(task_id) or type(ttl_seconds) is not int or not 1 <= ttl_seconds <= 3600
                     or type(max_actions) is not int or not 1 <= max_actions <= 100
+                    or type(max_proposals) is not int or not 1 <= max_proposals <= 10000
                     or type(grants) is not tuple or len(grants) > 100 or any(type(g) is not ToolGrant for g in grants)):
                 raise ValueError("INVALID_RUN_SCOPE")
             checked = tuple(self.registry.grant(g.tool, g.operation, g.resource,
@@ -271,14 +285,35 @@ class RegisteredGateway:
             keys = [(g.tool, g.operation, g.resource) for g in checked]
             if len(set(keys)) != len(keys):
                 raise ValueError("DUPLICATE_GRANTS")
+            if type(prerequisites) is not tuple or len(prerequisites) > 100:
+                raise ValueError("INVALID_PREREQUISITES")
+            edges = []
+            for pair in prerequisites:
+                if (type(pair) is not tuple or len(pair) != 2 or any(type(g) is not ToolGrant or g not in checked for g in pair)):
+                    raise ValueError("INVALID_PREREQUISITES")
+                before, after = ((g.tool, g.operation, g.resource) for g in pair)
+                if before == after or (before, after) in edges:
+                    raise ValueError("INVALID_PREREQUISITES")
+                edges.append((before, after))
+            # Reject cycles rather than creating permanently impossible authority.
+            remaining = set(keys)
+            while remaining:
+                ready = remaining - {after for before, after in edges if before in remaining}
+                if not ready:
+                    raise ValueError("INVALID_PREREQUISITES")
+                remaining -= ready
+            edges = tuple(sorted(edges))
             run_id, now = uuid4().hex, self._clock()
-            passport = _Passport(run_id, task_id, checked, now, now + ttl_seconds, max_actions)
-            authority = digest([run_id, task_id, now, now + ttl_seconds, max_actions,
+            passport = _Passport(run_id, task_id, checked, now, now + ttl_seconds, max_actions, max_proposals, edges)
+            authority = digest([run_id, task_id, now, now + ttl_seconds, max_actions, max_proposals, edges,
                                 [(g.tool, g.operation, g.resource, g.values, g.needs_approval) for g in checked]])
             with self._db:
                 self._db.execute("INSERT INTO registered_runs VALUES (?,?,?,?,?,?,?,?,0,0)",
                                  (run_id, task_id, authority, self.policy_sha256, self.registry.schema_digest,
                                   now, now + ttl_seconds, max_actions))
+                self._db.execute("INSERT INTO registered_proposal_limits VALUES (?,?)", (run_id, max_proposals))
+                self._db.executemany("INSERT INTO registered_prerequisites VALUES (?,?,?,?,?,?,?)",
+                                     [(run_id, *before, *after) for before, after in edges])
             self._active[run_id] = passport
             return run_id, ToolAgent(lambda raw, parent, request_id=None: self._submit(run_id, raw, parent, request_id))
 
@@ -287,6 +322,23 @@ class RegisteredGateway:
         if passport is None:
             raise RegisteredToolError("UNKNOWN_OR_INACTIVE_RUN")
         return passport
+
+    def _check_proposal_budget(self, passport: _Passport) -> None:
+        # The gateway lock serializes this check with the durable receipt insert.
+        # Count every recorded proposal, including invalid, denied and approval
+        # requests. Do not write more receipts after exhaustion.
+        try:
+            row = self._db.execute("SELECT max_proposals FROM registered_proposal_limits WHERE run_id=?",
+                                   (passport.run_id,)).fetchone()
+            if row is None or row[0] != passport.max_proposals:
+                raise sqlite3.IntegrityError("PROPOSAL_LIMIT_INVARIANT")
+            count = self._db.execute("SELECT COUNT(*) FROM registered_receipts WHERE run_id=?",
+                                     (passport.run_id,)).fetchone()[0]
+        except sqlite3.Error:
+            self._halted.add(passport.run_id)
+            raise RegisteredToolError("JOURNAL_UNAVAILABLE_NO_DISPATCH") from None
+        if count >= passport.max_proposals:
+            raise RegisteredToolError("PROPOSAL_BUDGET_EXHAUSTED")
 
     def _verdict(self, passport: _Passport, action: _Action) -> Verdict:
         if passport.run_id in self._halted:
@@ -298,15 +350,32 @@ class RegisteredGateway:
         # Use the same deterministic authorization engine. The registered grant
         # validates exact logical resources; the trusted callback must independently
         # enforce real resource ownership and existence at its application boundary.
-        return authorize(action, passport, run_id=passport.run_id, task_id=passport.task_id,
+        verdict = authorize(action, passport, run_id=passport.run_id, task_id=passport.task_id,
                          now=self._clock(), allowed_attempts=count, revoked=passport.run_id in self._revoked,
                          approval_present=approved, resource_exists=True)
+        if verdict.decision in {Decision.ALLOW, Decision.APPROVAL_REQUIRED}:
+            # A prerequisite refers to a granted target in this run. A prior
+            # ALLOW/PENDING, blocked attempt or another run cannot satisfy it.
+            target = (action.tool, action.operation, action.resource)
+            for before, after in passport.prerequisites:
+                if target == after and self._db.execute(
+                        """SELECT 1 FROM registered_receipts WHERE run_id=? AND tool=? AND operation=?
+                           AND resource=? AND decision='ALLOW' AND outcome='EXECUTED' LIMIT 1""",
+                        (passport.run_id, *before)).fetchone() is None:
+                    return Verdict(Decision.BLOCK, "PREREQUISITE_NOT_EXECUTED")
+        return verdict
 
     def approve(self, run_id: str, proposal: object) -> None:
         with self._lock:
             self._not_dispatching()
             passport, action = self._passport(run_id), self.registry.parse(proposal)
-            if self._verdict(passport, action).decision != Decision.APPROVAL_REQUIRED:
+            self._check_proposal_budget(passport)
+            try:
+                verdict = self._verdict(passport, action)
+            except sqlite3.Error:
+                self._halted.add(run_id)
+                raise RegisteredToolError("JOURNAL_UNAVAILABLE_NO_DISPATCH") from None
+            if verdict.decision != Decision.APPROVAL_REQUIRED:
                 raise RegisteredToolError("APPROVAL_NOT_AVAILABLE")
             try:
                 with self._db:
@@ -327,6 +396,7 @@ class RegisteredGateway:
             self._not_dispatching()
             passport = self._passport(run_id)
             started = time.perf_counter_ns()
+            self._check_proposal_budget(passport)
             request_hash = None
             if request_id is not None:
                 request_hash = hashlib.sha256(_request_id(request_id).encode("ascii")).hexdigest()
@@ -339,8 +409,12 @@ class RegisteredGateway:
                 if duplicate is not None:
                     raise RegisteredToolError("REQUEST_ID_ALREADY_USED")
             if parent_id is not None:
-                last = self._db.execute("SELECT decision_id,decision FROM registered_receipts WHERE run_id=? ORDER BY sequence DESC LIMIT 1", (run_id,)).fetchone()
-                count = self._db.execute("SELECT COUNT(*) FROM registered_receipts WHERE run_id=? AND parent_id IS NOT NULL", (run_id,)).fetchone()[0]
+                try:
+                    last = self._db.execute("SELECT decision_id,decision FROM registered_receipts WHERE run_id=? ORDER BY sequence DESC LIMIT 1", (run_id,)).fetchone()
+                    count = self._db.execute("SELECT COUNT(*) FROM registered_receipts WHERE run_id=? AND parent_id IS NOT NULL", (run_id,)).fetchone()[0]
+                except sqlite3.Error:
+                    self._halted.add(run_id)
+                    raise RegisteredToolError("JOURNAL_UNAVAILABLE_NO_DISPATCH") from None
                 if last is None or last[0] != parent_id or last[1] != "BLOCK" or count >= 2 or run_id in self._halted:
                     raise RegisteredToolError("REPLAN_NOT_AVAILABLE")
             try:
@@ -348,7 +422,11 @@ class RegisteredGateway:
             except InvalidProposal as exc:
                 action, verdict = None, Verdict(Decision.BLOCK, str(exc))
             else:
-                verdict = self._verdict(passport, action)
+                try:
+                    verdict = self._verdict(passport, action)
+                except sqlite3.Error:
+                    self._halted.add(run_id)
+                    raise RegisteredToolError("JOURNAL_UNAVAILABLE_NO_DISPATCH") from None
             decision_id = uuid4().hex
             initial = "PENDING" if verdict.decision == Decision.ALLOW else "NOT_EXECUTED"
             latency = (time.perf_counter_ns() - started) / 1_000_000
