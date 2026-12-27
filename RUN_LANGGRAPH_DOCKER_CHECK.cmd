@@ -16,8 +16,12 @@ set "GRAPH_EXIT=%ERRORLEVEL%"
 echo Graph exit code: %GRAPH_EXIT%
 docker cp "%ID%:/results/replay" "%CHECK%\evidence" > "%CHECK%\copy.log" 2>&1
 set "COPY_EXIT=%ERRORLEVEL%"
-echo graph=%GRAPH_EXIT%> "%CHECK%\exit-codes.txt"
-echo copy=%COPY_EXIT%>> "%CHECK%\exit-codes.txt"
+(
+  echo graph=%GRAPH_EXIT%
+  echo copy=%COPY_EXIT%
+) > "%CHECK%\exit-codes.txt"
+if not exist "%CHECK%\exit-codes.txt" goto failed
+for %%F in ("%CHECK%\exit-codes.txt") do if %%~zF LEQ 0 goto failed
 if not "%GRAPH_EXIT%"=="0" goto failed
 if not "%COPY_EXIT%"=="0" goto failed
 if not exist "%CHECK%\evidence\verified.json" goto failed

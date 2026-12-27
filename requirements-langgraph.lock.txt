@@ -1,5 +1,5 @@
 # Isolated framework integration dependency snapshot from Windows pip freeze.
-# Installation and pip check passed; Windows native import was blocked. Linux replay pending.
+# Windows install/pip check passed; native import blocked. Linux isolated scripted replay passed.
 # Version pins, not wheel hashes. Not a core package dependency.
 annotated-types==0.8.0
 anyio==4.16.0

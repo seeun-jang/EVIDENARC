@@ -121,11 +121,10 @@ optional live mode would use local Ollama native function calls.
 actual registered callbacks and framework-shaped fixtures. The isolated
 installation of langgraph 1.3.6 and langchain-core 1.9.6 succeeded (pip check
 returned zero), but Windows application control denied the native
-uuid_utils DLL import. Actual StateGraph execution did not occur. No
-security setting was changed and no framework success is asserted.
-Docker preflight also failed because the agent shell cannot access the
-Linux engine. The new isolated Docker runner and separate CI job must
-complete before claiming actual framework compatibility. The exact
+uuid_utils DLL import. Actual StateGraph execution did not occur on Windows. No
+security setting was changed. Agent-shell Docker preflight also failed;
+the owner subsequently ran the isolated Linux Docker check successfully
+(see Section 5). Hosted CI remains pending. The exact
 optional dependency version snapshot is separate from the core API lock.
 
 References for the expected framework API:
@@ -176,3 +175,32 @@ The advisory refresh stalled at the first API query and was interrupted;
 no new advisory pass is claimed. API/build version locks remain unchanged
 from dev2; the optional framework lock is new. Run
 RUN_DEPENDENCY_AUDIT.cmd --framework to query all three locks.
+
+## 5. Owner-side final local gates (2026-12-27)
+
+The owner ran the clean Linux Docker core and optional framework checks.
+The Linux installed-package suite passed 138/138 tests, five scripted
+replay suites and independent verifiers, plus dashboard generation. The
+actual LangGraph 1.3.6 / LangChain Core 1.9.6 StateGraph and ToolMessage
+replay completed 4/4 goals, 5 real SQLite callbacks, 7 receipts, 2 blocked
+proposals and 2 linked recoveries. Zero unauthorized callbacks, zero model
+requests and zero unknown outcomes. The copied evidence was independently
+reverified from Windows, including per-receipt framework message status
+and correlation. This proves the bounded scripted integration on Linux;
+it is not end-to-end live-model inference through LangGraph.
+
+The original framework exit-code file was empty due to a CMD redirection
+syntax error when a numeric exit code immediately preceded >. The original
+file is retained. The saved completed report, Linux verifier, copied
+SQLite data, and independent reconciliation establish the result; a grouped
+redirection regression reproduces the corrected numeric log without
+claiming the original blank file held exit codes.
+
+The owner also ran all three pip-audit checks. Runtime 14, build 2,
+optional-framework 38 exact locked packages; zero known vulnerability
+findings and zero skipped packages in each JSON. Package versions were
+compared to each corresponding lock. Version locks do not pin wheel
+hashes, and known-advisory audits do not prove absence of vulnerabilities.
+The initial agent-shell stalled audit and Windows native DLL denial remain
+recorded as historical failures. Existing submission/dev2 unchanged; remote
+CI and dev3 public distribution not yet performed.
