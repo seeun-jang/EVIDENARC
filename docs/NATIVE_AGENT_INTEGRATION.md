@@ -1,6 +1,6 @@
 # Native AI agent integration and ordered authorization
 
-**Status:** unpublished 0.2.0.dev3 candidate, 2026-12-27. The submitted report,
+**Status:** published 0.2.0.dev3 (2026-12-28 KST); the initial candidate experiments below were conducted on 2026-12-27. The submitted report,
 dev1, and published dev2 remain unchanged. All measurements below are local
 source-checkout experiments, not results from public PyPI installations.
 
@@ -186,7 +186,7 @@ The full source test suite passed 129/129 (106 existing + 23 new).
 
 These commands use the candidate source in a Python 3.12 environment with the
 pinned API dependencies already installed. Use fresh output directories.
-Published PyPI dev2 does not contain the native CLI.
+Published PyPI dev2 does not contain the native CLI. The public dev3 package does; install `evidenarc[api]==0.2.0.dev3` from PyPI in a clean Python 3.12 environment.
 
 ```powershell
 python -m evidenarc native-demo --mode replay --output native-replay
@@ -237,3 +237,5 @@ recovery with an unchanged authority boundary. Four cases and two local
 models are not a statistical or general security certification.
 
 **Follow-up:** [Bounded recovery and the optional LangGraph bridge](NATIVE_RECOVERY_FRAMEWORK.md) preserves these historical v3 results and separately evaluates the new protocol.
+
+**Publication follow-up (2026-12-28 KST):** [Dev3 release](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev3), [hosted CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52095749492) and [public installation](https://github.com/seeun-jang/EVIDENARC/actions/runs/52141722300) passed after the historical gates described above. See the separate recovery/framework guide for updated local experiments. The original tests remain historical evidence, not public PyPI live inference.

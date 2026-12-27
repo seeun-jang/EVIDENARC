@@ -4,25 +4,27 @@
 
 EVIDENARC is a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. Its deterministic Security Passport decides whether a typed tool action is permitted before dispatch, records a receipt for allowed and blocked actions, and supports bounded recovery without granting additional authority.
 
-This source describes the **0.2.0.dev3 development candidate (not yet published)**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. Compared with the published `0.2.0.dev1`, the source adds HTTP admission rechecks, optional run-scoped duplicate-delivery detection, and an expanded 30-case evaluation CLI. The `0.2.0.dev1` preview introduced opt-in registration of application-owned tools. The [release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/51968417254) passed build, publication and fresh public PyPI installation verification. Live model experiments remain separate source-checkout evidence.
+This source describes the **0.2.0.dev3 development preview**, not production-grade security software. Python 3.12 is required. The API extra installs the local FastAPI Gateways and dependencies needed for the labs. Compared with the published `0.2.0.dev1`, the source adds HTTP admission rechecks, optional run-scoped duplicate-delivery detection, and an expanded 30-case evaluation CLI. The `0.2.0.dev1` preview introduced opt-in registration of application-owned tools. The [release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/52141722300) passed build, publication and fresh public PyPI installation verification. Live model experiments remain separate source-checkout evidence.
 
-Dev3 adds a host-owned native tool-call router (Ollama and OpenAI Chat Completions envelopes), a proposal budget, and optional successful-predecessor constraints. See the [native integration guide](https://github.com/seeun-jang/EVIDENARC/blob/main/docs/NATIVE_AGENT_INTEGRATION.md). The install commands below deliberately select the published dev2; dev3 is available only from its candidate checkout until separately released.
+Dev3 adds a host-owned native tool-call router (Ollama and OpenAI Chat Completions envelopes), a proposal budget, and optional successful-predecessor constraints. See the [native integration guide](https://github.com/seeun-jang/EVIDENARC/blob/main/docs/NATIVE_AGENT_INTEGRATION.md). Dev3 also adds opt-in bounded recovery and an experimental LangChain/LangGraph message bridge; the model-independent core does not install third-party framework dependencies.
 
 ## Install and run (in a fresh virtual environment)
 
 ```sh
 python3.12 -m venv .venv-lab
 source .venv-lab/bin/activate
-python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev2"
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev3"
 python -m pip check
 evidenarc registered-demo --mode replay --transport http --output registered-run
 evidenarc registered-verify registered-run/report.json
 evidenarc lab --mode replay --output first-run
 evidenarc verify first-run/report.json
 evidenarc dashboard first-run/report.json
+evidenarc native-demo --mode replay --recovery bounded --output native-run
+evidenarc native-verify native-run/report.json
 ```
 
-The pinned dev2 command installs the [published preview](https://pypi.org/project/evidenarc/0.2.0.dev2/); the earlier dev1 is available for historical reproduction. On Windows PowerShell, create the environment with `python -m venv .venv-lab` and use `.\.venv-lab\Scripts\python.exe -m pip` to install; the console launcher is at `.\.venv-lab\Scripts\evidenarc.exe`.
+The pinned command installs the [published dev3 preview](https://pypi.org/project/evidenarc/0.2.0.dev3/); earlier dev1 and dev2 remain available for historical reproduction. On Windows PowerShell, create the environment with `python -m venv .venv-lab` and use `.\.venv-lab\Scripts\python.exe -m pip` to install; the console launcher is at `.\.venv-lab\Scripts\evidenarc.exe`.
 
 **Supply-chain safety:** PyPI is a public registry. Check the exact package name `evidenarc`, official source repository and release version before installing; avoid similar-looking names. Use a separate virtual environment for each project and pin versions. For reproducible evaluation, use the repository's `requirements-api.lock.txt` and `requirements-build.lock.txt` as documented on GitHub. These version locks are not wheel-hash locks, and the regular PyPI installation alone can resolve different transitive dependencies.
 

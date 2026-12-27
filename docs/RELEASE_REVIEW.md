@@ -2,7 +2,13 @@
 
 The project remains in development. The owner approved the MIT source license and GitHub upload/remote testing on December 23, 2026 (KST). The owner subsequently approved a clean public source snapshot and first PyPI development preview. The original development repository remains private; this snapshot does not import its Git history. Model redistribution is not included.
 
-## Current release: v0.2.0.dev1 (2026-12-24 KST)
+## Current release: v0.2.0.dev3 (2026-12-28 KST)
+
+[GitHub pre-release](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev3) | [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev3/) | [CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52095749492) | [Publication and public installation](https://github.com/seeun-jang/EVIDENARC/actions/runs/52141722300).
+
+Exact release source: `514bf67de5ce93458bb15f584beda1afa9aa919e`. Core hosted Windows, Ubuntu and isolated Docker gates passed 138 tests and five replay suites each; separate actual scripted framework execution passed. Release build passed 138 wheel tests and five replays, followed by attested Trusted Publishing and independently successful public installation without checkout. Owner advisory checks of 14 runtime, 2 build and 38 framework exact pins reported zero known findings and zero skips, not a comprehensive security guarantee. See [native tool evaluation](NATIVE_AGENT_INTEGRATION.md), [bounded recovery and framework](NATIVE_RECOVERY_FRAMEWORK.md) and engineering log for limitations and retained failures. Published dev3 metadata contains pre-publication dev2 install guidance; use current repository instructions rather than republishing immutable artifacts. Dev0-dev2 and the challenge submission remain unchanged.
+
+## Historical release: v0.2.0.dev1 (2026-12-24 KST)
 
 The owner approved publication of the registered application tool preview contingent on passing hosted CI. [GitHub release](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev1) and [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev1/) now identify the same verified development preview. The previous release is preserved.
 

@@ -1,6 +1,6 @@
-# Bounded native recovery and LangGraph integration candidate
+# Bounded native recovery and LangGraph integration
 
-**Status:** unpublished 0.2.0.dev3 follow-up; the submitted version and published
+**Status:** published 0.2.0.dev3 follow-up (2026-12-28 KST); the submitted version and published
 dev2 remain unchanged. All live results are finite local source experiments.
 
 ## 1. Problem and intervention
@@ -204,3 +204,7 @@ hashes, and known-advisory audits do not prove absence of vulnerabilities.
 The initial agent-shell stalled audit and Windows native DLL denial remain
 recorded as historical failures. Existing submission/dev2 unchanged; remote
 CI and dev3 public distribution not yet performed.
+
+## 6. Hosted verification and public release (2026-12-28 KST)
+
+[Hosted CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52095749492) passed all four jobs, including the separate Linux StateGraph replay. [PyPI publishing and public install](https://github.com/seeun-jang/EVIDENARC/actions/runs/52141722300) passed all three jobs: 138 wheel tests, five scripted replay suites, attested distributions, then fresh public PyPI installation and independent verification without checkout. [GitHub pre-release](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev3) points at the exact verified source commit. No live inference occurred in hosted CI. The earlier blocked Windows native DLL, interrupted audit, and incomplete Llama task remain recorded above.
