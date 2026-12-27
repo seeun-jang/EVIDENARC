@@ -56,6 +56,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           evidenarc native-verify ci-native/report.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc native-demo --mode replay --recovery bounded --output ci-bounded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc native-verify ci-bounded/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -80,3 +84,19 @@ jobs:
           "${compose[@]}" run --rm security-lab registered-verify /results/ci-registered/report.json
           "${compose[@]}" run --rm security-lab native-demo --mode replay --output /results/ci-native
           "${compose[@]}" run --rm security-lab native-verify /results/ci-native/report.json
+          "${compose[@]}" run --rm security-lab native-demo --mode replay --recovery bounded --output /results/ci-bounded
+          "${compose[@]}" run --rm security-lab native-verify /results/ci-bounded/report.json
+
+  framework:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Actual LangGraph replay in separate network-disabled container
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build --no-cache -f examples/langgraph/Dockerfile -t evidenarc-ci-langgraph .
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp --mount type=volume,target=/results evidenarc-ci-langgraph --mode replay --output /results/replay

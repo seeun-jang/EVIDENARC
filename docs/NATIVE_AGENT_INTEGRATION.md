@@ -235,3 +235,5 @@ deployment hardening with isolated service credentials. Be careful to
 separate end-to-end task completion from policy enforcement and compare
 recovery with an unchanged authority boundary. Four cases and two local
 models are not a statistical or general security certification.
+
+**Follow-up:** [Bounded recovery and the optional LangGraph bridge](NATIVE_RECOVERY_FRAMEWORK.md) preserves these historical v3 results and separately evaluates the new protocol.

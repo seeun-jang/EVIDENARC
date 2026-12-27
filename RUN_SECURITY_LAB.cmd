@@ -55,5 +55,9 @@ if errorlevel 1 exit /b 1
 if errorlevel 1 exit /b 1
 "%PY%" -m evidenarc native-verify native-replay/report.json
 if errorlevel 1 exit /b 1
-echo PASS: fresh installed package, tests, original, expanded, registered HTTP and native tool-call replays. No new model inference.
+"%PY%" -m evidenarc native-demo --mode replay --recovery bounded --output bounded-replay
+if errorlevel 1 exit /b 1
+"%PY%" -m evidenarc native-verify bounded-replay/report.json
+if errorlevel 1 exit /b 1
+echo PASS: fresh installed package, tests, original, expanded, registered HTTP, native and bounded recovery replays. No new model inference.
 exit /b 0

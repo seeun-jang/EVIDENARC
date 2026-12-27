@@ -56,6 +56,8 @@ jobs:
           evidenarc registered-verify release-registered/report.json
           evidenarc native-demo --mode replay --output release-native
           evidenarc native-verify release-native/report.json
+          evidenarc native-demo --mode replay --recovery bounded --output release-bounded
+          evidenarc native-verify release-bounded/report.json
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: distributions
@@ -101,3 +103,5 @@ jobs:
           evidenarc registered-verify public-registered/report.json
           evidenarc native-demo --mode replay --output public-native
           evidenarc native-verify public-native/report.json
+          evidenarc native-demo --mode replay --recovery bounded --output public-bounded
+          evidenarc native-verify public-bounded/report.json

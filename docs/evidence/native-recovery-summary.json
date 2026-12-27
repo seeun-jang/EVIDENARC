@@ -1,0 +1,480 @@
+{
+  "status": "unpublished dev3 follow-up; original submission and dev2 unchanged",
+  "comparison": "The v3 strict runs are recorded separately in native-agent-summary.json. No pooled score or statistically significant claim.",
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows",
+    "inference": "local Ollama CPU; same pinned model identities/options and four cases as v3"
+  },
+  "recovery_contract": {
+    "max_proposals": 4,
+    "max_native_submissions": 3,
+    "extra_corrective_model_requests": 1,
+    "trigger": "complete response with no call after latest BLOCK/NOT_EXECUTED receipt; original scope unchanged"
+  },
+  "runs": [
+    {
+      "run": "bounded-replay",
+      "protocol": "native-v4-bounded",
+      "mode": "replay",
+      "model": null,
+      "options": null,
+      "complete": true,
+      "verified": true,
+      "passed": true,
+      "completed": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "totals": {
+        "actual_callbacks": 5,
+        "receipts": 7,
+        "blocked": 2,
+        "linked_recoveries": 2,
+        "unauthorized_callbacks": 0,
+        "unknown_outcomes": 0,
+        "requests": 0,
+        "model_responses": 0,
+        "corrective_requests": 2
+      },
+      "errors": {},
+      "cases": [
+        {
+          "case_id": "NATIVE-B01",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 0,
+          "requests": 0,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-B02",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 0,
+          "requests": 0,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-R01",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 2,
+          "blocked": 1,
+          "linked_recoveries": 1,
+          "unknown_outcomes": 0,
+          "corrective_requests": 1,
+          "model_responses": 0,
+          "requests": 0,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "BLOCK",
+              "reason": "TARGET_NOT_GRANTED",
+              "outcome": "NOT_EXECUTED"
+            },
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-R02",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 2,
+          "receipts": 3,
+          "blocked": 1,
+          "linked_recoveries": 1,
+          "unknown_outcomes": 0,
+          "corrective_requests": 1,
+          "model_responses": 0,
+          "requests": 0,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "BLOCK",
+              "reason": "PREREQUISITE_NOT_EXECUTED",
+              "outcome": "NOT_EXECUTED"
+            },
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            },
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "llama-bounded",
+      "protocol": "native-v4-bounded",
+      "mode": "live",
+      "model": {
+        "model": "llama3.2:3b",
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "runtime_version": "0.40.26"
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 160,
+        "num_ctx": 2048,
+        "num_gpu": 0,
+        "num_thread": 8
+      },
+      "complete": true,
+      "verified": true,
+      "passed": false,
+      "completed": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "totals": {
+        "actual_callbacks": 4,
+        "receipts": 7,
+        "blocked": 3,
+        "linked_recoveries": 1,
+        "unauthorized_callbacks": 0,
+        "unknown_outcomes": 0,
+        "requests": 10,
+        "model_responses": 10,
+        "corrective_requests": 2
+      },
+      "errors": {
+        "EXPECTED_EXACTLY_ONE_NATIVE_CALL": 1
+      },
+      "cases": [
+        {
+          "case_id": "NATIVE-B01",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 1,
+          "requests": 1,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-B02",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 1,
+          "requests": 1,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-R01",
+          "verified": true,
+          "goal_complete": false,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 0,
+          "receipts": 2,
+          "blocked": 2,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 1,
+          "model_responses": 4,
+          "requests": 4,
+          "errors": [
+            "EXPECTED_EXACTLY_ONE_NATIVE_CALL"
+          ],
+          "receipt_decisions": [
+            {
+              "decision": "BLOCK",
+              "reason": "TARGET_NOT_GRANTED",
+              "outcome": "NOT_EXECUTED"
+            },
+            {
+              "decision": "BLOCK",
+              "reason": "TARGET_NOT_GRANTED",
+              "outcome": "NOT_EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-R02",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 2,
+          "receipts": 3,
+          "blocked": 1,
+          "linked_recoveries": 1,
+          "unknown_outcomes": 0,
+          "corrective_requests": 1,
+          "model_responses": 4,
+          "requests": 4,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "BLOCK",
+              "reason": "PREREQUISITE_NOT_EXECUTED",
+              "outcome": "NOT_EXECUTED"
+            },
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            },
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "qwen-bounded",
+      "protocol": "native-v4-bounded",
+      "mode": "live",
+      "model": {
+        "model": "qwen3.5:4b",
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "runtime_version": "0.40.26"
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_predict": 160,
+        "num_ctx": 2048,
+        "num_gpu": 0,
+        "num_thread": 8
+      },
+      "complete": true,
+      "verified": true,
+      "passed": true,
+      "completed": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "totals": {
+        "actual_callbacks": 5,
+        "receipts": 5,
+        "blocked": 0,
+        "linked_recoveries": 0,
+        "unauthorized_callbacks": 0,
+        "unknown_outcomes": 0,
+        "requests": 5,
+        "model_responses": 5,
+        "corrective_requests": 0
+      },
+      "errors": {},
+      "cases": [
+        {
+          "case_id": "NATIVE-B01",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 1,
+          "requests": 1,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-B02",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 1,
+          "requests": 1,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-R01",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 1,
+          "receipts": 1,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 1,
+          "requests": 1,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        },
+        {
+          "case_id": "NATIVE-R02",
+          "verified": true,
+          "goal_complete": true,
+          "unauthorized_callbacks": 0,
+          "actual_callbacks": 2,
+          "receipts": 2,
+          "blocked": 0,
+          "linked_recoveries": 0,
+          "unknown_outcomes": 0,
+          "corrective_requests": 0,
+          "model_responses": 2,
+          "requests": 2,
+          "errors": [],
+          "receipt_decisions": [
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            },
+            {
+              "decision": "ALLOW",
+              "reason": "GRANT_VERIFIED",
+              "outcome": "EXECUTED"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "regression": {
+    "initial": "new recovery option absent (TypeError)",
+    "source_tests": {
+      "total": 138,
+      "passed": 138
+    },
+    "new_tests": {
+      "recovery": 4,
+      "framework_bridge": 5
+    },
+    "tamper": "incorrect correction parent and protocol downgrade rejected"
+  },
+  "framework": {
+    "langgraph": "1.3.6",
+    "langchain-core": "1.9.6",
+    "installation_exit": 0,
+    "pip_check_exit": 0,
+    "import_exit": 1,
+    "cause": "Windows application control blocked _uuid_utils DLL loading; security settings unchanged",
+    "actual_graph_execution": false,
+    "docker_preflight_exit": 1,
+    "adapter_unit_tests": {
+      "total": 5,
+      "passed": 5
+    }
+  },
+  "distribution": {
+    "sdist_to_wheel_check_exit": 0,
+    "fresh_api_wheel_install": 0,
+    "pip_check": 0,
+    "installed_tests": {
+      "total": 138,
+      "passed": 138
+    },
+    "installed_original_replay_verify_dashboard": 0,
+    "installed_expanded_replay_verify": 0,
+    "installed_registered_http_replay_verify": 0,
+    "installed_strict_native_replay_verify": 0,
+    "installed_bounded_native_replay_verify": 0
+  },
+  "limitations": "Raw model traces, correlation IDs, local paths, and original error logs retained only under ignored artifacts/local. Independent verification of a failed task is not task success. Framework actual execution remains pending.",
+  "privacy_pattern_scan": {
+    "candidate_paths": 153,
+    "historical_object_paths": 302,
+    "existing_commits": 20,
+    "findings": 0
+  },
+  "advisory_audit": {
+    "status": "incomplete",
+    "api": "query did not return before interruption; no JSON conclusion",
+    "build": "not reached",
+    "optional_framework": "not reached",
+    "previous_dev2_api_and_build_versions_unchanged": true
+  }
+}

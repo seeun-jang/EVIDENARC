@@ -20,5 +20,16 @@ echo Runtime dependency audit exit code: %RESULT%
 set "BUILD_RESULT=%ERRORLEVEL%"
 echo Build dependency audit exit code: %BUILD_RESULT%
 echo Review both audit JSON files; a failed audit or reported finding is not a pass.
+set "FRAMEWORK_RESULT=0"
+if /I "%~1"=="--framework" (
+  goto framework
+)
+goto result
+:framework
+"%PY%" -m pip_audit --no-deps --disable-pip -r "%ROOT%\requirements-langgraph.lock.txt" --format json --output "%AUDIT%\framework-audit.json"
+set "FRAMEWORK_RESULT=%ERRORLEVEL%"
+echo Optional framework dependency audit exit code: %FRAMEWORK_RESULT%
+:result
 if not "%RESULT%"=="0" exit /b %RESULT%
-exit /b %BUILD_RESULT%
+if not "%BUILD_RESULT%"=="0" exit /b %BUILD_RESULT%
+exit /b %FRAMEWORK_RESULT%

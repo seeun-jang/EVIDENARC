@@ -18,3 +18,8 @@
 !examples/
 !examples/security-lab/
 !examples/security-lab/Dockerfile
+
+!requirements-langgraph.lock.txt
+!examples/langgraph/
+!examples/langgraph/Dockerfile
+!examples/langgraph/graph_check.py

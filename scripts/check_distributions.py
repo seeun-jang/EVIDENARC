@@ -46,6 +46,7 @@ def main(directory: Path):
         assert "evidenarc/engine.py" in names
         assert "evidenarc/registered_tools.py" in names and "evidenarc/registered_http.py" in names
         assert "evidenarc/native_tools.py" in names and "evidenarc/native_agent_demo.py" in names
+        assert "evidenarc/framework_tools.py" in names
         for name in names:
             path = check_path(name)
             assert path.parts[0] == "evidenarc" or path.parts[0].endswith(".dist-info")
