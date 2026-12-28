@@ -58,6 +58,8 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Published post-submission `0.2.0.dev4` preview:** [LangGraph integration](docs/LANGGRAPH_LIVE.md), concurrent boundary regression tests, and the independent [Helpdesk application](docs/HELPDESK_INTEGRATION.md). [Main CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52290983196) passed all four jobs: 164/164 tests each on Windows, Ubuntu, and isolated Linux Docker; strict and bounded actual LangGraph replay passed 4/4 each. The [official release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/52291687040) built and tested both distribution formats, published via PyPI Trusted Publishing, and verified the public installation after two initial index-resolution failures. The exact published dev4 wheel also passed independent Windows Helpdesk replay (5/5 goals; two blocks and linked recoveries, one approval, zero unauthorized callbacks). No new model inference was used for these release gates. [Pre-release checks](docs/evidence/dev4-hosted-ci-summary.json) and [final release evidence](docs/evidence/dev4-release-summary.json) preserve the distinct stages.
 
+**Unreleased dev5 research candidate:** [read-only registered journal audit and external digest checkpoints](docs/JOURNAL_AUDIT.md). The published installation below remains dev4; no new public package or model inference is implied.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

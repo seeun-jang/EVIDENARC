@@ -1,0 +1,116 @@
+{
+  "date_kst": "2026-12-28",
+  "candidate": "0.2.0.dev5",
+  "branch": "research/dev5-journal-audit-20261228",
+  "base_commit": "c8d3b72d8edcdf42e86849142cf0043e18b8700a",
+  "new_tests": 14,
+  "source_suite": {
+    "passed": 178,
+    "total": 178,
+    "seconds": 55.093,
+    "log_sha256": "9e6127cfbb2b5718835bed07475cb07a98cb11b02028f16467430032af409363"
+  },
+  "candidate_wheel_suite": {
+    "passed": 178,
+    "total": 178,
+    "seconds": 57.133,
+    "log_sha256": "4da32bd7f551d87eaccd6396d64084c0fbf68950fe5d48d97ba396e50305ad06",
+    "scope": "wheel built from staged-source sdist, installed outside checkout into separate clone of the previously fresh pinned dev4 dependency environment; no fresh dependency download"
+  },
+  "artifacts": {
+    "evidenarc-0.2.0.dev5-py3-none-any.whl": {
+      "sha256": "691fbd7d56f6e2dfc72e688a85e9e40c72823a9516e55b8c509d350973426404",
+      "size": 142718,
+      "archive_files": 51,
+      "privacy_patterns_passed": true
+    },
+    "evidenarc-0.2.0.dev5.tar.gz": {
+      "sha256": "fe88beaee71e13f1c44a86db7f5f0a9196940f15433c54fcf798f237d01fa158",
+      "size": 186831,
+      "archive_files": 87,
+      "privacy_patterns_passed": true
+    }
+  },
+  "installed_replay_exit_codes": {
+    "original": 0,
+    "original-verify": 0,
+    "dashboard": 0,
+    "expanded": 0,
+    "expanded-verify": 0,
+    "registered": 0,
+    "registered-verify": 0,
+    "native": 0,
+    "native-verify": 0,
+    "bounded": 0,
+    "bounded-verify": 0
+  },
+  "candidate_helpdesk": {
+    "goals": 5,
+    "cases": 5,
+    "verified": true,
+    "sdk_origin": "installed",
+    "sdk_version": "0.2.0.dev5",
+    "actual_callbacks": 8,
+    "unauthorized_callbacks": 0,
+    "blocked": 2,
+    "linked_recoveries": 2,
+    "approvals": 1,
+    "api_checks": 35,
+    "model_responses": 0,
+    "unknown_outcomes": 0,
+    "journal_audit": {
+      "journals": 5,
+      "structurally_valid": 5,
+      "fresh_checkpoint_matches": 5,
+      "receipts": 11,
+      "executed_receipts": 8,
+      "blocked_receipts": 2,
+      "approval_required_receipts": 1,
+      "pending_intents": 0,
+      "unknown_outcomes": 0,
+      "unconsumed_approvals": 0,
+      "audit_sha256": "67fdfdc86efaf4b6c2319c0a165fc60f7480e891386222ae22f968db54026372"
+    }
+  },
+  "dev4_published_helpdesk_retrospective": {
+    "journals": 5,
+    "structurally_valid": 5,
+    "fresh_checkpoint_matches": 5,
+    "receipts": 11,
+    "executed_receipts": 8,
+    "blocked_receipts": 2,
+    "approval_required_receipts": 1,
+    "pending_intents": 0,
+    "unknown_outcomes": 0,
+    "unconsumed_approvals": 0,
+    "audit_sha256": "977daccbbf70240cb352a7cd336dfd01751595eeeef432a1269f7a4f0d1c03dc"
+  },
+  "historically_interrupted_source_helpdesk": {
+    "journals": 5,
+    "structurally_valid": 5,
+    "fresh_checkpoint_matches": 0,
+    "receipts": 8,
+    "executed_receipts": 7,
+    "blocked_receipts": 0,
+    "approval_required_receipts": 1,
+    "pending_intents": 0,
+    "unknown_outcomes": 0,
+    "unconsumed_approvals": 1,
+    "audit_sha256": "6ff513bb802b9e5b9f83fbc1b26592b0c07075ffbbf9b961b52707fc17a25215",
+    "task_complete": false,
+    "checkpoint_scope": "no historical anchor"
+  },
+  "disposable_interruption_regression": {
+    "child_exit": 17,
+    "independently_observed_application_effects": 1,
+    "journal_pending_intents": 1,
+    "journal_finalized_executions": 0,
+    "request_claims": 1,
+    "audit_exit": 2,
+    "old_run_not_reactivated": true,
+    "automatic_recovery": false
+  },
+  "scope": "Read-only journal consistency and separately retained checkpoint comparison; no authentication without an independently trusted digest, no task or application-effect proof, no new live inference. Prior candidate artifact hashes reflect pre-result documentation snapshot, not prospective release builds.",
+  "publication": "not performed",
+  "remote_ci": "not run"
+}

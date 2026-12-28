@@ -1,6 +1,6 @@
 # Security policy
 
-EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. The owner approved public releases of `0.2.0.dev0` (fixed synthetic tools and the experimental Coding Lab) and `0.2.0.dev1` (registered application tools); both are available on PyPI. Neither is a general network firewall, a production sandbox, or a claim of prompt-injection immunity.
+EVIDENARC is a local research/developer preview for deterministic authorization and evidence-based testing. Public development previews through `0.2.0.dev4` are available on PyPI, from fixed synthetic tools through registered application integration and independently verified LangGraph replay. None is a general network firewall, a production sandbox, or a claim of prompt-injection immunity. Dev5 is an unreleased research candidate.
 
 ## Supported research scope
 
@@ -16,6 +16,12 @@ EVIDENARC is a local research/developer preview for deterministic authorization 
 - The optional local HTTP adapter accepts only run-bound credentials for previously bound agent handles. It has no operator/registration endpoints. The host must use loopback, forbid alternate execution routes, and enforce real application ownership and input/output constraints within each trusted callback.
 - An intent is durably journaled before registered callback execution. Arbitrary external database or other business effects are not atomic with journal finalization. An exception or uncertain outcome halts that run; inspect actual state instead of retrying. This candidate does not provide a hard callback timeout, isolation of hostile code, exactly-once execution across crashes, or forensic authenticity against a malicious host.
 - The registered application lab uses only disposable generated SQLite documents, not production accounts or databases. See [the registration guide](docs/REGISTERED_TOOLS.md) for supported types, interfaces and limits.
+
+## Offline registered journal audit (dev5 candidate)
+
+- The operator-only, read-only audit inspects SQLite integrity and recorded protocol invariants, and produces a logical snapshot digest. It does not execute a callback, repair the journal, or reopen an old run.
+- A checkpoint detects changes only relative to a previously retained trusted digest stored outside the journal; an attacker controlling both can replace both. Do not treat an unanchored structural pass as authentication, proof of task completion or proof of real application effects.
+- Pending intent or unknown outcome requires operator review of actual business data; a live callback can also be pending, so inspect a quiescent journal. Never infer that the side effect did not happen or retry automatically. See [incident and evidence audit guide](docs/JOURNAL_AUDIT.md).
 
 ## Limitations and deployment
 
