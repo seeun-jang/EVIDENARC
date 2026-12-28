@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2D8659"></a>
-  <a href="https://pypi.org/project/evidenarc/0.2.0.dev3/"><img alt="PyPI: 0.2.0.dev3" src="https://img.shields.io/badge/PyPI-0.2.0.dev3-3775A9?logo=pypi&amp;logoColor=white"></a>
+  <a href="https://pypi.org/project/evidenarc/0.2.0.dev4/"><img alt="PyPI: 0.2.0.dev4" src="https://img.shields.io/badge/PyPI-0.2.0.dev4-3775A9?logo=pypi&amp;logoColor=white"></a>
   <a href="#quick-start"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3475A7?logo=python&amp;logoColor=white"></a>
   <a href="docs/API.md"><img alt="FastAPI Gateway" src="https://img.shields.io/badge/Gateway-FastAPI-009688?logo=fastapi&amp;logoColor=white"></a>
   <a href="examples/security-lab/README.md"><img alt="Docker Lab" src="https://img.shields.io/badge/Lab-Docker-2496ED?logo=docker&amp;logoColor=white"></a>
@@ -28,13 +28,15 @@
 
 Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source Python package and a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. A model can propose an action, but only the trusted operator and deterministic policy can authorize it. Allowed and blocked actions produce inspectable evidence; a denied action may be followed by a bounded safe alternative within the original authority.
 
-> **Research and development preview · [v0.2.0.dev3](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev3)**
+> **Research and development preview · [v0.2.0.dev4](https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev4)**
 >
 > A local tool gateway, Python SDK, benchmark harness and optional offline dashboard. No hosted service, paid API key or additional frontend server is required for the scripted Security Lab. It is not a general-purpose OS sandbox or a promise of universal prompt-injection immunity.
 
-> **New in `0.2.0.dev3`:** [native agent tool-call mediation](docs/NATIVE_AGENT_INTEGRATION.md), proposal limits and workflow prerequisites, [bounded recovery and experimental LangGraph integration](docs/NATIVE_RECOVERY_FRAMEWORK.md).
+> **New in `0.2.0.dev4`:** independent LangGraph integration verification, concurrent policy-boundary regression tests, and a repository-side FastAPI/SQLite Helpdesk example. [Official release verification](docs/evidence/dev4-release-summary.json).
 >
-> **Unreleased source experiment:** [Actual LangGraph + local Ollama integration](docs/LANGGRAPH_LIVE.md) compares strict and bounded recovery on four fixed cases for each of two models. Qwen retained 4/4 goals; Llama improved from 2/4 to 3/4, with a remaining safely blocked but incomplete goal. Both arms recorded zero unauthorized callbacks; Qwen made no unauthorized proposal. This is separate from the installed dev3 package and the historical challenge submission.
+> **Introduced in `0.2.0.dev3`:** [native agent tool-call mediation](docs/NATIVE_AGENT_INTEGRATION.md), proposal limits and workflow prerequisites, [bounded recovery and experimental LangGraph integration](docs/NATIVE_RECOVERY_FRAMEWORK.md).
+>
+> **Separate live source experiment:** [Actual LangGraph + local Ollama integration](docs/LANGGRAPH_LIVE.md) compares strict and bounded recovery on four fixed cases for each of two models. Qwen retained 4/4 goals; Llama improved from 2/4 to 3/4, with a remaining safely blocked but incomplete goal. Both arms recorded zero unauthorized callbacks; Qwen made no unauthorized proposal. This is separate from the installed dev3 package and the historical challenge submission.
 >
 > **Application integration example:** [Helpdesk: FastAPI + SQLite + published SDK](docs/HELPDESK_INTEGRATION.md). The exact public dev3 wheel passed 5/5 scripted workflows **and** a separate 5/5 actual Qwen native-call run, with real HTTP/database effects and approval enforcement. Active blocks were observed in the scripted replay; the live model made no unauthorized proposal. The interrupted initial source run is separately preserved.
 >
@@ -48,24 +50,24 @@ Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source P
 
 **[Technical report (PDF)](docs/EVIDENARC_Technical_Report.pdf)** · [Accessible Markdown report](docs/TECHNICAL_REPORT.md) · [AgentDojo evaluation and reproducibility](docs/AGENTDOJO_EVALUATION.md) · [Sanitized external live results](docs/evidence/agentdojo-live-summary.json)
 
-The submission report separates actual local-model experiments, scripted replay, and the limited external benchmark. [Same-case cross-model replication](docs/CROSS_MODEL_EVALUATION.md) adds a verified Qwen3.5:4b run without implying prevention or recovery when no unauthorized action was proposed. The 17-page technical report includes observed failures, denominators, explicit threat boundaries and reproducibility instructions. The original submission corresponds to v0.2.0.dev1; supplementary benchmark helpers and submission evidence remain available in the repository. The subsequent dev2 and dev3 releases are not part of the historical submission.
+The submission report separates actual local-model experiments, scripted replay, and the limited external benchmark. [Same-case cross-model replication](docs/CROSS_MODEL_EVALUATION.md) adds a verified Qwen3.5:4b run without implying prevention or recovery when no unauthorized action was proposed. The 17-page technical report includes observed failures, denominators, explicit threat boundaries and reproducibility instructions. The original submission corresponds to v0.2.0.dev1; supplementary benchmark helpers and submission evidence remain available in the repository. The subsequent dev2, dev3 and dev4 releases are not part of the historical submission.
 
 **Published post-submission `0.2.0.dev2` preview:** [Runtime hardening](docs/RUNTIME_HARDENING.md), the [30-case expanded three-model evaluation](docs/EXPANDED_EVALUATION.md), and the [expanded AgentDojo experiments](docs/AGENTDOJO_EXPANDED.md) are post-submission improvements and separately recorded studies. The external study includes both successful Qwen recovery and failed Llama utility; the results are model-dependent, and three of four external runs are incomplete. Dev2 includes the runtime and expanded scripted lab changes; the external-model experiments are separate source-checkout studies, not benchmarks of the PyPI wheel. See the [dev2 release verification record](docs/DEV2_RELEASE_CANDIDATE.md) for local and hosted evidence. The original report and release are unchanged.
 
 **Published post-submission `0.2.0.dev3` preview:** [Native AI integration and ordered authorization](docs/NATIVE_AGENT_INTEGRATION.md), with actual local Ollama Qwen3.5:4b and Llama3.2:3b function-call experiments, proposal budgets and optional workflow prerequisites. [Bounded recovery and the experimental LangChain/LangGraph bridge](docs/NATIVE_RECOVERY_FRAMEWORK.md) add separate evidence: Qwen completed 4/4 under both protocols; Llama improved from 2/4 to 3/4, with one safely blocked but incomplete task. The actual StateGraph replay passed 4/4 scripted cases in an isolated Linux container, without model inference. All 138 installed-package tests and five replay suites passed locally and in hosted core environments. [Dev3 CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52095749492) and [PyPI publication and fresh public installation](https://github.com/seeun-jang/EVIDENARC/actions/runs/52141722300) passed. The original submission report and dev0-dev2 releases remain unchanged.
 
-**Dev4 source candidate (not yet released):** live LangGraph integration and concurrent boundary tests, plus the independent [Helpdesk application](docs/HELPDESK_INTEGRATION.md). Local dev4 candidate wheel: 164/164 installed-package tests and five scripted replay/evidence checks passed in an isolated Windows clone of the pinned dependency environment. [Candidate evidence](docs/evidence/dev4-local-candidate-summary.json); fresh dependency installation and hosted gates remain pending. The public installation commands below intentionally remain pinned to verified dev3.
+**Published post-submission `0.2.0.dev4` preview:** [LangGraph integration](docs/LANGGRAPH_LIVE.md), concurrent boundary regression tests, and the independent [Helpdesk application](docs/HELPDESK_INTEGRATION.md). [Main CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52290983196) passed all four jobs: 164/164 tests each on Windows, Ubuntu, and isolated Linux Docker; strict and bounded actual LangGraph replay passed 4/4 each. The [official release workflow](https://github.com/seeun-jang/EVIDENARC/actions/runs/52291687040) built and tested both distribution formats, published via PyPI Trusted Publishing, and verified the public installation after two initial index-resolution failures. The exact published dev4 wheel also passed independent Windows Helpdesk replay (5/5 goals; two blocks and linked recoveries, one approval, zero unauthorized callbacks). No new model inference was used for these release gates. [Pre-release checks](docs/evidence/dev4-hosted-ci-summary.json) and [final release evidence](docs/evidence/dev4-release-summary.json) preserve the distinct stages.
 
 ## Quick start
 
-**EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev3/) as version 0.2.0.dev3.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.
+**EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.
 
 **Windows (PowerShell)**
 
 ```powershell
 python -m venv .venv-evidenarc
 $py = ".\.venv-evidenarc\Scripts\python.exe"
-& $py -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev3"
+& $py -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev4"
 & $py -m pip check
 $cli = ".\.venv-evidenarc\Scripts\evidenarc.exe"
 $run = "evidenarc-run-" + (Get-Date -Format "yyyyMMdd-HHmmss")
@@ -88,7 +90,7 @@ $native = "$run-native"
 ```bash
 python3.12 -m venv .venv-evidenarc
 source .venv-evidenarc/bin/activate
-python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev3"
+python -m pip install --index-url https://pypi.org/simple "evidenarc[api]==0.2.0.dev4"
 python -m pip check
 run="evidenarc-run-$(date +%Y%m%d-%H%M%S)"
 evidenarc lab --mode replay --output "$run"

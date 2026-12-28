@@ -1,0 +1,160 @@
+{
+  "date_kst": "2026-12-28",
+  "version": "0.2.0.dev4",
+  "source_commit": "5b8c2d66404801a25ec8b1e5a786b092c0b42848",
+  "tag": "v0.2.0.dev4",
+  "github_prerelease": "https://github.com/seeun-jang/EVIDENARC/releases/tag/v0.2.0.dev4",
+  "pypi": "https://pypi.org/project/evidenarc/0.2.0.dev4/",
+  "main_ci": {
+    "run_id": 52290983196,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "job_id": 161714225830,
+        "name": "Windows",
+        "conclusion": "success",
+        "log_sha256": "18c08daf1cd7e31d90f7703ba252532caec0cda295d68eb8ea6b1dac99ce4d70",
+        "tests_passed": 164,
+        "tests_total": 164,
+        "seconds": 137.282
+      },
+      {
+        "job_id": 161714225855,
+        "name": "Ubuntu",
+        "conclusion": "success",
+        "log_sha256": "8260f67024b73ecb8aeeead9ad7bc1efc39d815a780a73a392b905ac8524c5ea",
+        "tests_passed": 164,
+        "tests_total": 164,
+        "seconds": 16.541
+      },
+      {
+        "job_id": 161714225316,
+        "name": "Isolated Linux Docker",
+        "conclusion": "success",
+        "log_sha256": "42a0895937ec91c0d986fc9b2db41eb55a0c22bafc074c7d012551474a7f2e69",
+        "tests_passed": 164,
+        "tests_total": 164,
+        "seconds": 15.654
+      },
+      {
+        "job_id": 161714225780,
+        "name": "Actual LangGraph strict and bounded replay",
+        "conclusion": "success",
+        "log_sha256": "872b37642f67c16aeee128dffe14636cfcd92ec52fe4f2eccba864c041961f29",
+        "strict_goals": "4/4",
+        "bounded_goals": "4/4",
+        "model_inference": false
+      }
+    ]
+  },
+  "publication": {
+    "run_id": 52291687040,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "job_id": 161716540464,
+        "stage": "Build and installed wheel validation",
+        "conclusion": "success",
+        "log_sha256": "89b791bf352dfa400da0a32c35a1d6bc881a1d32f0871abc91d3242c7295ef0b"
+      },
+      {
+        "job_id": 161717027284,
+        "stage": "Trusted Publishing",
+        "conclusion": "success",
+        "log_sha256": "f818a1690c8c5b1ec437e05c05fab0c07deac12f31cfd582f07e863319cdca32"
+      },
+      {
+        "job_id": 161717187651,
+        "stage": "Fresh public installation attempt 1",
+        "conclusion": "failure",
+        "log_sha256": "a474a680010b74dc2ee2fc7656c007dc46f4de79273393d63d54caa85c9d5985"
+      },
+      {
+        "job_id": 161717816259,
+        "stage": "Fresh public installation attempt 2",
+        "conclusion": "failure",
+        "log_sha256": "f88781f1966855017aedbc17555da3891856bdfaf1f63f78904d83e0295f0743"
+      },
+      {
+        "job_id": 161718657609,
+        "stage": "Fresh public installation attempt 3",
+        "conclusion": "success",
+        "log_sha256": "b10d21ec58e9c7cdf0aa3f180fba98904a5702c3a221fd5515000c5a802e4c7a"
+      }
+    ],
+    "installed_wheel_tests": {
+      "passed": 164,
+      "total": 164,
+      "seconds": 16.115
+    },
+    "public_install_replay_verifiers": 5,
+    "public_install_dashboard": "passed",
+    "initial_public_install_failures": "No matching distribution found; index listed earlier versions only despite successful publication. Consistent with index propagation or caching; root cause not independently established. Retried only the installation job twice, no second upload.",
+    "files": [
+      {
+        "filename": "evidenarc-0.2.0.dev4-py3-none-any.whl",
+        "size": 138543,
+        "sha256": "672d5176a9fa0f1ab26f239c0c72a7969450601115f76f13823a9a586bdbcf81",
+        "upload_time_utc": "2026-12-28T12:09:24.427171Z",
+        "yanked": false,
+        "download_sha256_verified": true,
+        "provenance_bundle_count": 1
+      },
+      {
+        "filename": "evidenarc-0.2.0.dev4.tar.gz",
+        "size": 180097,
+        "sha256": "44211e8e68f650dcfb339c5876d3b76a3963b9cddadda149fcbca4e64c6b2080",
+        "upload_time_utc": "2026-12-28T12:09:25.679179Z",
+        "yanked": false,
+        "download_sha256_verified": true,
+        "provenance_bundle_count": 1
+      }
+    ],
+    "trusted_publisher": {
+      "repository": "seeun-jang/EVIDENARC",
+      "workflow": "release.yml",
+      "environment": "pypi"
+    }
+  },
+  "public_windows_install": {
+    "fresh_venv": true,
+    "locked_api_dependencies": true,
+    "exact_public_wheel": true,
+    "exit_codes": {
+      "venv": 0,
+      "install": 0,
+      "pip-check": 0,
+      "identity": 0,
+      "help": 0,
+      "helpdesk-replay": 0,
+      "helpdesk-verify": 0
+    },
+    "helpdesk_replay": {
+      "goals": 5,
+      "cases": 5,
+      "verified": true,
+      "actual_callbacks": 8,
+      "unauthorized_callbacks": 0,
+      "blocked": 2,
+      "linked_recoveries": 2,
+      "approvals": 1,
+      "approval_requests": 1,
+      "api_checks": 35,
+      "requests": 0,
+      "model_responses": 0,
+      "unknown_outcomes": 0
+    },
+    "report_verification_sha256": "0e567aaafe50277b8aed69c367dd63054f8417b2cd69e89eaaa9fe9f3e5a1e8e"
+  },
+  "dependency_audit": {
+    "pinned_runtime_build_framework": "See dev4-hosted-ci-summary.json",
+    "public_transitive_delta": {
+      "name": "annotated-types",
+      "locked": "0.8.0",
+      "public_resolved": "0.9.0",
+      "known_findings": 0,
+      "audit_sha256": "c6d8c8554d5d29aaa64dfe0b9124a0a30f049a60b83384ecdd6e47c1e34067f2"
+    }
+  },
+  "scope": "Release and replay checks only; no new live model inference, no production security guarantee. Original challenge submission and earlier releases preserved."
+}

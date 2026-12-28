@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-28",
+  "candidate": "0.2.0.dev4",
+  "candidate_commit": "5b8c2d66404801a25ec8b1e5a786b092c0b42848",
+  "branch": "release/dev4-candidate-20261228",
+  "workflow_run_id": 52256582780,
+  "workflow_conclusion": "success",
+  "jobs": [
+    {
+      "name": "Windows latest",
+      "job_id": 161600066688,
+      "conclusion": "success",
+      "tests_passed": 164,
+      "tests_total": 164,
+      "seconds": 115.838,
+      "helpdesk_regressions_passed": 5,
+      "five_replays_verified": true,
+      "log_sha256": "04727babd9bc03a2ab4c7d9f14d1be6ecf10d9706f7c84ab0182827e400947fb"
+    },
+    {
+      "name": "Ubuntu 24.04",
+      "job_id": 161600066713,
+      "conclusion": "success",
+      "tests_passed": 164,
+      "tests_total": 164,
+      "seconds": 15.264,
+      "helpdesk_regressions_passed": 5,
+      "five_replays_verified": true,
+      "log_sha256": "22f10ead92e4951fceefe33e27df6112d412715a7984e64f3125708c0656ef17"
+    },
+    {
+      "name": "network-disabled Linux Docker",
+      "job_id": 161600066743,
+      "conclusion": "success",
+      "tests_passed": 164,
+      "tests_total": 164,
+      "seconds": 12.774,
+      "helpdesk_regressions_passed": 5,
+      "five_replays_verified": true,
+      "log_sha256": "f3f4d83dcbe217ae7def4cf1faa72d9bf6e9a7c6f1d5ae9ecd388c5a816ec110"
+    },
+    {
+      "name": "actual LangGraph network-disabled containers",
+      "job_id": 161600066288,
+      "conclusion": "success",
+      "reports": [
+        {
+          "protocol": "strict",
+          "goals": 4,
+          "cases": 4,
+          "callbacks": 5,
+          "blocks": 2,
+          "linked_recoveries": 2,
+          "corrective_requests": 0,
+          "unauthorized_callbacks": 0,
+          "model_responses": 0,
+          "verified": true
+        },
+        {
+          "protocol": "bounded",
+          "goals": 4,
+          "cases": 4,
+          "callbacks": 5,
+          "blocks": 2,
+          "linked_recoveries": 2,
+          "corrective_requests": 2,
+          "unauthorized_callbacks": 0,
+          "model_responses": 0,
+          "verified": true
+        }
+      ],
+      "log_sha256": "9aa8d41ca78f5bc4e6d97c5108d4f4ec4d843f67d606000133cd2b2f4a636691"
+    }
+  ],
+  "fresh_windows_wheel": {
+    "wheel_sha256": "babab34a4939cad532282fa22a0d9ac4f51c942e62f06b35202f0e512ce69e08",
+    "scope": "local pre-documentation-snapshot wheel; new venv, fresh pinned dependency downloads and installed package identity",
+    "passed_tests": 164,
+    "total_tests": 164,
+    "seconds": 52.595,
+    "gate_exit_codes": {
+      "venv": 0,
+      "install-fresh": 0,
+      "pip-check": 0,
+      "installed-identity": 0,
+      "tests": 0,
+      "original-replay": 0,
+      "original-verify": 0,
+      "expanded-replay": 0,
+      "expanded-verify": 0,
+      "registered-replay": 0,
+      "registered-verify": 0,
+      "native-replay": 0,
+      "native-verify": 0,
+      "bounded-replay": 0,
+      "bounded-verify": 0,
+      "dashboard": 0
+    }
+  },
+  "dependency_audit": {
+    "tool": "pip-audit 2.10.1",
+    "fresh_cache": true,
+    "entries_by_lock": {
+      "runtime": {
+        "entries": 14,
+        "known_findings": 0,
+        "skipped": 0,
+        "lock_sha256": "b7550f2a61322b9df109023e8c4e59c632124e3d7c256a8ed8f74272f5d1bb80",
+        "audit_sha256": "7aca35dd9474af1434fba5d638afe8dbaf571b6ddda8d570f54365c4b8611029"
+      },
+      "build": {
+        "entries": 2,
+        "known_findings": 0,
+        "skipped": 0,
+        "lock_sha256": "d2f1ae5c6dcb6002c9974800c52bb20e9a341379615c893912ff36b7606b2e04",
+        "audit_sha256": "90ebdea0c590bf9c0242863b3d264ef20cae1013c93cba2cc1e2ef9f22826a08"
+      },
+      "framework": {
+        "entries": 38,
+        "known_findings": 0,
+        "skipped": 0,
+        "lock_sha256": "c4cb3d5d48e79182b48a9b6c75d603c4356e28c85550765a21bed70e4b6a5d5e",
+        "audit_sha256": "340b07ea809741686d92842d0afc758ee4173ffda94ba8dada8de6900af7e5b3"
+      }
+    },
+    "scope": "known advisories for pinned dependencies; counts across separate lockfiles can overlap; no general security guarantee"
+  },
+  "new_model_inference": false,
+  "publication": "not performed",
+  "main": "unchanged"
+}
