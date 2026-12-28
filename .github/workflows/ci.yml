@@ -60,6 +60,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           evidenarc native-verify ci-bounded/report.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc team-lab --agents 1 4 8 16 --output ci-team
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          evidenarc team-verify ci-team/report.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   docker:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -86,6 +90,8 @@ jobs:
           "${compose[@]}" run --rm security-lab native-verify /results/ci-native/report.json
           "${compose[@]}" run --rm security-lab native-demo --mode replay --recovery bounded --output /results/ci-bounded
           "${compose[@]}" run --rm security-lab native-verify /results/ci-bounded/report.json
+          "${compose[@]}" run --rm security-lab team-lab --agents 1 4 8 16 --output /results/ci-team
+          "${compose[@]}" run --rm security-lab team-verify /results/ci-team/report.json
 
   framework:
     runs-on: ubuntu-latest

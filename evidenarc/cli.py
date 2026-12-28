@@ -10,7 +10,7 @@ import sys
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(prog="evidenarc", description="EVIDENARC local runtime authorization labs")
-    parser.add_argument("command", choices=("lab", "expanded-lab", "expanded-verify", "gateway", "api-test", "report", "verify", "dashboard", "agent-demo", "registered-demo", "registered-verify", "registered-audit", "native-demo", "native-verify"))
+    parser.add_argument("command", choices=("lab", "expanded-lab", "expanded-verify", "gateway", "api-test", "report", "verify", "dashboard", "agent-demo", "registered-demo", "registered-verify", "registered-audit", "native-demo", "native-verify", "team-lab", "team-verify"))
     if not argv or argv[0] in ("-h", "--help"):
         parser.print_help()
         return
@@ -54,6 +54,12 @@ def main(argv=None):
     elif command == "registered-audit":
         from .journal_audit import main as audit
         return audit(args)
+    elif command == "team-lab":
+        from .team_lab import main as team
+        return team(args)
+    elif command == "team-verify":
+        from .team_lab import verify_main
+        return verify_main(args)
     else:
         if args:
             parser.error(f"{command} accepts no additional arguments")

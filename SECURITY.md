@@ -23,6 +23,11 @@ EVIDENARC is a local research/developer preview for deterministic authorization 
 - A checkpoint detects changes only relative to a previously retained trusted digest stored outside the journal; an attacker controlling both can replace both. Do not treat an unanchored structural pass as authentication, proof of task completion or proof of real application effects.
 - Pending intent or unknown outcome requires operator review of actual business data; a live callback can also be pending, so inspect a quiescent journal. Never infer that the side effect did not happen or retry automatically. See [incident and evidence audit guide](docs/JOURNAL_AUDIT.md).
 
+## Multi-agent lifecycle (dev5 candidate)
+
+- The trusted operator enrolls a distinct run and HTTP binding per member. Member labels are bookkeeping, not authentication; exact grants and approval remain run-bound. Individual revocation unbinds the member before revoking its run. Already admitted callbacks may finish; never distribute the coordinator or other members' credentials to an agent.
+- This is logical permission isolation, not a production multi-tenant or process boundary. The shared gateway serializes callbacks. A long callback can delay other sessions. See [the local fixed-workload evaluation](docs/MULTI_AGENT_EVALUATION.md).
+
 ## Limitations and deployment
 
 Do not expose the loopback API to other hosts or connect this prototype to real credentials or production tools. It does not isolate malicious local Python code with the same OS permissions, provide TLS, multi-tenant isolation, durable authorization across restarts, or a production identity system. The lab Docker profile is a replay-only sample that disables external network access and does not mount host secrets. Container build/runtime and clean install checks are release gates, not assumed guarantees. A separate detector and independently supplied benchmark are not completed.

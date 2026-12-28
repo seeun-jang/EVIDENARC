@@ -58,6 +58,8 @@ jobs:
           evidenarc native-verify release-native/report.json
           evidenarc native-demo --mode replay --recovery bounded --output release-bounded
           evidenarc native-verify release-bounded/report.json
+          evidenarc team-lab --agents 1 4 8 16 --output release-team
+          evidenarc team-verify release-team/report.json
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: distributions
@@ -105,3 +107,5 @@ jobs:
           evidenarc native-verify public-native/report.json
           evidenarc native-demo --mode replay --recovery bounded --output public-bounded
           evidenarc native-verify public-bounded/report.json
+          evidenarc team-lab --agents 1 4 8 16 --output public-team
+          evidenarc team-verify public-team/report.json

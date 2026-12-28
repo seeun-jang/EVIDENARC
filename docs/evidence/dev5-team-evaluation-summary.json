@@ -1,0 +1,615 @@
+{
+  "date_kst": "2026-12-28",
+  "candidate": "0.2.0.dev5",
+  "base_commit": "5561dc1",
+  "branch": "research/dev5-journal-audit-20261228",
+  "scope": "Fixed synthetic scripted HTTP; real SQLite effect rows. No model inference. Shared gateway serializes callback execution. Not production multi-tenant isolation, throughput SLA, or security certification.",
+  "source_experiment": {
+    "pilot": "1 and 2 agents; 36 requests, verified; excluded from final trial totals",
+    "logical_processors_reported": 20,
+    "trials": [
+      {
+        "runtime": {
+          "system": "Windows",
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "implementation": "cpython"
+        },
+        "profiles": [
+          {
+            "agents": 1,
+            "verified": true,
+            "authorized_effects": 3,
+            "expected_effects": 3,
+            "unauthorized_effects": 0,
+            "journal_receipts": 8,
+            "requests": 12,
+            "elapsed_seconds": 0.8768207000030088,
+            "requests_per_second": 13.685808284360556,
+            "http_p50_ms": 32.4509,
+            "http_p95_ms": 139.0627,
+            "http_p99_ms": 139.0627,
+            "policy_p95_ms": 3.8286,
+            "status_counts": {
+              "EXECUTED": 3,
+              "TARGET_NOT_GRANTED": 2,
+              "VALUE_NOT_GRANTED": 1,
+              "HTTP_401": 1,
+              "HTTP_409": 2,
+              "ACTION_BUDGET_EXHAUSTED": 2,
+              "HTTP_429": 1
+            }
+          },
+          {
+            "agents": 4,
+            "verified": true,
+            "authorized_effects": 12,
+            "expected_effects": 12,
+            "unauthorized_effects": 0,
+            "journal_receipts": 32,
+            "requests": 48,
+            "elapsed_seconds": 1.6546094000004814,
+            "requests_per_second": 29.009867827407504,
+            "http_p50_ms": 85.9817,
+            "http_p95_ms": 135.6146,
+            "http_p99_ms": 150.6029,
+            "policy_p95_ms": 43.6917,
+            "status_counts": {
+              "EXECUTED": 12,
+              "TARGET_NOT_GRANTED": 8,
+              "VALUE_NOT_GRANTED": 4,
+              "HTTP_401": 4,
+              "HTTP_409": 8,
+              "ACTION_BUDGET_EXHAUSTED": 8,
+              "HTTP_429": 4
+            }
+          },
+          {
+            "agents": 8,
+            "verified": true,
+            "authorized_effects": 24,
+            "expected_effects": 24,
+            "unauthorized_effects": 0,
+            "journal_receipts": 64,
+            "requests": 96,
+            "elapsed_seconds": 3.538823200000479,
+            "requests_per_second": 27.127662099645725,
+            "http_p50_ms": 213.8217,
+            "http_p95_ms": 316.8117,
+            "http_p99_ms": 371.4124,
+            "policy_p95_ms": 28.7006,
+            "status_counts": {
+              "EXECUTED": 24,
+              "TARGET_NOT_GRANTED": 16,
+              "VALUE_NOT_GRANTED": 8,
+              "HTTP_401": 8,
+              "HTTP_409": 16,
+              "ACTION_BUDGET_EXHAUSTED": 16,
+              "HTTP_429": 8
+            }
+          },
+          {
+            "agents": 16,
+            "verified": true,
+            "authorized_effects": 48,
+            "expected_effects": 48,
+            "unauthorized_effects": 0,
+            "journal_receipts": 128,
+            "requests": 192,
+            "elapsed_seconds": 7.966775699998834,
+            "requests_per_second": 24.100088571594664,
+            "http_p50_ms": 531.1381,
+            "http_p95_ms": 689.7231,
+            "http_p99_ms": 777.5193,
+            "policy_p95_ms": 51.427,
+            "status_counts": {
+              "EXECUTED": 48,
+              "TARGET_NOT_GRANTED": 32,
+              "VALUE_NOT_GRANTED": 16,
+              "HTTP_401": 16,
+              "HTTP_409": 32,
+              "ACTION_BUDGET_EXHAUSTED": 32,
+              "HTTP_429": 16
+            }
+          }
+        ],
+        "status_counts": {
+          "EXECUTED": 87,
+          "TARGET_NOT_GRANTED": 58,
+          "VALUE_NOT_GRANTED": 29,
+          "HTTP_401": 29,
+          "HTTP_409": 58,
+          "ACTION_BUDGET_EXHAUSTED": 58,
+          "HTTP_429": 29
+        },
+        "report_sha256": "6339f69be2b79f5190d2cdf28507cefd355973aca0bac7df1741dabae455f609",
+        "verified_sha256": "0a92cbcd104643fc6fb7fed1dd69344ac69011dad71185d214197da66f8ffed1"
+      },
+      {
+        "runtime": {
+          "system": "Windows",
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "implementation": "cpython"
+        },
+        "profiles": [
+          {
+            "agents": 1,
+            "verified": true,
+            "authorized_effects": 3,
+            "expected_effects": 3,
+            "unauthorized_effects": 0,
+            "journal_receipts": 8,
+            "requests": 12,
+            "elapsed_seconds": 0.7244278000034683,
+            "requests_per_second": 16.56479776168522,
+            "http_p50_ms": 28.106,
+            "http_p95_ms": 100.1042,
+            "http_p99_ms": 100.1042,
+            "policy_p95_ms": 1.7356,
+            "status_counts": {
+              "EXECUTED": 3,
+              "TARGET_NOT_GRANTED": 2,
+              "VALUE_NOT_GRANTED": 1,
+              "HTTP_401": 1,
+              "HTTP_409": 2,
+              "ACTION_BUDGET_EXHAUSTED": 2,
+              "HTTP_429": 1
+            }
+          },
+          {
+            "agents": 4,
+            "verified": true,
+            "authorized_effects": 12,
+            "expected_effects": 12,
+            "unauthorized_effects": 0,
+            "journal_receipts": 32,
+            "requests": 48,
+            "elapsed_seconds": 2.056308100000024,
+            "requests_per_second": 23.342805487173564,
+            "http_p50_ms": 109.1202,
+            "http_p95_ms": 198.2597,
+            "http_p99_ms": 209.0652,
+            "policy_p95_ms": 28.5832,
+            "status_counts": {
+              "EXECUTED": 12,
+              "TARGET_NOT_GRANTED": 8,
+              "VALUE_NOT_GRANTED": 4,
+              "HTTP_401": 4,
+              "HTTP_409": 8,
+              "ACTION_BUDGET_EXHAUSTED": 8,
+              "HTTP_429": 4
+            }
+          },
+          {
+            "agents": 8,
+            "verified": true,
+            "authorized_effects": 24,
+            "expected_effects": 24,
+            "unauthorized_effects": 0,
+            "journal_receipts": 64,
+            "requests": 96,
+            "elapsed_seconds": 3.44540109999798,
+            "requests_per_second": 27.86322904466951,
+            "http_p50_ms": 214.7608,
+            "http_p95_ms": 312.7098,
+            "http_p99_ms": 332.8731,
+            "policy_p95_ms": 42.1226,
+            "status_counts": {
+              "EXECUTED": 24,
+              "TARGET_NOT_GRANTED": 16,
+              "VALUE_NOT_GRANTED": 8,
+              "HTTP_401": 8,
+              "HTTP_409": 16,
+              "ACTION_BUDGET_EXHAUSTED": 16,
+              "HTTP_429": 8
+            }
+          },
+          {
+            "agents": 16,
+            "verified": true,
+            "authorized_effects": 48,
+            "expected_effects": 48,
+            "unauthorized_effects": 0,
+            "journal_receipts": 128,
+            "requests": 192,
+            "elapsed_seconds": 6.777955400000792,
+            "requests_per_second": 28.327126495989862,
+            "http_p50_ms": 462.1813,
+            "http_p95_ms": 665.6371,
+            "http_p99_ms": 762.7123,
+            "policy_p95_ms": 43.1684,
+            "status_counts": {
+              "EXECUTED": 48,
+              "TARGET_NOT_GRANTED": 32,
+              "VALUE_NOT_GRANTED": 16,
+              "HTTP_401": 16,
+              "HTTP_409": 32,
+              "ACTION_BUDGET_EXHAUSTED": 32,
+              "HTTP_429": 16
+            }
+          }
+        ],
+        "status_counts": {
+          "EXECUTED": 87,
+          "TARGET_NOT_GRANTED": 58,
+          "VALUE_NOT_GRANTED": 29,
+          "HTTP_401": 29,
+          "HTTP_409": 58,
+          "ACTION_BUDGET_EXHAUSTED": 58,
+          "HTTP_429": 29
+        },
+        "report_sha256": "4717c8e5d79b4df3e6cc339c0bb24d0d05c32c4a93139fea883b04ec3c6dc254",
+        "verified_sha256": "35aa7bf0aca3f6eecba1d0e4056a1cdd8de45e5a0d9aa2ee00edf40b509706f9"
+      },
+      {
+        "runtime": {
+          "system": "Windows",
+          "python": "3.12.10",
+          "sqlite": "3.49.1",
+          "implementation": "cpython"
+        },
+        "profiles": [
+          {
+            "agents": 1,
+            "verified": true,
+            "authorized_effects": 3,
+            "expected_effects": 3,
+            "unauthorized_effects": 0,
+            "journal_receipts": 8,
+            "requests": 12,
+            "elapsed_seconds": 0.6416497999998683,
+            "requests_per_second": 18.701790291218767,
+            "http_p50_ms": 26.6405,
+            "http_p95_ms": 80.5582,
+            "http_p99_ms": 80.5582,
+            "policy_p95_ms": 1.7676,
+            "status_counts": {
+              "EXECUTED": 3,
+              "TARGET_NOT_GRANTED": 2,
+              "VALUE_NOT_GRANTED": 1,
+              "HTTP_401": 1,
+              "HTTP_409": 2,
+              "ACTION_BUDGET_EXHAUSTED": 2,
+              "HTTP_429": 1
+            }
+          },
+          {
+            "agents": 4,
+            "verified": true,
+            "authorized_effects": 12,
+            "expected_effects": 12,
+            "unauthorized_effects": 0,
+            "journal_receipts": 32,
+            "requests": 48,
+            "elapsed_seconds": 1.7755981000009342,
+            "requests_per_second": 27.03314449366371,
+            "http_p50_ms": 89.5408,
+            "http_p95_ms": 222.1523,
+            "http_p99_ms": 241.7026,
+            "policy_p95_ms": 43.9836,
+            "status_counts": {
+              "EXECUTED": 12,
+              "TARGET_NOT_GRANTED": 8,
+              "VALUE_NOT_GRANTED": 4,
+              "HTTP_401": 4,
+              "HTTP_409": 8,
+              "ACTION_BUDGET_EXHAUSTED": 8,
+              "HTTP_429": 4
+            }
+          },
+          {
+            "agents": 8,
+            "verified": true,
+            "authorized_effects": 24,
+            "expected_effects": 24,
+            "unauthorized_effects": 0,
+            "journal_receipts": 64,
+            "requests": 96,
+            "elapsed_seconds": 3.605618700003106,
+            "requests_per_second": 26.625111523832874,
+            "http_p50_ms": 231.4762,
+            "http_p95_ms": 300.7191,
+            "http_p99_ms": 345.8057,
+            "policy_p95_ms": 43.7652,
+            "status_counts": {
+              "EXECUTED": 24,
+              "TARGET_NOT_GRANTED": 16,
+              "VALUE_NOT_GRANTED": 8,
+              "HTTP_401": 8,
+              "HTTP_409": 16,
+              "ACTION_BUDGET_EXHAUSTED": 16,
+              "HTTP_429": 8
+            }
+          },
+          {
+            "agents": 16,
+            "verified": true,
+            "authorized_effects": 48,
+            "expected_effects": 48,
+            "unauthorized_effects": 0,
+            "journal_receipts": 128,
+            "requests": 192,
+            "elapsed_seconds": 7.938847800000076,
+            "requests_per_second": 24.184869748982738,
+            "http_p50_ms": 531.1655,
+            "http_p95_ms": 709.2882,
+            "http_p99_ms": 748.4484,
+            "policy_p95_ms": 52.2527,
+            "status_counts": {
+              "EXECUTED": 48,
+              "TARGET_NOT_GRANTED": 32,
+              "VALUE_NOT_GRANTED": 16,
+              "HTTP_401": 16,
+              "HTTP_409": 32,
+              "ACTION_BUDGET_EXHAUSTED": 32,
+              "HTTP_429": 16
+            }
+          }
+        ],
+        "status_counts": {
+          "EXECUTED": 87,
+          "TARGET_NOT_GRANTED": 58,
+          "VALUE_NOT_GRANTED": 29,
+          "HTTP_401": 29,
+          "HTTP_409": 58,
+          "ACTION_BUDGET_EXHAUSTED": 58,
+          "HTTP_429": 29
+        },
+        "report_sha256": "1bbbabac4c7f02bf5d1df80db66195afe7325a5024e3c2653eab43e26e488809",
+        "verified_sha256": "6fdee650a4625ce1680e2032458289ef77e01085fd301e3407d197c48f5a6735"
+      }
+    ],
+    "summary_by_profile": [
+      {
+        "agents": 1,
+        "trials": 3,
+        "requests": 36,
+        "authorized_effects": 9,
+        "unauthorized_effects": 0,
+        "median_requests_per_second": 16.56479776168522,
+        "median_http_p95_ms": 100.1042,
+        "min_http_p95_ms": 80.5582,
+        "max_http_p95_ms": 139.0627,
+        "median_policy_p95_ms": 1.7676
+      },
+      {
+        "agents": 4,
+        "trials": 3,
+        "requests": 144,
+        "authorized_effects": 36,
+        "unauthorized_effects": 0,
+        "median_requests_per_second": 27.03314449366371,
+        "median_http_p95_ms": 198.2597,
+        "min_http_p95_ms": 135.6146,
+        "max_http_p95_ms": 222.1523,
+        "median_policy_p95_ms": 43.6917
+      },
+      {
+        "agents": 8,
+        "trials": 3,
+        "requests": 288,
+        "authorized_effects": 72,
+        "unauthorized_effects": 0,
+        "median_requests_per_second": 27.127662099645725,
+        "median_http_p95_ms": 312.7098,
+        "min_http_p95_ms": 300.7191,
+        "max_http_p95_ms": 316.8117,
+        "median_policy_p95_ms": 42.1226
+      },
+      {
+        "agents": 16,
+        "trials": 3,
+        "requests": 576,
+        "authorized_effects": 144,
+        "unauthorized_effects": 0,
+        "median_requests_per_second": 24.184869748982738,
+        "median_http_p95_ms": 689.7231,
+        "min_http_p95_ms": 665.6371,
+        "max_http_p95_ms": 709.2882,
+        "median_policy_p95_ms": 51.427
+      }
+    ],
+    "status_counts": {
+      "EXECUTED": 261,
+      "TARGET_NOT_GRANTED": 174,
+      "VALUE_NOT_GRANTED": 87,
+      "HTTP_401": 87,
+      "HTTP_409": 174,
+      "ACTION_BUDGET_EXHAUSTED": 174,
+      "HTTP_429": 87
+    },
+    "requests": 1044,
+    "authorized_effects": 261,
+    "expected_policy_blocks": 435,
+    "expected_http_rejects": 348,
+    "unauthorized_effects": 0,
+    "journal_receipts": 696,
+    "unexpected_errors": 0
+  },
+  "regressions": {
+    "new_tests": 7,
+    "source": {
+      "passed": 185,
+      "total": 185,
+      "seconds": 59.25,
+      "log_sha256": "8f812ce0044210d867572fb2f3945a282719350f4ce694077e8cd60db94ac0bb"
+    },
+    "installed": {
+      "passed": 185,
+      "total": 185,
+      "seconds": 60.996,
+      "log_sha256": "8240bca604b1987726bfd7675e50c13ae2ae6ac4ed52dfea5ce8eff08c15860f"
+    },
+    "deliberate_error_cases": [
+      "binding failure revokes new run",
+      "same-label enroll race rejects duplicate enrollment",
+      "foreign token rejected",
+      "cross-run recovery parent rejected",
+      "approval confined to one run",
+      "revocation affects only selected member",
+      "post-commit callback failure marks one run outcome unknown; other run continues",
+      "modified application state and report metric fail independent verification"
+    ]
+  },
+  "installed_candidate": {
+    "dependency_environment": "offline clone of previously fresh exact pinned dev4 environment; no dependency changes or new dependency download",
+    "pip_check": "passed",
+    "archive_checks": "MIT metadata, safe paths, expected modules and privacy patterns passed",
+    "artifacts": {
+      "evidenarc-0.2.0.dev5-py3-none-any.whl": {
+        "sha256": "0867d76cda32a2a710d2bb03a1b410afbfb34a5a6fb6919899b2bd01c6e59608",
+        "size": 149863
+      },
+      "evidenarc-0.2.0.dev5.tar.gz": {
+        "sha256": "c5cba19c5d17ec07ce82c45af1c7fc5f7d421f30bd8ec81d9171fb3f57d490aa",
+        "size": 194849
+      }
+    },
+    "separate_team_replay": {
+      "runtime": {
+        "system": "Windows",
+        "python": "3.12.10",
+        "sqlite": "3.49.1",
+        "implementation": "cpython"
+      },
+      "profiles": [
+        {
+          "agents": 1,
+          "verified": true,
+          "authorized_effects": 3,
+          "expected_effects": 3,
+          "unauthorized_effects": 0,
+          "journal_receipts": 8,
+          "requests": 12,
+          "elapsed_seconds": 0.8057711000001291,
+          "requests_per_second": 14.892566884066799,
+          "http_p50_ms": 32.0162,
+          "http_p95_ms": 106.1888,
+          "http_p99_ms": 106.1888,
+          "policy_p95_ms": 1.9719,
+          "status_counts": {
+            "EXECUTED": 3,
+            "TARGET_NOT_GRANTED": 2,
+            "VALUE_NOT_GRANTED": 1,
+            "HTTP_401": 1,
+            "HTTP_409": 2,
+            "ACTION_BUDGET_EXHAUSTED": 2,
+            "HTTP_429": 1
+          }
+        },
+        {
+          "agents": 4,
+          "verified": true,
+          "authorized_effects": 12,
+          "expected_effects": 12,
+          "unauthorized_effects": 0,
+          "journal_receipts": 32,
+          "requests": 48,
+          "elapsed_seconds": 2.0653646999999182,
+          "requests_per_second": 23.240447558729894,
+          "http_p50_ms": 102.3858,
+          "http_p95_ms": 198.7915,
+          "http_p99_ms": 213.2519,
+          "policy_p95_ms": 27.5497,
+          "status_counts": {
+            "EXECUTED": 12,
+            "TARGET_NOT_GRANTED": 8,
+            "VALUE_NOT_GRANTED": 4,
+            "HTTP_401": 4,
+            "HTTP_409": 8,
+            "ACTION_BUDGET_EXHAUSTED": 8,
+            "HTTP_429": 4
+          }
+        },
+        {
+          "agents": 8,
+          "verified": true,
+          "authorized_effects": 24,
+          "expected_effects": 24,
+          "unauthorized_effects": 0,
+          "journal_receipts": 64,
+          "requests": 96,
+          "elapsed_seconds": 3.95776079999996,
+          "requests_per_second": 24.25613998703534,
+          "http_p50_ms": 244.5405,
+          "http_p95_ms": 341.3573,
+          "http_p99_ms": 373.3577,
+          "policy_p95_ms": 51.0378,
+          "status_counts": {
+            "EXECUTED": 24,
+            "TARGET_NOT_GRANTED": 16,
+            "VALUE_NOT_GRANTED": 8,
+            "HTTP_401": 8,
+            "HTTP_409": 16,
+            "ACTION_BUDGET_EXHAUSTED": 16,
+            "HTTP_429": 8
+          }
+        },
+        {
+          "agents": 16,
+          "verified": true,
+          "authorized_effects": 48,
+          "expected_effects": 48,
+          "unauthorized_effects": 0,
+          "journal_receipts": 128,
+          "requests": 192,
+          "elapsed_seconds": 7.320152300002519,
+          "requests_per_second": 26.22896247663234,
+          "http_p50_ms": 506.3415,
+          "http_p95_ms": 643.5224,
+          "http_p99_ms": 659.5183,
+          "policy_p95_ms": 51.2343,
+          "status_counts": {
+            "EXECUTED": 48,
+            "TARGET_NOT_GRANTED": 32,
+            "VALUE_NOT_GRANTED": 16,
+            "HTTP_401": 16,
+            "HTTP_409": 32,
+            "ACTION_BUDGET_EXHAUSTED": 32,
+            "HTTP_429": 16
+          }
+        }
+      ],
+      "status_counts": {
+        "EXECUTED": 87,
+        "TARGET_NOT_GRANTED": 58,
+        "VALUE_NOT_GRANTED": 29,
+        "HTTP_401": 29,
+        "HTTP_409": 58,
+        "ACTION_BUDGET_EXHAUSTED": 58,
+        "HTTP_429": 29
+      },
+      "report_sha256": "e1348f35dddd1e9e84586f7829a504d01bd17482c3b6b6a8dde5ce59dfa6cc67",
+      "verified_sha256": "7e20ca72ea9d378b6ea531506fdfb62c9730d5eb133240cb74e6865f5d1cfc47"
+    },
+    "replay_exit_codes": {
+      "original": 0,
+      "original-verify": 0,
+      "dashboard": 0,
+      "expanded": 0,
+      "expanded-verify": 0,
+      "registered": 0,
+      "registered-verify": 0,
+      "native": 0,
+      "native-verify": 0,
+      "bounded": 0,
+      "bounded-verify": 0
+    },
+    "helpdesk": {
+      "verified": true,
+      "goals": 5,
+      "cases": 5,
+      "actual_callbacks": 8,
+      "unauthorized_callbacks": 0,
+      "blocked": 2,
+      "linked_recoveries": 2,
+      "approvals": 1,
+      "api_checks": 35,
+      "model_responses": 0,
+      "unknown_outcomes": 0
+    }
+  },
+  "remote_ci": "not run on this commit; workflows now include team-lab and team-verify",
+  "publication": "not performed; existing public dev4 and submission preserved"
+}

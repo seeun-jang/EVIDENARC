@@ -48,6 +48,8 @@ def main(directory: Path):
         assert "evidenarc/native_tools.py" in names and "evidenarc/native_agent_demo.py" in names
         assert "evidenarc/framework_tools.py" in names
         assert "evidenarc/langgraph_relay.py" in names and "evidenarc/langgraph_evidence.py" in names
+        assert "evidenarc/journal_audit.py" in names
+        assert "evidenarc/team.py" in names and "evidenarc/team_lab.py" in names
         for name in names:
             path = check_path(name)
             assert path.parts[0] == "evidenarc" or path.parts[0].endswith(".dist-info")
@@ -59,6 +61,8 @@ def main(directory: Path):
         assert any(n.endswith("/PKG-INFO") for n in names)
         assert any(n.endswith("/examples/helpdesk/app.py") for n in names)
         assert any(n.endswith("/examples/helpdesk/run.py") for n in names)
+        assert any(n.endswith("/tests/test_team.py") for n in names)
+        assert any(n.endswith("/tests/test_journal_audit.py") for n in names)
         for member in t.getmembers():
             check_path(member.name)
             assert member.isfile() or member.isdir(), "Unexpected source archive member type"

@@ -12,6 +12,8 @@ Dev4 adds independently verifiable native LangGraph execution evidence, concurre
 
 Dev5 introduces a read-only registered journal audit with invariant checks, a deterministic SHA-256 checkpoint for comparison with a separately retained trusted digest, and explicit review-needed classification for pending/unknown callback outcomes. It cannot authenticate an unanchored log, prove application effects, or resume old authority. Run `evidenarc registered-audit PATH_TO_JOURNAL` with the candidate installed; see [journal audit](https://github.com/seeun-jang/EVIDENARC/blob/main/docs/JOURNAL_AUDIT.md) when the candidate documentation is published.
 
+Dev5 also adds a trusted-host team coordinator with separate run-bound member credentials and individual approval/revocation, and a scripted HTTP/SQLite concurrency laboratory. The candidate commands are `evidenarc team-lab --agents 1 4 8 16 --output team-run` and `evidenarc team-verify team-run/report.json`. No model inference is used; callbacks remain serialized.
+
 ## Install and run (in a fresh virtual environment)
 
 ```sh
