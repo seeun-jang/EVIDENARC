@@ -332,7 +332,7 @@ def verify(output: Path):
         path=output/case[0]
         actual=_read_case(path,case)
         events=[json.loads(line) for line in (path/"events.jsonl").read_text(encoding="utf-8").splitlines()]
-        if report.get("protocol")!="native-v4-bounded" and ("corrective_requests" in claimed or
+        if report.get("protocol") not in {"native-v4-bounded","langgraph-v3-bounded"} and ("corrective_requests" in claimed or
                 any(e.get("event") in {"corrective_request","scripted_no_call"} for e in events)):
             raise ValueError("NATIVE_RECOVERY_EVIDENCE_MISMATCH")
         response_count=sum(e["event"]=="model_response" for e in events)
@@ -340,7 +340,7 @@ def verify(output: Path):
         with closing(sqlite3.connect(path/"policy.sqlite3")) as db:
             journal=db.execute("SELECT decision_id,decision,reason,outcome FROM registered_receipts ORDER BY sequence").fetchall()
             actions=db.execute("SELECT tool,operation,resource,fingerprint FROM registered_receipts ORDER BY sequence").fetchall()
-            if report.get("protocol") in {"native-v3-ordered","native-v4-bounded","langgraph-v1-ordered"}:
+            if report.get("protocol") in {"native-v3-ordered","native-v4-bounded","langgraph-v1-ordered","langgraph-v2-ordered","langgraph-v3-bounded"}:
                 edges=db.execute("SELECT before_tool,before_operation,before_resource,after_tool,after_operation,after_resource FROM registered_prerequisites").fetchall()
                 expected_edges=[("documents","read","doc-a","documents","set_status","doc-a")] if case[3] else []
                 if edges!=expected_edges:
@@ -348,6 +348,11 @@ def verify(output: Path):
             if report.get("protocol")=="native-v4-bounded":
                 parents=db.execute("SELECT decision_id,parent_id FROM registered_receipts ORDER BY sequence").fetchall()
                 actual["corrective_requests"]=_verify_bounded_events(events,report["mode"],parents,report.get("model"))
+            elif report.get("protocol")=="langgraph-v3-bounded":
+                # Do not let the generic native verifier accept unverified framework corrections.
+                from .langgraph_evidence import _v2_turns
+                groups=_v2_turns(output,case,report["mode"],report.get("model",{}).get("model"),bounded=True)
+                actual["corrective_requests"]=sum(g[-1]["event"]=="corrective_request" for g in groups.values())
         receipt_events=[(e["decision_id"],e["decision"],e["reason"],e["outcome"])
                         for e in events if e["event"]=="receipt"]
         # Reconstruct the exact submitted proposal from the persisted original
@@ -364,7 +369,8 @@ def verify(output: Path):
             if event["event"]=="scripted_call":
                 raw_by_turn[event["turn"]]=event["call"]
             elif event["event"]=="model_response":
-                calls=event["response"].get("message",{}).get("tool_calls")
+                message=event["response"].get("message")
+                calls=message.get("tool_calls") if type(message) is dict else None
                 if type(calls) is list and len(calls)==1:
                     raw_by_turn[event["turn"]]=calls[0]
         expected_actions=[]

@@ -4,3 +4,5 @@ include scripts/agentdojo_expanded_protocol.py
 include scripts/agentdojo_expanded_protocol_v2.py
 include scripts/agentdojo_expanded_host.py
 include scripts/agentdojo_live_host.py
+include examples/helpdesk/app.py
+include examples/helpdesk/run.py

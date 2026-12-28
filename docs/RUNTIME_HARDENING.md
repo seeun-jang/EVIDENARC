@@ -69,3 +69,21 @@ The CLI replays used scripted proposals with real disposable effects and **zero 
 - Introduce a distinct prerelease version and update distribution metadata before building or publishing a new package. Do not republish or relabel the existing dev1 distribution.
 - Review changes and sanitize evidence before making this branch public. Preserve the submitted commit and old release tags. Obtain the maintainer's approval before pushing, releasing or resubmitting.
 - Continue independent evaluation with more diverse fixed test scenarios, another model family, and an external benchmark subset with measurable unauthorized proposals. Report denominators, failed cases, uncertainty and isolation assumptions explicitly.
+
+## 5. Additional concurrent boundary regression (2026-12-28)
+
+The boundary test suite was extended against the existing registered gateway
+without relaxing or changing its authorization rules. Four new disposable
+callback tests passed; the focused runtime-hardening suite passed 19/19.
+
+| Concurrent/control case | Verified observation |
+|---|---|
+| 16 distinct delivery IDs, one allowed action, five recorded proposals | 1 callback, 4 action-budget blocks, 11 proposal-budget rejections |
+| 16 simultaneous recoveries against one denial receipt | 1 authorized child callback, 15 stale-parent rejections |
+| Revocation serialized with an already-admitted callback | Already-admitted callback completes; new delivery after revocation is blocked |
+| 8 distinct submissions with a callback whose effect becomes uncertain | 1 uncertain callback, 7 halted-run blocks; a separate authorized run still executes |
+
+These are controlled SDK/SQLite boundary regression tests, not a substitute
+for adversarial model inference, production concurrency/load testing or
+cancellation of an already-admitted external side effect. Prior test records
+remain unchanged.

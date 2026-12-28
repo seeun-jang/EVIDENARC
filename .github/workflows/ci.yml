@@ -94,9 +94,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Actual LangGraph replay in separate network-disabled container
+      - name: Actual LangGraph strict and bounded replays in separate network-disabled containers
         shell: bash
         run: |
           set -euo pipefail
           docker build --no-cache -f examples/langgraph/Dockerfile -t evidenarc-ci-langgraph .
           docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp --mount type=volume,target=/results evidenarc-ci-langgraph --mode replay --output /results/replay
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp --mount type=volume,target=/results evidenarc-ci-langgraph --mode replay --recovery bounded --output /results/replay

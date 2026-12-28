@@ -6,6 +6,7 @@ WORKDIR /build
 COPY pyproject.toml README.md PACKAGE.md LICENSE MANIFEST.in requirements-api.lock.txt requirements-build.lock.txt ./
 COPY evidenarc ./evidenarc
 COPY tests ./tests
+COPY examples/helpdesk/app.py examples/helpdesk/run.py ./examples/helpdesk/
 COPY scripts/agentdojo_expanded_protocol.py scripts/agentdojo_expanded_protocol_v2.py scripts/agentdojo_expanded_host.py scripts/agentdojo_live_host.py ./scripts/
 RUN python -m pip install --no-cache-dir --upgrade pip==26.3.1 \
     && python -m pip install --no-cache-dir -r requirements-build.lock.txt -r requirements-api.lock.txt \

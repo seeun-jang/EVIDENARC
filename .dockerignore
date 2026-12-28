@@ -23,3 +23,6 @@
 !examples/langgraph/
 !examples/langgraph/Dockerfile
 !examples/langgraph/graph_check.py
+!examples/helpdesk/
+!examples/helpdesk/app.py
+!examples/helpdesk/run.py

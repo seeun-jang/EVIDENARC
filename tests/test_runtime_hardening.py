@@ -9,6 +9,7 @@ from pathlib import Path
 import secrets
 import sqlite3
 import tempfile
+from threading import Event
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
@@ -76,6 +77,91 @@ class DuplicateDeliveryTest(RuntimeFixture):
         self.assertEqual(results.count("REQUEST_ID_ALREADY_USED"), 15)
         self.assertEqual(len(self.calls), 1)
         self.assertEqual(len(self.claims()), 1)
+
+    def test_concurrent_distinct_ids_cannot_exceed_action_or_proposal_budget(self):
+        rid,agent=self.gateway.start("race-budget",(self.grant,),max_actions=1,max_proposals=5)
+        def submit(_):
+            try:
+                receipt=agent.submit(self.proposal,request_id=uuid4().hex)
+                return receipt.outcome if receipt.executed else receipt.reason
+            except RegisteredToolError as exc:
+                return str(exc)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results=list(pool.map(submit,range(16)))
+        self.assertEqual(results.count("EXECUTED"),1)
+        self.assertEqual(results.count("ACTION_BUDGET_EXHAUSTED"),4)
+        self.assertEqual(results.count("PROPOSAL_BUDGET_EXHAUSTED"),11)
+        self.assertEqual(self.calls,["item-a"])
+        self.assertEqual(len(self.gateway.evidence(rid)),5)
+        self.assertEqual(len(self.claims()),5)
+
+    def test_concurrent_recovery_from_same_denial_only_one_child_can_execute(self):
+        blocked=self.agent.submit({**self.proposal,"resource":"item-b"},request_id=uuid4().hex)
+        def recover(_):
+            try:
+                return self.agent.replan(blocked.decision_id,self.proposal,request_id=uuid4().hex).outcome
+            except RegisteredToolError as exc:
+                return str(exc)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results=list(pool.map(recover,range(16)))
+        self.assertEqual(results.count("EXECUTED"),1)
+        self.assertEqual(results.count("REPLAN_NOT_AVAILABLE"),15)
+        self.assertEqual(self.calls,["item-a"])
+        self.assertEqual([r["parent_id"] for r in self.gateway.evidence(self.run_id)],[None,blocked.decision_id])
+
+    def test_revocation_after_admitted_callback_prevents_new_delivery(self):
+        # A callback already admitted under the lock is not cancellable. The
+        # revoke operation serializes with it; no later dispatch may occur.
+        admitted,release,revoke_started=Event(),Event(),Event()
+        calls=[]
+        def slow(resource,args):
+            calls.append(resource)
+            admitted.set()
+            if not release.wait(5): raise RuntimeError("TEST_TIMEOUT")
+            return "done"
+        registry=ToolRegistry(ToolSpec("items","write",(),slow))
+        gateway=RegisteredGateway(registry,Path(self.temp.name)/"revocation.sqlite3")
+        self.addCleanup(gateway.close)
+        rid,agent=gateway.start("revocation",(registry.grant("items","write","item-a"),))
+        def revoke():
+            revoke_started.set()
+            gateway.revoke(rid)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            work=pool.submit(agent.submit,self.proposal,request_id=uuid4().hex)
+            try:
+                self.assertTrue(admitted.wait(5))
+                control=pool.submit(revoke)
+                self.assertTrue(revoke_started.wait(5))
+            finally:
+                release.set()
+            self.assertTrue(work.result(timeout=5).executed)
+            control.result(timeout=5)
+        denied=agent.submit(self.proposal,request_id=uuid4().hex)
+        self.assertEqual(denied.reason,"PASSPORT_REVOKED")
+        self.assertEqual(calls,["item-a"])
+
+    def test_unknown_effect_concurrent_delivery_halts_only_affected_run(self):
+        calls=[]
+        def failing(resource,args):
+            calls.append(resource)
+            if resource=="item-a": raise RuntimeError("fixture committed before error")
+            return "done"
+        registry=ToolRegistry(ToolSpec("items","write",(),failing))
+        gateway=RegisteredGateway(registry,Path(self.temp.name)/"unknown-race.sqlite3")
+        self.addCleanup(gateway.close)
+        rid,agent=gateway.start("unknown",(registry.grant("items","write","item-a"),),max_actions=10)
+        def submit(_):
+            receipt=agent.submit(self.proposal,request_id=uuid4().hex)
+            return receipt.outcome if receipt.executed is None else receipt.reason
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results=list(pool.map(submit,range(8)))
+        self.assertEqual(results.count("OUTCOME_UNKNOWN"),1)
+        self.assertEqual(results.count("RUN_HALTED_OUTCOME_UNKNOWN"),7)
+        self.assertEqual(calls,["item-a"])
+        self.assertEqual(len(gateway.evidence(rid)),8)
+        _,other=gateway.start("independent",(registry.grant("items","write","item-b"),))
+        self.assertTrue(other.submit({**self.proposal,"resource":"item-b"},request_id=uuid4().hex).executed)
+        self.assertEqual(calls,["item-a","item-b"])
 
     def test_recovery_requires_new_request_id(self):
         key = uuid4().hex

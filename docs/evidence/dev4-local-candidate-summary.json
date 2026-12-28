@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-28",
+  "candidate": "0.2.0.dev4",
+  "environment": "Windows Python 3.12.10; isolated clone of previously installed pinned dependencies, not a fresh dependency installation",
+  "sdist_wheel_sha256": {
+    "evidenarc-0.2.0.dev4.tar.gz": "571780bfa75aab822fbe251880cf955cc22b9bf26f52ff8c105764dd241b25dc",
+    "evidenarc-0.2.0.dev4-py3-none-any.whl": "babab34a4939cad532282fa22a0d9ac4f51c942e62f06b35202f0e512ce69e08"
+  },
+  "test_count": 164,
+  "test_passed": 164,
+  "seconds": 53.525,
+  "gate_exit_codes": {
+    "build-version": 0,
+    "build-sdist": 0,
+    "build-wheel-pip-interrupted": 1,
+    "build-wheel-direct": 0,
+    "distribution-check": 0,
+    "clone-provenance": 0,
+    "remove-old-wheel": 0,
+    "install-candidate": 0,
+    "pip-check": 0,
+    "installed-identity": 0,
+    "installed-tests": 0,
+    "original-replay": 0,
+    "original-verify": 0,
+    "expanded-replay": 0,
+    "expanded-verify": 0,
+    "registered-replay": 0,
+    "registered-verify": 0,
+    "native-replay": 0,
+    "native-verify": 0,
+    "bounded-replay": 0,
+    "bounded-verify": 0,
+    "dashboard": 0
+  },
+  "docker_preflight": {
+    "exit_code": 1,
+    "status": "not run: Linux engine named pipe unavailable"
+  },
+  "new_model_inference": false,
+  "fresh_dependency_install": false,
+  "hosted_ci": "pending",
+  "pypi_publication": "not performed",
+  "dependency_audit": "refresh pending; locks unchanged",
+  "build_note": "pip wheel from exact sdist stalled and was interrupted. Same sdist was extracted after path-safe filtering and built directly using pinned setuptools.build_meta.build_wheel; archive checks and install passed.",
+  "scope": "Local hashes identify the pre-record candidate snapshot; this summary and final documentation edits were written after the local build. Hosted CI must test the actual candidate commit. Earlier dev3 live evidence is not a dev4 live experiment."
+}
