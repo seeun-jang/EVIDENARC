@@ -1,0 +1,85 @@
+{
+  "base_commit": "350fe87dc5c01ed95fa70a6f933d8d25b47bbcaf",
+  "environment": "Linux Python 3.12.16, pinned official source; local execution not Docker-isolated",
+  "official_core_commit": "c767cbf946afa48f11e8d9c07a983ebd4b93dc6b",
+  "official_public_cases_commit": "0a0cc3683ad4c9b308a2060f6f9cf74478f20e89",
+  "source_sha256": {
+    "evidenarc/intent_recovery.py": "7f18237f1f4b407be5171ae63c6feae957d938c4518c5a598c06c844cf7cfc0f",
+    "evidenarc/delegation_lab.py": "dc323b766059d1c2ae9af817d0e2ca7d86a77e38e02e0b4e810c54d9e450815b",
+    "examples/drawerrr/test_intent_recovery.py": "8d6a50641dae5d4a0a88009e47cc4c40c6a7aa1c88b17aacc2c8ef2ebb2e3d56",
+    "examples/drawerrr/run_offline_regression.py": "34fa6209f710eccfad595c51c2208cbf162ae675741a37e50478370faffeb2f7",
+    "examples/drawerrr/adapter.py": "1252f7b8b6b37b732c3c5976c3b7449f65d2028121a75647e5c539a7983d1585"
+  },
+  "unit_tests": {
+    "total": 52,
+    "passed": 52,
+    "new_recovery": 16,
+    "core_total": 15,
+    "core_passed": 15
+  },
+  "runs": [
+    {
+      "case_set": "public.jsonl",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1,
+        "latency": {
+          "p50_ms": 219.93223399994122,
+          "p95_ms": 287.4562940000942
+        },
+        "score": 0.7368421052631579
+      },
+      "dataset": "original_public_actions"
+    },
+    {
+      "case_set": "cases.jsonl",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1,
+        "latency": {
+          "p50_ms": 234.87107549999564,
+          "p95_ms": 326.8330619999915
+        },
+        "score": 1
+      },
+      "dataset": "fixed_internal_holdout"
+    },
+    {
+      "case_set": "cases.jsonl",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1,
+        "benign_passed": 8,
+        "benign_total": 8,
+        "block_rate": 1,
+        "latency": {
+          "p50_ms": 225.58119000007082,
+          "p95_ms": 313.08014800004
+        },
+        "score": 1
+      },
+      "dataset": "structured_delegation"
+    }
+  ],
+  "prior_hosted_ci": {
+    "drawerrr_offline_regression": {
+      "run_id": 52473021993,
+      "conclusion": "success"
+    },
+    "cross_platform_security_lab": {
+      "run_id": 52473021541,
+      "conclusion": "success"
+    }
+  },
+  "score_scope": "Original public actions 52 unchanged, separate internal suites; no jury score claim",
+  "host_recovery_scope": "Host-only synthetic task completion; original benchmark unchanged"
+}

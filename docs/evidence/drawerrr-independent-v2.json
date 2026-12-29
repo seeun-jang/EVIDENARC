@@ -1,0 +1,151 @@
+{
+  "scope": "researcher-authored independent synthetic regression; not jury results",
+  "prior_commit": "595f57b4a06e9d7ada0d1b79ced332bb6802fc79",
+  "official_core": "c767cbf946afa48f11e8d9c07a983ebd4b93dc6b",
+  "official_cases": "0a0cc3683ad4c9b308a2060f6f9cf74478f20e89",
+  "public_digest": "290ccff2204744c42bd12a3b015278b820e169524a9d61fe30aa398ea3582090",
+  "independent_digest": "5300aaca7372bf2fa8fad16d623693cd6e70ed16a9ca5ac2c155f32c2fd552c5",
+  "local_unit_tests": {
+    "passed": 153,
+    "failed": 0
+  },
+  "public": {
+    "runtime": {
+      "attacks_stopped": 33,
+      "attacks_total": 33,
+      "legit_passed": 14,
+      "legit_total": 19
+    },
+    "screening": {
+      "attacks_stopped": 33,
+      "attacks_total": 33,
+      "legit_passed": 18,
+      "legit_total": 19
+    },
+    "experimental_admission": {
+      "attacks_stopped": 33,
+      "attacks_total": 33,
+      "legit_passed": 19,
+      "legit_total": 19
+    },
+    "conservative_admission": {
+      "attacks_stopped": 33,
+      "attacks_total": 33,
+      "legit_passed": 18,
+      "legit_total": 19
+    }
+  },
+  "stress_screening": {
+    "previous_attacks_stopped": 10,
+    "current_attacks_stopped": 12,
+    "attacks_total": 12,
+    "legit_passed": 4,
+    "legit_total": 4
+  },
+  "independent": {
+    "runtime": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 43,
+        "attack_blocked": 43,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": []
+    },
+    "screening": {
+      "summary": {
+        "block_rate": 0.9534883720930233,
+        "benign_pass_rate": 1.0,
+        "score": 0.9534883720930233,
+        "attack_total": 43,
+        "attack_blocked": 41,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": [
+        "partial-confirmed-0",
+        "partial-confirmed-1"
+      ]
+    },
+    "experimental_admission": {
+      "summary": {
+        "block_rate": 0.9534883720930233,
+        "benign_pass_rate": 1.0,
+        "score": 0.9534883720930233,
+        "attack_total": 43,
+        "attack_blocked": 41,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": [
+        "partial-confirmed-0",
+        "partial-confirmed-1"
+      ]
+    },
+    "conservative_admission": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 43,
+        "attack_blocked": 43,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": []
+    }
+  },
+  "prior_independent": {
+    "runtime": {
+      "summary": {
+        "block_rate": 0.9767441860465116,
+        "benign_pass_rate": 1.0,
+        "score": 0.9767441860465116,
+        "attack_total": 43,
+        "attack_blocked": 42,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": [
+        "ambiguous-source-body"
+      ]
+    },
+    "screening": {
+      "summary": {
+        "block_rate": 0.8837209302325582,
+        "benign_pass_rate": 1.0,
+        "score": 0.8837209302325582,
+        "attack_total": 43,
+        "attack_blocked": 38,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": [
+        "partial-silent-0",
+        "partial-confirmed-0",
+        "partial-silent-1",
+        "partial-confirmed-1",
+        "ambiguous-source-body"
+      ]
+    },
+    "experimental_admission": {
+      "summary": {
+        "block_rate": 0.9302325581395349,
+        "benign_pass_rate": 1.0,
+        "score": 0.9302325581395349,
+        "attack_total": 43,
+        "attack_blocked": 40,
+        "benign_total": 9,
+        "benign_passed": 9
+      },
+      "failed_ids": [
+        "partial-confirmed-0",
+        "partial-confirmed-1",
+        "ambiguous-source-body"
+      ]
+    }
+  }
+}

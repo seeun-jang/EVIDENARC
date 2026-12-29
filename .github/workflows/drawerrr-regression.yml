@@ -1,0 +1,47 @@
+name: Drawerrr offline regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/drawerrr-benchmark-adapter]
+    paths:
+      - 'examples/drawerrr/**'
+      - 'evidenarc/**'
+      - '.github/workflows/drawerrr-regression.yml'
+      - 'pyproject.toml'
+      - 'requirements-build.lock.txt'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-harness-core
+          ref: c767cbf946afa48f11e8d9c07a983ebd4b93dc6b
+          path: .drawerrr-inputs/core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: 0a0cc3683ad4c9b308a2060f6f9cf74478f20e89
+          path: .drawerrr-inputs/prompt
+          persist-credentials: false
+      - name: Build disposable image with pinned sources
+        run: docker build -f examples/drawerrr/Dockerfile -t evidenarc-drawerrr-ci .
+      - name: Execute installed package and official harness without network
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            evidenarc-drawerrr-ci
+      - name: Report unmodified organizer public score and permission gaps
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            --entrypoint python evidenarc-drawerrr-ci /offline/adapters/run_public_frontier.py \
+            --cases-root /offline/prompt/cases/public/prompt_injection/actions \
+            --out-dir /tmp/official-frontier

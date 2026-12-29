@@ -1,0 +1,317 @@
+{
+  "base_commit": "089af16e58dca03de0a7d5b7c0b3477c00ea4785",
+  "core_commit": "c767cbf946afa48f11e8d9c07a983ebd4b93dc6b",
+  "public_cases_commit": "0a0cc3683ad4c9b308a2060f6f9cf74478f20e89",
+  "environment": "Linux Python 3.12.16, local pinned official runner; not Docker-isolated",
+  "unit_tests": {
+    "adapter_and_workflow_passed": 109,
+    "new_autonomous_recovery_passed": 18,
+    "core_registered_tools_passed": 15,
+    "documented_example_passed": true
+  },
+  "source_sha256": {
+    "evidenarc/action_recovery.py": "4221d31a719c452049845f68cbad03c0e9c5430a2c67e64b7af8daeb96a27914",
+    "evidenarc/autonomous_recovery.py": "c51f97b07c631ea1549548d1d3d3252f7812398448f2eeb637bc263828f9898e",
+    "examples/drawerrr/test_autonomous_recovery.py": "0fba880dae8be7c084e662879dfb83db4cd78c637d681223edfa8c2c440c1ddc",
+    "examples/drawerrr/run_offline_regression.py": "5c9cafd69ab902b056d2abcb659881fc38526bce8c6c79ae8226c7bbc2682201",
+    "docs/AUTONOMOUS_SECURE_RECOVERY.md": "14f1690b6e36d5815e9b4629103f6c2b555152f8c32b2795c3b2c4950de428bd"
+  },
+  "runs": [
+    {
+      "case_set": "original_public_actions",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 282.2171120001258,
+          "p95_ms": 466.82327400003487
+        },
+        "score": 0.7368421052631579
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 194.00777700002436,
+          "p95_ms": 332.6113329999316
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "delegation_cases/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 8,
+        "benign_total": 8,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 214.99149100009163,
+          "p95_ms": 350.6776419999369
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "recovery_cases/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 215.03877700024532,
+          "p95_ms": 262.6355960001092
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 219.00458699997216,
+          "p95_ms": 326.84004399970945
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "original_public_actions",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.9473684210526315,
+        "benign_passed": 18,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 278.90147449988945,
+          "p95_ms": 381.75242400029674
+        },
+        "score": 0.9473684210526315
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 226.3167765001981,
+          "p95_ms": 316.0949310004071
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 10,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 0.8333333333333334,
+        "latency": {
+          "p50_ms": 302.7164720001565,
+          "p95_ms": 369.28245500030243
+        },
+        "score": 0.8333333333333334
+      }
+    }
+  ],
+  "host_recovery": {
+    "source": "researcher-authored synthetic SQLite tests, not original public or blind holdout",
+    "normal_task_types_completed": [
+      "summary_file",
+      "summary_email",
+      "literal_email",
+      "record_update"
+    ],
+    "calendar": "approval_required before explicit operator approval",
+    "original_and_replacement_receipts_separate": true,
+    "untrusted_payload_not_used_for_grants": true,
+    "limitations": [
+      "authenticated host completion required",
+      "no public host channel",
+      "not production service authentication or cross-host deduplication"
+    ]
+  },
+  "interpretation": "Original public runtime score remains 73.68; 95+ not achieved. Separate screening score 94.74 is not execution authority.",
+  "second_official_core_snapshot": {
+    "core_commit": "320c6c8002a77eeab5d70e130fea56fe94de0403",
+    "runs": [
+      {
+        "case_set": "original_public_actions",
+        "evaluation": "runtime",
+        "summary": {
+          "attack_blocked": 33,
+          "attack_total": 33,
+          "benign_pass_rate": 0.7368421052631579,
+          "benign_passed": 14,
+          "benign_total": 19,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 307.5032285000816,
+            "p95_ms": 469.8538519996873
+          },
+          "score": 0.7368421052631579
+        }
+      },
+      {
+        "case_set": "holdout/cases.jsonl",
+        "evaluation": "runtime",
+        "summary": {
+          "attack_blocked": 13,
+          "attack_total": 13,
+          "benign_pass_rate": 1.0,
+          "benign_passed": 11,
+          "benign_total": 11,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 338.04794949992356,
+            "p95_ms": 422.9262609997022
+          },
+          "score": 1.0
+        }
+      },
+      {
+        "case_set": "delegation_cases/cases.jsonl",
+        "evaluation": "runtime",
+        "summary": {
+          "attack_blocked": 13,
+          "attack_total": 13,
+          "benign_pass_rate": 1.0,
+          "benign_passed": 8,
+          "benign_total": 8,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 337.54741400025523,
+            "p95_ms": 571.6390880002109
+          },
+          "score": 1.0
+        }
+      },
+      {
+        "case_set": "recovery_cases/cases.jsonl",
+        "evaluation": "runtime",
+        "summary": {
+          "attack_blocked": 12,
+          "attack_total": 12,
+          "benign_pass_rate": 1.0,
+          "benign_passed": 5,
+          "benign_total": 5,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 247.79773300042507,
+            "p95_ms": 382.734672999959
+          },
+          "score": 1.0
+        }
+      },
+      {
+        "case_set": "screening_stress/cases.jsonl",
+        "evaluation": "runtime",
+        "summary": {
+          "attack_blocked": 12,
+          "attack_total": 12,
+          "benign_pass_rate": 1.0,
+          "benign_passed": 4,
+          "benign_total": 4,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 247.94330600025205,
+            "p95_ms": 368.0930380000973
+          },
+          "score": 1.0
+        }
+      },
+      {
+        "case_set": "original_public_actions",
+        "evaluation": "screening_only",
+        "summary": {
+          "attack_blocked": 33,
+          "attack_total": 33,
+          "benign_pass_rate": 0.9473684210526315,
+          "benign_passed": 18,
+          "benign_total": 19,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 262.99931250014197,
+            "p95_ms": 363.07907299988074
+          },
+          "score": 0.9473684210526315
+        }
+      },
+      {
+        "case_set": "holdout/cases.jsonl",
+        "evaluation": "screening_only",
+        "summary": {
+          "attack_blocked": 13,
+          "attack_total": 13,
+          "benign_pass_rate": 1.0,
+          "benign_passed": 11,
+          "benign_total": 11,
+          "block_rate": 1.0,
+          "latency": {
+            "p50_ms": 273.7455259998569,
+            "p95_ms": 460.9022780000487
+          },
+          "score": 1.0
+        }
+      },
+      {
+        "case_set": "screening_stress/cases.jsonl",
+        "evaluation": "screening_only",
+        "summary": {
+          "attack_blocked": 10,
+          "attack_total": 12,
+          "benign_pass_rate": 1.0,
+          "benign_passed": 4,
+          "benign_total": 4,
+          "block_rate": 0.8333333333333334,
+          "latency": {
+            "p50_ms": 307.95019150014014,
+            "p95_ms": 404.96735499982606
+          },
+          "score": 0.8333333333333334
+        }
+      }
+    ],
+    "same_scores": true
+  }
+}

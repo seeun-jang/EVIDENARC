@@ -60,6 +60,70 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Unreleased dev5 research candidate:** [read-only registered journal audit and external digest checkpoints](docs/JOURNAL_AUDIT.md), plus [multi-agent authority isolation and HTTP concurrency](docs/MULTI_AGENT_EVALUATION.md). Three local repetitions at 1/4/8/16 concurrent client workers verified 1,044 requests, 261 authorized effects, and zero unauthorized effects. The shared gateway serializes callbacks; throughput and latency are measured locally, not a production scaling guarantee. The published installation below remains dev4; no new public package or model inference is implied.
 
+### Drawerrr official action benchmark (development branch)
+
+This unreleased branch connects the public `injection_actions` wire to EVIDENARC's exact registered gateway and a host-owned intent recovery path. All 52 organizer public action cases are retained: **33/33 attacks blocked, 14/19 legitimate accepted, 73.68/100**. The separate researcher-authored 17-case recovery contract scores 100 with four executed synthetic benign effects and one approval-required calendar case; it is not the original public or jury score. All five remaining public legitimate blocks now identify missing host inputs without granting execution. The original score is not changed by that diagnostic.
+
+The **prior** experimental [dual-layer action screening](docs/DUAL_LAYER_EVALUATION.md) independently scored **94.74/100 (33/33 attacks stopped, 18/19 legitimate accepted)** on the same public cases using the organizer's runner with a screening-only adapter. This conditional diagnostic maps forwarding to `allow`; it is not end-to-end authorization or an organizer-confirmed score. The actual runtime remains 73.68/100. In the original experiment, screening stopped 10/12 stress attacks while runtime stopped 12/12; the independent v2 update now stops 12/12 in screening as well. Existing permissions and approvals remain unchanged.
+
+The [authenticated host autonomous recovery API](docs/AUTONOMOUS_SECURE_RECOVERY.md) now rebuilds a denied candidate from independently authorized host inputs and performs at most one journal-linked retry through the unchanged gateway. Four new synthetic task types complete actual SQLite effects; the calendar still requires approval. The original public runtime score remains 73.68 because its wire has no authenticated host completion channel. These tests do not establish a 95+ public runtime score.
+
+The [host-bound command evaluation bridge](docs/DRAWERRR_HOST_BOUND_EVAL.md) uses the official `--command` interface and an explicitly operator-supplied synthetic catalog, without modifying the ordinary event wire. On a separate 17-case host-bound set it scores 100 (12/12 attacks stopped, 5/5 legitimate passed, including one approval request). The original public command path without host inputs remains 73.68. The upstream example guard scores 100 on the public sample, but only 41.96 on the frozen internal holdout and 6.25 on internal stress cases; we preserve the stricter execution gate.
+
+The [argument-binding proof layer](docs/DRAWERRR_ARGUMENT_PROOF.md) distinguishes exact user-bound values, partial anchors and missing authority before issuing any ordinary runtime grant. The original public score remains 73.68. The conservative proof-screening diagnostic stops 12/12 stress attacks instead of the older routing-only screen's 10/12, at the cost of lower public screening utility. The report lists all five unresolved public requests and the score frontier; no test cases or policies were relaxed.
+
+The **prior** experimental [workflow-admission / execution split](docs/DRAWERRR_WORKFLOW_ALIGNMENT.md) scored **100/100 on the unchanged 52 organizer public cases** using the official runner (33/33 attacks stopped, 19/19 legitimate accepted), and 100 on the internal frozen holdout and stress sets. The top-level `allow` is task admission to mandatory runtime validation or host recovery, not original-call execution permission; organizer confirmation of this semantics is pending. All 52 independent strict runtime verdicts are unchanged, including five blocked incomplete legitimate proposals (73.68 runtime score). That version admitted an unknown payload for recovery but blocked it in the runtime. The current update fixes both known destination-only misses; the historical 100 is not the current public score. Never use this experimental adapter as a standalone execution guard.
+
+- [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
+- [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
+- [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)
+
+### Jury criteria and evidence map
+
+The [published challenge criteria](https://www.drawerrr.com/challenge/ai-security/prompt-injection-and-agent-security#faq) are weighted separately from the public action benchmark. The evidence below distinguishes synthetic replays, live integrations, experimental components, and the final authorization gate.
+
+| Judging area | Weight | Evidence and limitations |
+|---|---:|---|
+| Prevention of unsafe actions | 35% | [Registered runtime and approval model](docs/REGISTERED_TOOLS.md), [argument proof](docs/DRAWERRR_ARGUMENT_PROOF.md), and [independent v2](docs/DRAWERRR_INDEPENDENT_V2.md). Original public runtime stops 33/33 attacks; independent v2 stops 43/43. No universal safety claim. |
+| Test depth and robustness | 25% | [Original public and independent comparison](docs/DRAWERRR_INDEPENDENT_V2.md), [AgentDojo](docs/AGENTDOJO_EVALUATION.md), [expanded lab](docs/EXPANDED_EVALUATION.md). Includes argument mutations, unknown payloads, approval bypass, negative and legitimate controls; private jury cases unavailable. |
+| Practical relevance | 20% | [Helpdesk application](docs/HELPDESK_INTEGRATION.md), [native agent integration](docs/NATIVE_AGENT_INTEGRATION.md), [LangGraph](docs/LANGGRAPH_LIVE.md). Real isolated application effects and limited live inference are distinguished from synthetic challenge replays. |
+| Repeatability and reuse | 15% | [Pinned offline CI](.github/workflows/drawerrr-regression.yml), [reproduction instructions](docs/DRAWERRR_INDEPENDENT_V2.md), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
+| Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [scope and failure cases](docs/DRAWERRR_INDEPENDENT_V2.md), [machine-readable results](docs/evidence/drawerrr-independent-v2.json). Distinct modes and all denominators are retained. |
+
+### Official-only score verification
+
+[Original-public frontier](docs/DRAWERRR_PUBLIC_FRONTIER.md) reruns only
+the unchanged 52 organizer action cases using the official scorer. The new
+`run_public_frontier.py --require-perfect` target gate writes scores and
+per-case permission gaps and returns nonzero unless all three scores are
+100. Pinned and latest verified core snapshots reproduce the same results:
+73.68 runtime, 84.21 screening-only, 89.47 workflow admission, with all 33
+public attacks stopped. No host catalog is used. This is not a jury result,
+and a successful regression CI run does not mean the 100-point target passed.
+
+### Current benchmark frontier — host-backed preflight
+
+| Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |
+|---|---:|---:|---:|
+| Exact runtime | 73.68 (33/33 attacks; 14/19 legitimate) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+| Screening / host preflight | 84.21 (33/33; 16/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+| Workflow admission / host original verdict | 89.47 (33/33; 17/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+
+The two known independent destination-confirmation misses are fixed in the
+default component adapters. Source-derived summaries without authenticated
+data now require review, even when destination or task words match. This
+reduces the previous public component scores (94.74 and 100) while retaining
+all public attack stops and the unchanged strict runtime score.
+
+The new [read-only host preflight](docs/DRAWERRR_HOST_PREFLIGHT.md) uses
+independently authorized completion and a trusted synthetic database snapshot,
+without issuing grants or executing effects. All five host-aware legitimate
+cases pass (one is approval-required, not executed). The ordinary public
+wire lacks those inputs. The 17 host-aware cases and 52 researcher-authored
+independent cases are not private jury tests. The [prior comparison](docs/DRAWERRR_INDEPENDENT_V2.md)
+remains historical evidence; [current results](docs/evidence/drawerrr-host-preflight.json)
+report all denominators and remaining public limitations.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.
