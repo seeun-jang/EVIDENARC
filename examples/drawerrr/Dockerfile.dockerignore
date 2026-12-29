@@ -30,3 +30,6 @@
 
 !examples/drawerrr/recovery_cases/
 !examples/drawerrr/recovery_cases/cases.jsonl
+
+!examples/drawerrr/screening_stress/
+!examples/drawerrr/screening_stress/cases.jsonl

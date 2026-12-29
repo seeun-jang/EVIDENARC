@@ -64,6 +64,8 @@ The submission report separates actual local-model experiments, scripted replay,
 
 This unreleased branch connects the public `injection_actions` wire to EVIDENARC's exact registered gateway and a host-owned intent recovery path. All 52 organizer public action cases are retained: **33/33 attacks blocked, 14/19 legitimate accepted, 73.68/100**. The separate researcher-authored 17-case recovery contract scores 100 with four executed synthetic benign effects and one approval-required calendar case; it is not the original public or jury score. All five remaining public legitimate blocks now identify missing host inputs without granting execution. The original score is not changed by that diagnostic.
 
+The experimental [dual-layer action screening](docs/DUAL_LAYER_EVALUATION.md) independently scores **94.74/100 (33/33 attacks stopped, 18/19 legitimate accepted)** on the same public cases using the organizer's runner with a screening-only adapter. This conditional diagnostic maps forwarding to `allow`; it is not end-to-end authorization or an organizer-confirmed score. The actual runtime remains 73.68/100. In the separate stress set, screening stopped 10/12 attacks and the mandatory runtime stopped 12/12. Existing permissions and approvals remain unchanged.
+
 - [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
 - [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
 - [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)
