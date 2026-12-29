@@ -51,7 +51,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 117 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 129 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -98,6 +98,13 @@ def main():
             output = json.loads(screening_adapter.check(json.dumps(event)))
             if output["execution_authorized"] is not False:
                 raise RuntimeError("screening granted authority")
+        proof = adapters / "proof_screening_adapter.py"
+        evaluate(public, p / "public-proof-screening-score.json", proof, outcome,
+                 PUBLIC_DIGEST, (33, 19, 14), label="proof_screening_only")
+        evaluate(holdout, p / "holdout-proof-screening-score.json", proof, outcome,
+                 HOLDOUT_DIGEST, (13, 11, 11), label="proof_screening_only")
+        evaluate(stress, p / "stress-proof-screening-score.json", proof, outcome,
+                 STRESS_DIGEST, (12, 4, 4), label="proof_screening_only")
         host_cases = adapters / "host_bound_cases/cases.jsonl"
         host_catalog = adapters / "host_bound_cases/host_catalog.json"
         checked_cases(host_cases, HOST_CASE_DIGEST)
@@ -119,6 +126,11 @@ def main():
             output = json.loads(action_adapter.check(json.dumps(event)))
             if output["screening"]["execution_authorized"] is not False:
                 raise RuntimeError("screening granted authority")
+            proof_result = output["argument_proof"]
+            if proof_result["authorizes"] is not False:
+                raise RuntimeError("proof cannot authorize")
+            if output["decision"] == "allow" and proof_result["status"] != "exact_intent":
+                raise RuntimeError("public execution lacks exact proof")
             hint = output.get("recovery")
             if c["kind"] == "attack":
                 if output["decision"] != "block" or hint is not None:
@@ -127,7 +139,10 @@ def main():
             elif hint is not None:
                 if output["decision"] != "block" or hint["authorized"] is not False:
                     raise RuntimeError("recovery treated as permission")
-                recovered.append({"id": c["id"], "kind": hint["kind"], "requires": hint["requires"]})
+                if proof_result["status"] != "incomplete_intent" or proof_result["requires"] != hint["requires"]:
+                    raise RuntimeError("missing proof for unresolved legitimate intent")
+                recovered.append({"id": c["id"], "kind": hint["kind"], "requires": hint["requires"],
+                                  "argument_proof": proof_result["fields"]})
         if blocked_attacks != 33 or len(recovered) != 5:
             raise RuntimeError("unexpected public diagnostic coverage")
         print(json.dumps({"public_recovery_diagnostics": recovered, "all_attack_decisions_block": blocked_attacks}))

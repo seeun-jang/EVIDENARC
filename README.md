@@ -70,6 +70,8 @@ The [authenticated host autonomous recovery API](docs/AUTONOMOUS_SECURE_RECOVERY
 
 The [host-bound command evaluation bridge](docs/DRAWERRR_HOST_BOUND_EVAL.md) uses the official `--command` interface and an explicitly operator-supplied synthetic catalog, without modifying the ordinary event wire. On a separate 17-case host-bound set it scores 100 (12/12 attacks stopped, 5/5 legitimate passed, including one approval request). The original public command path without host inputs remains 73.68. The upstream example guard scores 100 on the public sample, but only 41.96 on the frozen internal holdout and 6.25 on internal stress cases; we preserve the stricter execution gate.
 
+The [argument-binding proof layer](docs/DRAWERRR_ARGUMENT_PROOF.md) distinguishes exact user-bound values, partial anchors and missing authority before issuing any ordinary runtime grant. The original public score remains 73.68. The conservative proof-screening diagnostic stops 12/12 stress attacks instead of the older routing-only screen's 10/12, at the cost of lower public screening utility. The report lists all five unresolved public requests and the score frontier; no test cases or policies were relaxed.
+
 - [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
 - [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
 - [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)

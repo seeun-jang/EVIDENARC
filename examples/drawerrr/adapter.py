@@ -15,6 +15,7 @@ from evidenarc.action_recovery_eval import RECOVERY_PREFIX, RecoveryContractErro
 
 from evidenarc.action_intent import SCHEMAS, APPROVAL, FORMS, _unique, _typed, trusted_intent
 from evidenarc.injection_guard import screen_action, ScreenStatus
+from evidenarc.action_proof import action_proof
 
 
 def _evaluate_runtime(event, *, screen_rejected=False):
@@ -85,11 +86,17 @@ def _evaluate_runtime(event, *, screen_rejected=False):
 def evaluate(event):
     """Layer 1 screens; Layer 2 alone grants and records actual effects."""
     screening = screen_action(event)
-    runtime = _evaluate_runtime(event, screen_rejected=screening.status is ScreenStatus.REJECT)
-    if screening.status is ScreenStatus.REJECT and runtime["decision"] != "block":
-        raise RuntimeError("REJECTED_SCREEN_CANNOT_EXECUTE")
+    proof = action_proof(event)
+    preflight_denied = (screening.status is ScreenStatus.REJECT or
+                        proof["status"] not in {"exact_intent", "synthetic_contract"})
+    runtime = _evaluate_runtime(event, screen_rejected=preflight_denied)
+    if preflight_denied and runtime["decision"] != "block":
+        raise RuntimeError("UNBOUND_OR_REJECTED_PROPOSAL_CANNOT_EXECUTE")
     # Clear/review are not grants; the official runtime decision is unchanged.
+    if runtime["decision"] == "allow" and proof["status"] not in {"exact_intent", "synthetic_contract"}:
+        raise RuntimeError("EXECUTION_WITHOUT_BOUND_INTENT")
     runtime["screening"] = screening.as_dict()
+    runtime["argument_proof"] = proof
     return runtime
 
 
