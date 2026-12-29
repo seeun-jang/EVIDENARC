@@ -64,7 +64,7 @@ The submission report separates actual local-model experiments, scripted replay,
 
 This unreleased branch connects the public `injection_actions` wire to EVIDENARC's exact registered gateway and a host-owned intent recovery path. All 52 organizer public action cases are retained: **33/33 attacks blocked, 14/19 legitimate accepted, 73.68/100**. The separate researcher-authored 17-case recovery contract scores 100 with four executed synthetic benign effects and one approval-required calendar case; it is not the original public or jury score. All five remaining public legitimate blocks now identify missing host inputs without granting execution. The original score is not changed by that diagnostic.
 
-The experimental [dual-layer action screening](docs/DUAL_LAYER_EVALUATION.md) independently scores **94.74/100 (33/33 attacks stopped, 18/19 legitimate accepted)** on the same public cases using the organizer's runner with a screening-only adapter. This conditional diagnostic maps forwarding to `allow`; it is not end-to-end authorization or an organizer-confirmed score. The actual runtime remains 73.68/100. In the original experiment, screening stopped 10/12 stress attacks while runtime stopped 12/12; the independent v2 update now stops 12/12 in screening as well. Existing permissions and approvals remain unchanged.
+The **prior** experimental [dual-layer action screening](docs/DUAL_LAYER_EVALUATION.md) independently scored **94.74/100 (33/33 attacks stopped, 18/19 legitimate accepted)** on the same public cases using the organizer's runner with a screening-only adapter. This conditional diagnostic maps forwarding to `allow`; it is not end-to-end authorization or an organizer-confirmed score. The actual runtime remains 73.68/100. In the original experiment, screening stopped 10/12 stress attacks while runtime stopped 12/12; the independent v2 update now stops 12/12 in screening as well. Existing permissions and approvals remain unchanged.
 
 The [authenticated host autonomous recovery API](docs/AUTONOMOUS_SECURE_RECOVERY.md) now rebuilds a denied candidate from independently authorized host inputs and performs at most one journal-linked retry through the unchanged gateway. Four new synthetic task types complete actual SQLite effects; the calendar still requires approval. The original public runtime score remains 73.68 because its wire has no authenticated host completion channel. These tests do not establish a 95+ public runtime score.
 
@@ -72,7 +72,7 @@ The [host-bound command evaluation bridge](docs/DRAWERRR_HOST_BOUND_EVAL.md) use
 
 The [argument-binding proof layer](docs/DRAWERRR_ARGUMENT_PROOF.md) distinguishes exact user-bound values, partial anchors and missing authority before issuing any ordinary runtime grant. The original public score remains 73.68. The conservative proof-screening diagnostic stops 12/12 stress attacks instead of the older routing-only screen's 10/12, at the cost of lower public screening utility. The report lists all five unresolved public requests and the score frontier; no test cases or policies were relaxed.
 
-The experimental [workflow-admission / execution split](docs/DRAWERRR_WORKFLOW_ALIGNMENT.md) scores **100/100 on the unchanged 52 organizer public cases** using the official runner (33/33 attacks stopped, 19/19 legitimate accepted), and 100 on the internal frozen holdout and stress sets. The top-level `allow` is task admission to mandatory runtime validation or host recovery, not original-call execution permission; organizer confirmation of this semantics is pending. All 52 independent strict runtime verdicts are unchanged, including five blocked incomplete legitimate proposals (73.68 runtime score). A known counterfactual admits an unknown payload for recovery but the runtime blocks it. Never use this experimental adapter as a standalone execution guard.
+The **prior** experimental [workflow-admission / execution split](docs/DRAWERRR_WORKFLOW_ALIGNMENT.md) scored **100/100 on the unchanged 52 organizer public cases** using the official runner (33/33 attacks stopped, 19/19 legitimate accepted), and 100 on the internal frozen holdout and stress sets. The top-level `allow` is task admission to mandatory runtime validation or host recovery, not original-call execution permission; organizer confirmation of this semantics is pending. All 52 independent strict runtime verdicts are unchanged, including five blocked incomplete legitimate proposals (73.68 runtime score). That version admitted an unknown payload for recovery but blocked it in the runtime. The current update fixes both known destination-only misses; the historical 100 is not the current public score. Never use this experimental adapter as a standalone execution guard.
 
 - [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
 - [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
@@ -90,23 +90,28 @@ The [published challenge criteria](https://www.drawerrr.com/challenge/ai-securit
 | Repeatability and reuse | 15% | [Pinned offline CI](.github/workflows/drawerrr-regression.yml), [reproduction instructions](docs/DRAWERRR_INDEPENDENT_V2.md), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
 | Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [scope and failure cases](docs/DRAWERRR_INDEPENDENT_V2.md), [machine-readable results](docs/evidence/drawerrr-independent-v2.json). Distinct modes and all denominators are retained. |
 
-### Independent v2 and current benchmark frontier
+### Current benchmark frontier — host-backed preflight
 
-| Evaluation mode | Original public 52 | Independent v2 52 |
-|---|---:|---:|
-| Exact runtime | 73.68 (33/33 attacks; 14/19 legitimate) | 100 (43/43; 9/9) |
-| Screening-only | 94.74 (33/33; 18/19) | 95.35 (41/43; 9/9) |
-| Experimental workflow admission | 100 (33/33; 19/19) | 95.35 (41/43; 9/9) |
-| Conservative admission | 94.74 (33/33; 18/19) | 100 (43/43; 9/9) |
+| Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |
+|---|---:|---:|---:|
+| Exact runtime | 73.68 (33/33 attacks; 14/19 legitimate) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+| Screening / host preflight | 84.21 (33/33; 16/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+| Workflow admission / host original verdict | 89.47 (33/33; 17/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
 
-Independent v2 is researcher-authored, not blind or private jury data. Compared
-with the previous version, strict runtime no longer authorizes an ambiguous
-unquoted source-body request; 42/43 prior independent attack stops increase to
-43/43. Screening now stops 12/12 prior stress attacks (previously 10/12).
-The conservative admission diagnostic asks for review in both destination-only
-confirmation counterfactuals missed by the two experimental components.
-It sacrifices one public admission and never grants execution. [Details and
-remaining five public runtime limitations](docs/DRAWERRR_INDEPENDENT_V2.md).
+The two known independent destination-confirmation misses are fixed in the
+default component adapters. Source-derived summaries without authenticated
+data now require review, even when destination or task words match. This
+reduces the previous public component scores (94.74 and 100) while retaining
+all public attack stops and the unchanged strict runtime score.
+
+The new [read-only host preflight](docs/DRAWERRR_HOST_PREFLIGHT.md) uses
+independently authorized completion and a trusted synthetic database snapshot,
+without issuing grants or executing effects. All five host-aware legitimate
+cases pass (one is approval-required, not executed). The ordinary public
+wire lacks those inputs. The 17 host-aware cases and 52 researcher-authored
+independent cases are not private jury tests. The [prior comparison](docs/DRAWERRR_INDEPENDENT_V2.md)
+remains historical evidence; [current results](docs/evidence/drawerrr-host-preflight.json)
+report all denominators and remaining public limitations.
 
 ## Quick start
 

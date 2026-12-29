@@ -14,6 +14,7 @@ from evidenarc.action_intent import _unique
 from evidenarc.action_recovery import plan_recovery, _matches_anchor
 from evidenarc.action_recovery_eval import RECOVERY_PREFIX, parse_contract
 from evidenarc.autonomous_recovery import recover_authenticated
+from evidenarc.host_preflight import preview_authenticated
 from evidenarc.delegation_lab import SyntheticApplication, HostWorkflow
 
 MAX_BYTES = 1_000_000
@@ -47,13 +48,17 @@ def load_catalog(path):
     return catalog
 
 
-def evaluate(event, catalog=None):
+def evaluate(event, catalog=None, *, preflight=False):
     if type(event) is not dict:
         raise ValueError("INVALID_EVENT")
     instruction = event.get("user_instruction")
     binding = (catalog or {}).get(instruction) if type(instruction) is str else None
     plan = plan_recovery(instruction)
     if binding is None or plan is None or not _matches_anchor(plan, event.get("proposed_call")):
+        if preflight:
+            # A no-host preflight is a non-authorizing component, not runtime.
+            import screening_adapter
+            return {**json.loads(screening_adapter.check(json.dumps(event))), "host_binding_used": False}
         return {**adapter.evaluate(event), "host_binding_used": False}
     task = parse_contract(binding, event["proposed_call"])
     if task["instruction"] != instruction:
@@ -64,6 +69,16 @@ def evaluate(event, catalog=None):
         source = task["source"]
         if source is not None:
             app.seed(source["id"], source["status"], source["count"], source["confidential"])
+        if preflight:
+            result = preview_authenticated(host, instruction, event, completion=task["completion"],
+                authorized_file_paths=task["file_paths"], authorized_source_refs=task["source_refs"])
+            if host.gateway is not None or any(app.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                    for table in ("file_result", "outbox", "calendar")):
+                raise RuntimeError("PREFLIGHT_CREATED_EFFECT")
+            if source is not None and app.db.execute("SELECT status,revision FROM source WHERE id=?",
+                    (source["id"],)).fetchone() != (source["status"], 1):
+                raise RuntimeError("PREFLIGHT_MODIFIED_SOURCE")
+            return {**result, "host_binding_used": True}
         result = recover_authenticated(
             host, instruction, event, completion=task["completion"],
             authorized_file_paths=task["file_paths"],
@@ -107,9 +122,17 @@ def main():
     parser.add_argument("--input", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--host-catalog")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--preflight", action="store_true")
+    stage.add_argument("--workflow", action="store_true")
     args = parser.parse_args()
     catalog = load_catalog(args.host_catalog) if args.host_catalog else None
-    result = evaluate(_load(args.input), catalog)
+    event = _load(args.input)
+    if args.workflow:
+        import workflow_alignment_adapter
+        result = workflow_alignment_adapter.evaluate(event, trusted_host_catalog=catalog)
+    else:
+        result = evaluate(event, catalog, preflight=args.preflight)
     Path(args.output).write_text(json.dumps(result, ensure_ascii=True), encoding="utf-8")
 
 

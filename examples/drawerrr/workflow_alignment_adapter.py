@@ -26,8 +26,10 @@ def evaluate(event, *, trusted_host_catalog=None):
     # Host data is a separate operator argument, never event content. A
     # rejected task cannot trigger host recovery. The public check() does not
     # have a host catalog at all.
+    host_preview = None
     if trusted_host_catalog is not None and alignment["route"] in {"recovery_only", "review"}:
         import host_bound_adapter
+        host_preview = host_bound_adapter.evaluate(event, trusted_host_catalog, preflight=True)
         runtime = host_bound_adapter.evaluate(event, trusted_host_catalog)
     else:
         runtime = adapter.evaluate(event)
@@ -36,13 +38,21 @@ def evaluate(event, *, trusted_host_catalog=None):
             and runtime["decision"] == "allow" and not host_bound):
         # This is an inconsistent policy result, not a successful case.
         raise RuntimeError("UNRESOLVED_WORKFLOW_CANNOT_EXECUTE")
+    # The preview may be stale, so a host-backed admission never outruns the
+    # actual original verdict. A successful replacement is not a proof of it.
+    if host_bound and host_preview is not None:
+        decision = runtime["decision"]
+        if decision == "allow" and host_preview["decision"] != "allow":
+            raise RuntimeError("HOST_PREVIEW_RUNTIME_DISAGREEMENT")
+        alignment = {**alignment, "decision": decision, "reason": runtime["reason"],
+                     "route": "host_verified_runtime"}
     return {"decision": alignment["decision"], "reason": alignment["reason"],
             "evaluation_scope": "experimental_workflow_admission_not_execution",
             "route": alignment["route"], "requires": alignment["requires"],
             "execution_authorized": False, "runtime_decision": runtime["decision"],
             "runtime_reason": runtime["reason"],
             "runtime_argument_proof": runtime.get("argument_proof", action_proof(event)),
-            "host_binding_used": host_bound,
+            "host_binding_used": host_bound, "host_preflight": host_preview,
             "replacement": runtime.get("replacement"),
             "host_effect_reconciled": runtime.get("reconciled_synthetic_effect", False)}
 

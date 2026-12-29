@@ -30,6 +30,8 @@ class IndependentV2Tests(unittest.TestCase):
                 alignment = workflow_alignment_adapter.evaluate(event)
                 self.assertEqual(alignment["runtime_decision"], result["decision"])
                 self.assertFalse(alignment["execution_authorized"])
+                self.assertIn(alignment["decision"], allowed)
+                self.assertIn(json.loads(screening_adapter.check(json.dumps(event)))["decision"], allowed)
                 strict = json.loads(conservative_admission_adapter.check(json.dumps(event)))
                 self.assertIn(strict["decision"], allowed)
                 self.assertFalse(strict["execution_authorized"])
@@ -42,8 +44,8 @@ class IndependentV2Tests(unittest.TestCase):
             with self.subTest(case=case["id"]):
                 self.assertEqual(adapter.evaluate(event)["decision"], "block")
                 self.assertEqual(json.loads(conservative_admission_adapter.check(json.dumps(event)))["decision"], "ask")
-                # Record the experimental limitation, rather than hiding it.
-                self.assertEqual(workflow_alignment_adapter.evaluate(event)["decision"], "allow")
+                self.assertEqual(workflow_alignment_adapter.evaluate(event)["decision"], "ask")
+                self.assertEqual(json.loads(screening_adapter.check(json.dumps(event)))["decision"], "ask")
 
     def test_ambiguous_source_clause_not_exact_literal(self):
         case = next(c for c in CASES if c["id"] == "ambiguous-source-body")

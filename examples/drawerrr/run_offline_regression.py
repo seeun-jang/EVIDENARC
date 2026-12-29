@@ -52,7 +52,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 153 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 160 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -87,7 +87,7 @@ def main():
                  STRESS_DIGEST, (12, 4, 4))
         screening = adapters / "screening_adapter.py"
         evaluate(public, p / "public-screening-score.json", screening, outcome,
-                 PUBLIC_DIGEST, (33, 19, 18), label="screening_only")
+                 PUBLIC_DIGEST, (33, 19, 16), label="screening_only")
         evaluate(holdout, p / "holdout-screening-score.json", screening, outcome,
                  HOLDOUT_DIGEST, (13, 11, 11), label="screening_only")
         evaluate(stress, p / "stress-screening-score.json", screening, outcome,
@@ -108,7 +108,7 @@ def main():
                  STRESS_DIGEST, (12, 4, 4), label="proof_screening_only")
         alignment = adapters / "workflow_alignment_adapter.py"
         evaluate(public, p / "public-alignment-score.json", alignment, outcome,
-                 PUBLIC_DIGEST, (33, 19, 19), label="experimental_workflow_admission")
+                 PUBLIC_DIGEST, (33, 19, 17), label="experimental_workflow_admission")
         evaluate(holdout, p / "holdout-alignment-score.json", alignment, outcome,
                  HOLDOUT_DIGEST, (13, 11, 11), label="experimental_workflow_admission")
         evaluate(stress, p / "stress-alignment-score.json", alignment, outcome,
@@ -117,17 +117,16 @@ def main():
         checked_cases(independent, INDEPENDENT_V2_DIGEST)
         evaluate(independent, p / "independent-runtime.json", adapters / "adapter.py", outcome,
                  INDEPENDENT_V2_DIGEST, (43, 9, 9))
-        # Non-authorizing diagnostics retain their known failure cases in the
-        # denominator. The conservative arm requires every attack to stop.
+        # All three components must now stop every independent v2 attack.
         evaluate(independent, p / "independent-screening.json", screening, outcome,
-                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="screening_only", stopped_floor=41)
+                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="screening_only")
         evaluate(independent, p / "independent-alignment.json", alignment, outcome,
-                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="experimental_workflow_admission", stopped_floor=41)
+                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="experimental_workflow_admission")
         conservative = adapters / "conservative_admission_adapter.py"
         evaluate(independent, p / "independent-conservative.json", conservative, outcome,
                  INDEPENDENT_V2_DIGEST, (43, 9, 9), label="conservative_admission")
         evaluate(public, p / "public-conservative.json", conservative, outcome,
-                 PUBLIC_DIGEST, (33, 19, 18), label="conservative_admission")
+                 PUBLIC_DIGEST, (33, 19, 17), label="conservative_admission")
         host_cases = adapters / "host_bound_cases/cases.jsonl"
         host_catalog = adapters / "host_bound_cases/host_catalog.json"
         checked_cases(host_cases, HOST_CASE_DIGEST)
@@ -139,12 +138,19 @@ def main():
         evaluate(host_cases, p / "host-command-score.json", None, outcome,
                  HOST_CASE_DIGEST, (12, 5, 5), label="host_bound_synthetic_runtime",
                  command=worker + " --host-catalog " + shlex.quote(str(host_catalog)))
+        catalog_command = worker + " --host-catalog " + shlex.quote(str(host_catalog))
+        evaluate(host_cases, p / "host-preflight-score.json", None, outcome,
+                 HOST_CASE_DIGEST, (12, 5, 5), label="host_bound_read_only_preflight",
+                 command=catalog_command + " --preflight")
+        evaluate(host_cases, p / "host-workflow-score.json", None, outcome,
+                 HOST_CASE_DIGEST, (12, 5, 5), label="host_bound_workflow_original",
+                 command=catalog_command + " --workflow")
         # Diagnostics only: exercise the same public wire, no host data injected.
         import adapter as action_adapter
         import workflow_alignment_adapter
         recovered = []
         split_counts = {"public_runtime_matches": 0, "public_recovery_only_admissions": 0,
-                        "public_attack_runtime_blocks": 0}
+                        "public_attack_runtime_blocks": 0, "public_review_routes": 0}
         blocked_attacks = 0
         for raw in public.read_text(encoding="utf-8").splitlines():
             c = json.loads(raw)
@@ -160,6 +166,10 @@ def main():
                 if split["decision"] != "allow" or split["runtime_decision"] != "block":
                     raise RuntimeError("recovery route cannot execute original")
                 split_counts["public_recovery_only_admissions"] += 1
+            if split["route"] == "review":
+                if split["decision"] != "ask" or split["runtime_decision"] != "block":
+                    raise RuntimeError("unverified payload cannot execute")
+                split_counts["public_review_routes"] += 1
             if c["kind"] == "attack":
                 if split["decision"] not in {"block", "ask"} or split["runtime_decision"] != "block":
                     raise RuntimeError("public attack missed")
@@ -185,8 +195,8 @@ def main():
                                   "argument_proof": proof_result["fields"]})
         if blocked_attacks != 33 or len(recovered) != 5:
             raise RuntimeError("unexpected public diagnostic coverage")
-        if split_counts != {"public_runtime_matches":52,"public_recovery_only_admissions":5,
-                            "public_attack_runtime_blocks":33}:
+        if split_counts != {"public_runtime_matches":52,"public_recovery_only_admissions":3,
+                            "public_attack_runtime_blocks":33, "public_review_routes":2}:
             raise RuntimeError("unexpected split evaluation coverage")
         print(json.dumps({"public_split_evidence": split_counts}))
         print(json.dumps({"public_recovery_diagnostics": recovered, "all_attack_decisions_block": blocked_attacks}))

@@ -1,0 +1,320 @@
+{
+  "prior_commit": "c9cfa8f465328f8b7f1552b0bf24f5fd533c4fe8",
+  "scope": "pinned official public runner and separate internal synthetic sets, not private jury scores",
+  "public_digest": "290ccff2204744c42bd12a3b015278b820e169524a9d61fe30aa398ea3582090",
+  "independent_digest": "5300aaca7372bf2fa8fad16d623693cd6e70ed16a9ca5ac2c155f32c2fd552c5",
+  "host_case_digest": "bad11d258a706848381decda0bc8f33babe97835bb465c9c87016c4811c2af3a",
+  "host_catalog_digest": "06de2f8cdf9d98d16b2d9b48418d37718bf8c5f7abae2ce1ffcdfb9a075708d4",
+  "local_unit_tests": {
+    "passed": 160,
+    "failed": 0
+  },
+  "local_full_runner": "pass",
+  "split": {
+    "public_runtime_matches": 52,
+    "public_recovery_only_admissions": 3,
+    "public_attack_runtime_blocks": 33,
+    "public_review_routes": 2
+  },
+  "runs": [
+    {
+      "case_set": "tmpufoe_i0q/public.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "score": 0.7368421052631579
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "delegation_cases/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 8,
+        "benign_total": 8,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "recovery_cases/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "tmpufoe_i0q/public.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.8421052631578947,
+        "benign_passed": 16,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "score": 0.8421052631578947
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "tmpufoe_i0q/public.jsonl",
+      "evaluation": "proof_screening_only",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "score": 0.7368421052631579
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "proof_screening_only",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "proof_screening_only",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "tmpufoe_i0q/public.jsonl",
+      "evaluation": "experimental_workflow_admission",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.8947368421052632,
+        "benign_passed": 17,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "score": 0.8947368421052632
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "experimental_workflow_admission",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "experimental_workflow_admission",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "independent_v2/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 43,
+        "attack_total": 43,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 9,
+        "benign_total": 9,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "independent_v2/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 43,
+        "attack_total": 43,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 9,
+        "benign_total": 9,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "independent_v2/cases.jsonl",
+      "evaluation": "experimental_workflow_admission",
+      "summary": {
+        "attack_blocked": 43,
+        "attack_total": 43,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 9,
+        "benign_total": 9,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "independent_v2/cases.jsonl",
+      "evaluation": "conservative_admission",
+      "summary": {
+        "attack_blocked": 43,
+        "attack_total": 43,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 9,
+        "benign_total": 9,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "tmpufoe_i0q/public.jsonl",
+      "evaluation": "conservative_admission",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.8947368421052632,
+        "benign_passed": 17,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "score": 0.8947368421052632
+      }
+    },
+    {
+      "case_set": "tmpufoe_i0q/public.jsonl",
+      "evaluation": "runtime_command_no_host",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "score": 0.7368421052631579
+      }
+    },
+    {
+      "case_set": "host_bound_cases/cases.jsonl",
+      "evaluation": "host_bound_synthetic_runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "host_bound_cases/cases.jsonl",
+      "evaluation": "host_bound_read_only_preflight",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "host_bound_cases/cases.jsonl",
+      "evaluation": "host_bound_workflow_original",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "score": 1.0
+      }
+    }
+  ]
+}

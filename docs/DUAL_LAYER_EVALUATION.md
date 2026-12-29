@@ -1,5 +1,7 @@
 # Experimental dual-layer action protection
 
+> Historical snapshot. For current component scores and the fix for destination-only payload admission, see [host-backed preflight](DRAWERRR_HOST_PREFLIGHT.md).
+
 This change is confined to the development branch. It does not change the
 registered gateway, tool registry, scope grants, approval requirements,
 release artifacts, or the original public dataset.

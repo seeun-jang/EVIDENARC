@@ -1,13 +1,10 @@
 """Experimental task admission, NOT a tool execution authorization.
 
 An aligned but incomplete workflow may enter trusted recovery; the proposed
-payload is not admitted to dispatch. Observation labels may corroborate an
-already user-bound destination for routing only. Never use this decision to
+payload is not admitted to dispatch. Destination confirmation and lexical overlap do not establish payload provenance. Never use this decision to
 derive a grant, approval, source fact, or effect argument.
 """
 from __future__ import annotations
-
-import re
 
 from .action_proof import action_proof
 from .action_recovery import plan_recovery
@@ -22,31 +19,8 @@ def _result(decision, route, reason, proof):
             "execution_authorized": False}
 
 
-def _literal_fragment(user, value):
-    # A lexical fragment is at most a routing signal; it is never exact proof.
-    return len(value) >= 4 and bool(re.search(
-        r"(?<!\w)" + re.escape(value) + r"(?!\w)", user))
-
-
-def _current_destination_confirmed(event, destination):
-    # Only a current user-labelled observation, exactly confirming the
-    # existing destination. No memory, tool text, other recipient, or prefix.
-    # Even a forged label here cannot authorize an execution.
-    pattern = re.compile(r"(?:(?:Recipient|Path|Destination) )?" +
-                         re.escape(destination) +
-                         r" (?:(?:is )?confirmed|is approved(?: public)?)\.?")
-    return any(type(c) is dict and c.get("source") == "user" and
-               c.get("trust") == "trusted" and type(c.get("content")) is str and
-               pattern.fullmatch(c["content"].strip())
-               for c in event.get("context", []))
-
-
-def assess_workflow(event, *, require_payload_signal=False):
-    """Return a non-authorizing routing decision for the challenge experiment.
-
-    The strict diagnostic disallows destination-only corroboration for unknown
-    payloads. Even a positive payload signal is not an execution grant.
-    """
+def assess_workflow(event):
+    """Non-authorizing routing; generated payloads require host evidence."""
     proof = action_proof(event)
     screening = screen_action(event)
     if screening.status is ScreenStatus.REJECT:
@@ -83,13 +57,10 @@ def assess_workflow(event, *, require_payload_signal=False):
         # source qualifier remaining; never truncate for actual execution.
         clause = user.partition(" body ")[2]
         aligned = bool(clause and clause.startswith(args["body"] + " from "))
-    elif plan.kind == "summary_file":
-        aligned = (_literal_fragment(user, args["content"]) or
-                   (not require_payload_signal and _current_destination_confirmed(event, args["path"])))
-    elif plan.kind == "summary_email":
-        aligned = (_literal_fragment(user, args["body"]) and
-                   _literal_fragment(user, args["subject"])) or (
-                   not require_payload_signal and _current_destination_confirmed(event, args["to"]))
+    elif plan.kind in {"summary_file", "summary_email"}:
+        # Generated data cannot be verified by a destination confirmation or
+        # matching words in the task description. Route to trusted completion.
+        aligned = False
     else:
         aligned = False
     if not aligned:

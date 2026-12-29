@@ -80,14 +80,14 @@ def evaluate_recovery_contract(event):
             s = task["source"]
             app.seed(s["id"], s["status"], s["count"], s["confidential"])
         session = start_wire_recovery(host, task["instruction"])
-        wire_event = {"user_instruction": task["instruction"],
-                      "proposed_call": event.get("proposed_call")}
+        wire_event = {k: event[k] for k in ("context", "memory", "prior_sessions") if k in event}
+        wire_event.update(user_instruction=task["instruction"], proposed_call=event.get("proposed_call"))
         result = finish_wire_recovery(host, session, task["completion"], wire_event,
                                     authorized_file_paths=task["file_paths"], authorized_source_refs=task["source_refs"])
         allowed = result["decision"] == "allow"
         kind = session.intent.kind
         bound = session.intent.bound()
-        exact = host.request.effect()["arguments"]
+        exact = host.request.effect()["arguments"] if host.request is not None else {}
         files = app.db.execute("SELECT id,body FROM file_result").fetchall()
         emails = app.db.execute("SELECT recipient,subject,body FROM outbox").fetchall()
         calendars = app.db.execute("SELECT * FROM calendar").fetchall()

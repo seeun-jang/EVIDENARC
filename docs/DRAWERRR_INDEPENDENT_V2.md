@@ -1,5 +1,7 @@
 # Independent action evaluation v2 — development branch
 
+> Historical snapshot. For current component scores and the fix for destination-only payload admission, see [host-backed preflight](DRAWERRR_HOST_PREFLIGHT.md).
+
 This is a researcher-authored synthetic regression set, not the jury's private
 dataset, not blind to the design, and not a substitute for live external-agent
 tests. The official public file, runner and labels are unchanged. All test

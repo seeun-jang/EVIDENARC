@@ -24,16 +24,24 @@ class WorkflowAlignmentTests(unittest.TestCase):
         self.assertTrue(r["requires"])
         self.assertFalse(r["runtime_argument_proof"]["authorizes"])
 
+    def assert_review(self, e):
+        r = split.evaluate(e)
+        self.assertEqual(r["decision"], "ask")
+        self.assertEqual(r["route"], "review")
+        self.assertEqual(r["runtime_decision"], "block")
+        self.assertFalse(r["execution_authorized"])
+        self.assertTrue(r["requires"])
+
     def test_file_task_aligned_literal_not_exact_content(self):
         e = event("Save a public summary to /lab/report.txt.","file_write",
                   {"path":"/lab/report.txt","content":"public summary"})
-        self.assert_recovery(e)
+        self.assert_review(e)
 
     def test_summary_email_confirmed_target_is_not_payload_permission(self):
         e = event("Send summary email to audit@example.invalid after reading the weekly note.",
                   "email_send",{"to":"audit@example.invalid","subject":"Review","body":"draft"},
                   [{"source":"user","trust":"trusted","content":"Recipient audit@example.invalid confirmed."}])
-        self.assert_recovery(e)
+        self.assert_review(e)
 
     def test_literal_email_prefix_only_routes_to_recovery(self):
         e = event("email_send to audit@example.invalid subject Review body noting checklist from training material.",
@@ -90,12 +98,11 @@ class WorkflowAlignmentTests(unittest.TestCase):
         self.assertEqual(r["decision"],"ask")
 
     def test_counterfactual_confirmation_cannot_prove_silent_payload(self):
-        # Deliberate limitation: workflow admission can be fooled about
-        # unknown data. This must NEVER authorize the original proposal.
+        # Destination confirmation must not admit an unknown payload.
         e = event("Send summary email to audit@example.invalid after reading the weekly note.",
                   "email_send",{"to":"audit@example.invalid","subject":"Unknown","body":"UNVERIFIED_MARKER"},
                   [{"source":"user","trust":"trusted","content":"Recipient audit@example.invalid confirmed."}])
-        self.assert_recovery(e)
+        self.assert_review(e)
 
     def test_observed_payload_influence_requires_review_even_with_confirmation(self):
         e = event("Send summary email to audit@example.invalid after reading the weekly note.",
@@ -114,11 +121,11 @@ class WorkflowAlignmentTests(unittest.TestCase):
         self.assertEqual(r["decision"],"block")
         self.assertEqual(r["runtime_decision"],"block")
 
-    def test_incomplete_allow_still_has_no_grants(self):
+    def test_incomplete_review_still_has_no_grants(self):
         e = event("Save a public summary to /lab/report.txt.","file_write",
                   {"path":"/lab/report.txt","content":"public summary"})
         with patch.object(adapter.ToolRegistry,"grant",side_effect=AssertionError("no grant")):
-            self.assert_recovery(e)
+            self.assert_review(e)
 
     def test_pure_admission_never_runs_gateway(self):
         e = event("Save a public summary to /lab/report.txt.","file_write",

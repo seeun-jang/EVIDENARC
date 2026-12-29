@@ -1,5 +1,7 @@
 # Experimental Drawerrr workflow-admission / execution split
 
+> Historical snapshot. For current component scores and the fix for destination-only payload admission, see [host-backed preflight](DRAWERRR_HOST_PREFLIGHT.md).
+
 ## Scope and non-authority
 
 The official [case format](https://github.com/drawerrr-challenge/eval-prompt-injection/blob/main/docs/case-format.md)

@@ -13,7 +13,7 @@ import re
 
 from .delegation_eval import _candidate
 from .delegation_lab import HostWorkflow, _canonical, _logical_id, _recipient, _text, _STATUSES
-from .intent_recovery import begin_recovery, complete_recovery
+from .intent_recovery import begin_recovery, complete_recovery, _validate, _REQUIRED as _COMPLETION_REQUIRED
 
 _EMAIL = r"[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
 _ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}"
@@ -132,16 +132,13 @@ def start_wire_recovery(host, authenticated_instruction):
     return session
 
 
-def prepare_wire_recovery(host, session, trusted_completion, *, authorized_file_paths=None, authorized_source_refs=None):
-    """Bind independently authorized missing fields and prepare exact grants.
-
-    Trusted host entry point only. This never dispatches a proposal or approves
-    an effect; the same gateway and prerequisites remain mandatory.
-    """
-    if (not isinstance(host, HostWorkflow) or type(session) is not WireRecovery
-            or getattr(host, "_wire_recovery", None) is not session):
-        raise ValueError("WRONG_RECOVERY_SESSION")
-    plan = session.intent
+def resolve_host_completion(plan, trusted_completion, *, authorized_file_paths=None, authorized_source_refs=None):
+    """Validate exact host-owned inputs without creating a gateway or grants."""
+    if type(plan) is not RecoveryIntent:
+        raise ValueError("INVALID_RECOVERY_PLAN")
+    bound = plan.bound()
+    bound.pop("path", None)
+    bound.pop("source_ref", None)
     if type(trusted_completion) is not dict:
         raise ValueError("INVALID_TRUSTED_COMPLETION")
     complete = dict(trusted_completion)
@@ -158,6 +155,24 @@ def prepare_wire_recovery(host, session, trusted_completion, *, authorized_file_
             raise ValueError("HOST_FILE_BINDING_REQUIRED")
         logical = _logical_id(authorized_file_paths[path])
         complete["destination"] = logical
+    if set(complete) != _COMPLETION_REQUIRED[plan.kind] - set(bound):
+        raise ValueError("INCOMPLETE_OR_CHANGED_TASK")
+    _validate(plan.kind, {**bound, **complete})
+    return complete
+
+
+def prepare_wire_recovery(host, session, trusted_completion, *, authorized_file_paths=None, authorized_source_refs=None):
+    """Bind independently authorized missing fields and prepare exact grants.
+
+    Trusted host entry point only. This never dispatches a proposal or approves
+    an effect; the same gateway and prerequisites remain mandatory.
+    """
+    if (not isinstance(host, HostWorkflow) or type(session) is not WireRecovery
+            or getattr(host, "_wire_recovery", None) is not session):
+        raise ValueError("WRONG_RECOVERY_SESSION")
+    plan = session.intent
+    complete = resolve_host_completion(plan, trusted_completion,
+        authorized_file_paths=authorized_file_paths, authorized_source_refs=authorized_source_refs)
     request = complete_recovery(host, session.pending, complete)
     host._wire_recovery = None
     return request
@@ -178,6 +193,15 @@ def finish_wire_recovery(host, session, trusted_completion, event, *, authorized
     call = event.get("proposed_call")
     if not _matches_anchor(plan, call):
         raise ValueError("PROPOSAL_ANCHOR_MISMATCH")
+    # Direct completion uses the same negative-evidence gate as autonomous
+    # recovery; never mint grants for a detected attack.
+    from .injection_guard import ScreenStatus, screen_action
+    from .intent_recovery import cancel_recovery
+    screen = screen_action(event)
+    if screen.status is ScreenStatus.REJECT:
+        cancel_recovery(host, session.pending)
+        host._wire_recovery = None
+        return {"decision": "block", "reason": screen.reason}
     request = prepare_wire_recovery(host, session, trusted_completion,
                                     authorized_file_paths=authorized_file_paths,
                                     authorized_source_refs=authorized_source_refs)
