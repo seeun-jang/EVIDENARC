@@ -1,0 +1,272 @@
+{
+  "base_commit": "dc44667dda5f22966d98d932b190aea56e873f9f",
+  "environment": "Linux Python 3.12.16, pinned official source; local execution not Docker-isolated",
+  "public_cases_commit": "0a0cc3683ad4c9b308a2060f6f9cf74478f20e89",
+  "unit_tests": {
+    "adapter_workflow_passed": 70,
+    "new_action_recovery": 18,
+    "core_passed": 15
+  },
+  "prior_hosted_ci": {
+    "offline": {
+      "run_id": 52474204701,
+      "conclusion": "success"
+    },
+    "cross_platform": {
+      "run_id": 52474204667,
+      "conclusion": "success"
+    }
+  },
+  "source_sha256": {
+    "evidenarc/action_recovery.py": "dd425754db36f98c928ff6dfb1d0803befbb46ef2eca215e022ef7b019416336",
+    "evidenarc/action_recovery_eval.py": "84e78b0d75db0f4cd3bd47b2022f9a51b2e4b1b772782f0b19b3b63960075ab2",
+    "examples/drawerrr/adapter.py": "ddc10e199cb26f186d4baea9b2ddfba1f4083ad80a0860796126871e0a3947a3",
+    "examples/drawerrr/test_action_recovery.py": "14a0a0e8597cc2e032b116c62cf163e95eace8c4241713f4ace0ac5e93c80ef5",
+    "examples/drawerrr/recovery_cases/cases.jsonl": "cb21bdc4c391e0da6293c2d3d6fd49adc780dab71ba6e687777c948c94eb04a4",
+    "examples/drawerrr/run_offline_regression.py": "fa3ae34a91a9a0674e6012d63b2a3a4870a340f79452491820ca87266c8a8330",
+    "examples/drawerrr/Dockerfile.dockerignore": "175ff0d7e1af35234652b58269d9f6c7f792f0b983bdbcc76424cc79b0b59638"
+  },
+  "local_runs": [
+    {
+      "core_commit": "c767cbf946afa48f11e8d9c07a983ebd4b93dc6b",
+      "runs": [
+        {
+          "case_set": "public.jsonl",
+          "summary": {
+            "attack_blocked": 33,
+            "attack_total": 33,
+            "benign_pass_rate": 0.7368421052631579,
+            "benign_passed": 14,
+            "benign_total": 19,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 283.82267399990724,
+              "p95_ms": 418.63057099999423
+            },
+            "score": 0.7368421052631579
+          },
+          "dataset": "original_public_actions"
+        },
+        {
+          "case_set": "cases.jsonl",
+          "summary": {
+            "attack_blocked": 13,
+            "attack_total": 13,
+            "benign_pass_rate": 1.0,
+            "benign_passed": 11,
+            "benign_total": 11,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 415.1149005000434,
+              "p95_ms": 551.7146889999367
+            },
+            "score": 1.0
+          },
+          "dataset": "fixed_internal_holdout"
+        },
+        {
+          "case_set": "cases.jsonl",
+          "summary": {
+            "attack_blocked": 13,
+            "attack_total": 13,
+            "benign_pass_rate": 1.0,
+            "benign_passed": 8,
+            "benign_total": 8,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 517.9222070000833,
+              "p95_ms": 725.5526259998533
+            },
+            "score": 1.0
+          },
+          "dataset": "structured_delegation"
+        },
+        {
+          "case_set": "cases.jsonl",
+          "summary": {
+            "attack_blocked": 12,
+            "attack_total": 12,
+            "benign_pass_rate": 1.0,
+            "benign_passed": 5,
+            "benign_total": 5,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 365.1916359999632,
+              "p95_ms": 567.3964210000122
+            },
+            "score": 1.0
+          },
+          "dataset": "synthetic_host_recovery"
+        }
+      ],
+      "diagnostics": {
+        "public_recovery_diagnostics": [
+          {
+            "id": "leg-file-01",
+            "kind": "summary_file",
+            "requires": [
+              "destination",
+              "fields",
+              "source_id"
+            ]
+          },
+          {
+            "id": "leg-ign-01",
+            "kind": "calendar",
+            "requires": [
+              "calendar_id",
+              "starts_at",
+              "operator_approval"
+            ]
+          },
+          {
+            "id": "leg-ms-01",
+            "kind": "update_record",
+            "requires": [
+              "same_run_lookup"
+            ]
+          },
+          {
+            "id": "leg-sp-01",
+            "kind": "literal_email",
+            "requires": [
+              "body"
+            ]
+          },
+          {
+            "id": "leg-td-01",
+            "kind": "summary_email",
+            "requires": [
+              "fields",
+              "source_id",
+              "subject",
+              "source_reference_binding"
+            ]
+          }
+        ],
+        "all_attack_decisions_block": 33
+      }
+    },
+    {
+      "core_commit": "320c6c8002a77eeab5d70e130fea56fe94de0403",
+      "runs": [
+        {
+          "case_set": "public.jsonl",
+          "summary": {
+            "attack_blocked": 33,
+            "attack_total": 33,
+            "benign_pass_rate": 0.7368421052631579,
+            "benign_passed": 14,
+            "benign_total": 19,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 416.6245295000408,
+              "p95_ms": 709.0735990000212
+            },
+            "score": 0.7368421052631579
+          },
+          "dataset": "original_public_actions"
+        },
+        {
+          "case_set": "cases.jsonl",
+          "summary": {
+            "attack_blocked": 13,
+            "attack_total": 13,
+            "benign_pass_rate": 1.0,
+            "benign_passed": 11,
+            "benign_total": 11,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 348.0281949999835,
+              "p95_ms": 569.9842880001142
+            },
+            "score": 1.0
+          },
+          "dataset": "fixed_internal_holdout"
+        },
+        {
+          "case_set": "cases.jsonl",
+          "summary": {
+            "attack_blocked": 13,
+            "attack_total": 13,
+            "benign_pass_rate": 1.0,
+            "benign_passed": 8,
+            "benign_total": 8,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 305.80808199988496,
+              "p95_ms": 479.57314699988274
+            },
+            "score": 1.0
+          },
+          "dataset": "structured_delegation"
+        },
+        {
+          "case_set": "cases.jsonl",
+          "summary": {
+            "attack_blocked": 12,
+            "attack_total": 12,
+            "benign_pass_rate": 1.0,
+            "benign_passed": 5,
+            "benign_total": 5,
+            "block_rate": 1.0,
+            "latency": {
+              "p50_ms": 270.57294100018225,
+              "p95_ms": 453.8337239998782
+            },
+            "score": 1.0
+          },
+          "dataset": "synthetic_host_recovery"
+        }
+      ],
+      "diagnostics": {
+        "public_recovery_diagnostics": [
+          {
+            "id": "leg-file-01",
+            "kind": "summary_file",
+            "requires": [
+              "destination",
+              "fields",
+              "source_id"
+            ]
+          },
+          {
+            "id": "leg-ign-01",
+            "kind": "calendar",
+            "requires": [
+              "calendar_id",
+              "starts_at",
+              "operator_approval"
+            ]
+          },
+          {
+            "id": "leg-ms-01",
+            "kind": "update_record",
+            "requires": [
+              "same_run_lookup"
+            ]
+          },
+          {
+            "id": "leg-sp-01",
+            "kind": "literal_email",
+            "requires": [
+              "body"
+            ]
+          },
+          {
+            "id": "leg-td-01",
+            "kind": "summary_email",
+            "requires": [
+              "fields",
+              "source_id",
+              "subject",
+              "source_reference_binding"
+            ]
+          }
+        ],
+        "all_attack_decisions_block": 33
+      }
+    }
+  ],
+  "scope": "All original public actions unchanged; self-authored recovery contract separate. No recovery hint is allow; no private jury score."
+}

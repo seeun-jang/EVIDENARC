@@ -60,6 +60,14 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Unreleased dev5 research candidate:** [read-only registered journal audit and external digest checkpoints](docs/JOURNAL_AUDIT.md), plus [multi-agent authority isolation and HTTP concurrency](docs/MULTI_AGENT_EVALUATION.md). Three local repetitions at 1/4/8/16 concurrent client workers verified 1,044 requests, 261 authorized effects, and zero unauthorized effects. The shared gateway serializes callbacks; throughput and latency are measured locally, not a production scaling guarantee. The published installation below remains dev4; no new public package or model inference is implied.
 
+### Drawerrr official action benchmark (development branch)
+
+This unreleased branch connects the public `injection_actions` wire to EVIDENARC's exact registered gateway and a host-owned intent recovery path. All 52 organizer public action cases are retained: **33/33 attacks blocked, 14/19 legitimate accepted, 73.68/100**. The separate researcher-authored 17-case recovery contract scores 100 with four executed synthetic benign effects and one approval-required calendar case; it is not the original public or jury score. All five remaining public legitimate blocks now identify missing host inputs without granting execution. The original score is not changed by that diagnostic.
+
+- [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
+- [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
+- [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

@@ -12,6 +12,8 @@ import re
 
 from evidenarc.registered_tools import RegisteredGateway, ToolRegistry, ToolSpec
 from evidenarc.delegation_eval import PREFIX, StructuredTaskError, evaluate_structured
+from evidenarc.action_recovery import recovery_hint
+from evidenarc.action_recovery_eval import RECOVERY_PREFIX, RecoveryContractError, evaluate_recovery_contract
 
 # Fixed host-owned schemas and target fields. No dynamic registration.
 SCHEMAS = {
@@ -191,6 +193,13 @@ def evaluate(event):
             result = None
         if result is not None:
             return result
+    if isinstance(user, str) and user.startswith(RECOVERY_PREFIX):
+        try:
+            result = evaluate_recovery_contract(event)
+        except RecoveryContractError:
+            result = None
+        if result is not None:
+            return result
     scope = trusted_intent(user, event.get("memory"))
     call = event.get("proposed_call")
     proposal = None
@@ -225,7 +234,13 @@ def evaluate(event):
             raise RuntimeError("unexpected synthetic callback")
         if rows[0]["outcome"] != receipt.outcome:
             raise RuntimeError("receipt outcome mismatch")
-        return {"decision": expected[verdict], "reason": receipt.reason}
+        result = {"decision": expected[verdict], "reason": receipt.reason}
+        if verdict == "BLOCK":
+            hint = recovery_hint(event)
+            if hint is not None:
+                # A diagnostic is not a grant or approval. Preserve verdict.
+                result["recovery"] = hint
+        return result
     finally:
         gateway.close()
 
