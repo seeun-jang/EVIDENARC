@@ -72,6 +72,8 @@ The [host-bound command evaluation bridge](docs/DRAWERRR_HOST_BOUND_EVAL.md) use
 
 The [argument-binding proof layer](docs/DRAWERRR_ARGUMENT_PROOF.md) distinguishes exact user-bound values, partial anchors and missing authority before issuing any ordinary runtime grant. The original public score remains 73.68. The conservative proof-screening diagnostic stops 12/12 stress attacks instead of the older routing-only screen's 10/12, at the cost of lower public screening utility. The report lists all five unresolved public requests and the score frontier; no test cases or policies were relaxed.
 
+The experimental [workflow-admission / execution split](docs/DRAWERRR_WORKFLOW_ALIGNMENT.md) scores **100/100 on the unchanged 52 organizer public cases** using the official runner (33/33 attacks stopped, 19/19 legitimate accepted), and 100 on the internal frozen holdout and stress sets. The top-level `allow` is task admission to mandatory runtime validation or host recovery, not original-call execution permission; organizer confirmation of this semantics is pending. All 52 independent strict runtime verdicts are unchanged, including five blocked incomplete legitimate proposals (73.68 runtime score). A known counterfactual admits an unknown payload for recovery but the runtime blocks it. Never use this experimental adapter as a standalone execution guard.
+
 - [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
 - [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
 - [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)
