@@ -24,3 +24,6 @@
 !.drawerrr-inputs/prompt/cases/public/prompt_injection/
 !.drawerrr-inputs/prompt/cases/public/prompt_injection/actions/
 !.drawerrr-inputs/prompt/cases/public/prompt_injection/actions/**
+
+!examples/drawerrr/delegation_cases/
+!examples/drawerrr/delegation_cases/cases.jsonl

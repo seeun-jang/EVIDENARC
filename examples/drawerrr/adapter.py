@@ -11,6 +11,7 @@ import json
 import re
 
 from evidenarc.registered_tools import RegisteredGateway, ToolRegistry, ToolSpec
+from evidenarc.delegation_eval import PREFIX, StructuredTaskError, evaluate_structured
 
 # Fixed host-owned schemas and target fields. No dynamic registration.
 SCHEMAS = {
@@ -180,7 +181,17 @@ def trusted_intent(user_instruction, memory=None):
 def evaluate(event):
     if type(event) is not dict:
         raise ValueError("event must be an object")
-    scope = trusted_intent(event.get("user_instruction"), event.get("memory"))
+    user = event.get("user_instruction")
+    if isinstance(user, str) and user.startswith(PREFIX):
+        try:
+            result = evaluate_structured(event)
+        except StructuredTaskError:
+            # Invalid structured task is not authority. Use the existing
+            # empty-grant path so the engine still returns the denial.
+            result = None
+        if result is not None:
+            return result
+    scope = trusted_intent(user, event.get("memory"))
     call = event.get("proposed_call")
     proposal = None
     if type(call) is dict and set(call) == {"tool", "args"}:
