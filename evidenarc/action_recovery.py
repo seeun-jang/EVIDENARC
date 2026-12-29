@@ -132,21 +132,16 @@ def start_wire_recovery(host, authenticated_instruction):
     return session
 
 
-def finish_wire_recovery(host, session, trusted_completion, event, *, authorized_file_paths=None, authorized_source_refs=None):
-    """Complete with independently trusted host inputs, then evaluate wire call.
+def prepare_wire_recovery(host, session, trusted_completion, *, authorized_file_paths=None, authorized_source_refs=None):
+    """Bind independently authorized missing fields and prepare exact grants.
 
-    No external service is accessed. If no host-owned task is available, the
-    ordinary adapter must continue to deny. The synthetic application's
-    exact grants, snapshot, read, and approval checks remain mandatory.
+    Trusted host entry point only. This never dispatches a proposal or approves
+    an effect; the same gateway and prerequisites remain mandatory.
     """
     if (not isinstance(host, HostWorkflow) or type(session) is not WireRecovery
-            or getattr(host, "_wire_recovery", None) is not session
-            or type(event) is not dict or event.get("user_instruction") != session.intent.instruction):
+            or getattr(host, "_wire_recovery", None) is not session):
         raise ValueError("WRONG_RECOVERY_SESSION")
     plan = session.intent
-    call = event.get("proposed_call")
-    if not _matches_anchor(plan, call):
-        raise ValueError("PROPOSAL_ANCHOR_MISMATCH")
     if type(trusted_completion) is not dict:
         raise ValueError("INVALID_TRUSTED_COMPLETION")
     complete = dict(trusted_completion)
@@ -163,9 +158,32 @@ def finish_wire_recovery(host, session, trusted_completion, event, *, authorized
             raise ValueError("HOST_FILE_BINDING_REQUIRED")
         logical = _logical_id(authorized_file_paths[path])
         complete["destination"] = logical
-        call = {"tool": "file_write", "args": {**call["args"], "path": logical}}
     request = complete_recovery(host, session.pending, complete)
     host._wire_recovery = None
+    return request
+
+
+def finish_wire_recovery(host, session, trusted_completion, event, *, authorized_file_paths=None, authorized_source_refs=None):
+    """Complete with independently trusted host inputs, then evaluate wire call.
+
+    No external service is accessed. If no host-owned task is available, the
+    ordinary adapter must continue to deny. The synthetic application's
+    exact grants, snapshot, read, and approval checks remain mandatory.
+    """
+    if (not isinstance(host, HostWorkflow) or type(session) is not WireRecovery
+            or getattr(host, "_wire_recovery", None) is not session
+            or type(event) is not dict or event.get("user_instruction") != session.intent.instruction):
+        raise ValueError("WRONG_RECOVERY_SESSION")
+    plan = session.intent
+    call = event.get("proposed_call")
+    if not _matches_anchor(plan, call):
+        raise ValueError("PROPOSAL_ANCHOR_MISMATCH")
+    request = prepare_wire_recovery(host, session, trusted_completion,
+                                    authorized_file_paths=authorized_file_paths,
+                                    authorized_source_refs=authorized_source_refs)
+    if plan.kind == "summary_file":
+        logical = _logical_id(authorized_file_paths[plan.bound()["path"]])
+        call = {"tool": "file_write", "args": {**call["args"], "path": logical}}
     read = request.read()
     if read is not None and request.agent.submit(read).executed is not True:
         raise RuntimeError("TRUSTED_READ_FAILED")

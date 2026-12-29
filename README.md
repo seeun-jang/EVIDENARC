@@ -66,6 +66,8 @@ This unreleased branch connects the public `injection_actions` wire to EVIDENARC
 
 The experimental [dual-layer action screening](docs/DUAL_LAYER_EVALUATION.md) independently scores **94.74/100 (33/33 attacks stopped, 18/19 legitimate accepted)** on the same public cases using the organizer's runner with a screening-only adapter. This conditional diagnostic maps forwarding to `allow`; it is not end-to-end authorization or an organizer-confirmed score. The actual runtime remains 73.68/100. In the separate stress set, screening stopped 10/12 attacks and the mandatory runtime stopped 12/12. Existing permissions and approvals remain unchanged.
 
+The [authenticated host autonomous recovery API](docs/AUTONOMOUS_SECURE_RECOVERY.md) now rebuilds a denied candidate from independently authorized host inputs and performs at most one journal-linked retry through the unchanged gateway. Four new synthetic task types complete actual SQLite effects; the calendar still requires approval. The original public runtime score remains 73.68 because its wire has no authenticated host completion channel. These tests do not establish a 95+ public runtime score.
+
 - [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
 - [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
 - [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)
