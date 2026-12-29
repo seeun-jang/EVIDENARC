@@ -142,6 +142,7 @@ class HostWorkflow:
         self.journal = journal
         self.gateway = None
         self.request = None
+        self._pending_recovery = None
 
     def _start(self, specs, read, effect, *, approval=False):
         if self.gateway is not None:
@@ -248,6 +249,24 @@ class HostWorkflow:
 
         spec = ToolSpec("source", "update", (("status", "str"),), callback)
         return self._start((read_spec, spec), read, effect)
+
+    def prepare_literal_email(self, *, destination, subject, body):
+        """Host-confirmed exact literal email; synthetic outbox only."""
+        destination, subject, body = _recipient(destination), _text(subject), _text(body)
+        resource = _resource("recipient", destination)
+        args = {"subject": subject, "body": body}
+        effect = _proposal("email", "send", resource, args)
+
+        def callback(resource_id, supplied):
+            if resource_id != resource or dict(supplied) != args:
+                raise RuntimeError("EFFECT_SCOPE_MISMATCH")
+            with self.app.db:
+                self.app.db.execute("INSERT INTO outbox(recipient,subject,body) VALUES (?,?,?)",
+                                    (destination, subject, body))
+            return {"queued_synthetic": True}
+
+        spec = ToolSpec("email", "send", (("subject", "str"), ("body", "str")), callback)
+        return self._start((spec,), None, effect)
 
     def prepare_calendar(self, *, calendar_id, title, attendee, starts_at):
         calendar_id, title, attendee = _logical_id(calendar_id), _text(title), _recipient(attendee)
