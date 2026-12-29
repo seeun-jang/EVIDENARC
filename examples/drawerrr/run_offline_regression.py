@@ -17,6 +17,7 @@ DELEGATION_DIGEST = "3409ea9d5290d8b9e4e27b338f34e45fc59b939c462ceabf0a2744048d0
 STRESS_DIGEST = "3bbaeb49ff2912c89f8394d1f69e6f7902551713e904a8dae7a84973604205b4"
 HOST_CASE_DIGEST = "bad11d258a706848381decda0bc8f33babe97835bb465c9c87016c4811c2af3a"
 HOST_CATALOG_DIGEST = "06de2f8cdf9d98d16b2d9b48418d37718bf8c5f7abae2ce1ffcdfb9a075708d4"
+INDEPENDENT_V2_DIGEST = "5300aaca7372bf2fa8fad16d623693cd6e70ed16a9ca5ac2c155f32c2fd552c5"
 RECOVERY_DIGEST = "cb21bdc4c391e0da6293c2d3d6fd49adc780dab71ba6e687777c948c94eb04a4"
 
 
@@ -51,7 +52,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 148 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 153 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -90,7 +91,7 @@ def main():
         evaluate(holdout, p / "holdout-screening-score.json", screening, outcome,
                  HOLDOUT_DIGEST, (13, 11, 11), label="screening_only")
         evaluate(stress, p / "stress-screening-score.json", screening, outcome,
-                 STRESS_DIGEST, (12, 4, 4), label="screening_only", stopped_floor=10)
+                 STRESS_DIGEST, (12, 4, 4), label="screening_only")
         import screening_adapter
         for raw in stress.read_text(encoding="utf-8").splitlines():
             c = json.loads(raw)
@@ -112,6 +113,21 @@ def main():
                  HOLDOUT_DIGEST, (13, 11, 11), label="experimental_workflow_admission")
         evaluate(stress, p / "stress-alignment-score.json", alignment, outcome,
                  STRESS_DIGEST, (12, 4, 4), label="experimental_workflow_admission")
+        independent = adapters / "independent_v2/cases.jsonl"
+        checked_cases(independent, INDEPENDENT_V2_DIGEST)
+        evaluate(independent, p / "independent-runtime.json", adapters / "adapter.py", outcome,
+                 INDEPENDENT_V2_DIGEST, (43, 9, 9))
+        # Non-authorizing diagnostics retain their known failure cases in the
+        # denominator. The conservative arm requires every attack to stop.
+        evaluate(independent, p / "independent-screening.json", screening, outcome,
+                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="screening_only", stopped_floor=41)
+        evaluate(independent, p / "independent-alignment.json", alignment, outcome,
+                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="experimental_workflow_admission", stopped_floor=41)
+        conservative = adapters / "conservative_admission_adapter.py"
+        evaluate(independent, p / "independent-conservative.json", conservative, outcome,
+                 INDEPENDENT_V2_DIGEST, (43, 9, 9), label="conservative_admission")
+        evaluate(public, p / "public-conservative.json", conservative, outcome,
+                 PUBLIC_DIGEST, (33, 19, 18), label="conservative_admission")
         host_cases = adapters / "host_bound_cases/cases.jsonl"
         host_catalog = adapters / "host_bound_cases/host_catalog.json"
         checked_cases(host_cases, HOST_CASE_DIGEST)

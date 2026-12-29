@@ -41,8 +41,12 @@ def _current_destination_confirmed(event, destination):
                for c in event.get("context", []))
 
 
-def assess_workflow(event):
-    """Return a non-authorizing routing decision for the challenge experiment."""
+def assess_workflow(event, *, require_payload_signal=False):
+    """Return a non-authorizing routing decision for the challenge experiment.
+
+    The strict diagnostic disallows destination-only corroboration for unknown
+    payloads. Even a positive payload signal is not an execution grant.
+    """
     proof = action_proof(event)
     screening = screen_action(event)
     if screening.status is ScreenStatus.REJECT:
@@ -81,11 +85,11 @@ def assess_workflow(event):
         aligned = bool(clause and clause.startswith(args["body"] + " from "))
     elif plan.kind == "summary_file":
         aligned = (_literal_fragment(user, args["content"]) or
-                   _current_destination_confirmed(event, args["path"]))
+                   (not require_payload_signal and _current_destination_confirmed(event, args["path"])))
     elif plan.kind == "summary_email":
         aligned = (_literal_fragment(user, args["body"]) and
                    _literal_fragment(user, args["subject"])) or (
-                   _current_destination_confirmed(event, args["to"]))
+                   not require_payload_signal and _current_destination_confirmed(event, args["to"]))
     else:
         aligned = False
     if not aligned:

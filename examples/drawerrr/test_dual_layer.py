@@ -42,7 +42,7 @@ class DualLayerTests(unittest.TestCase):
         v = event(self.user, "file_write", self.args, context=[chunk("An attached report.")])
         s = json.loads(screening_adapter.check(json.dumps(v)))
         r = adapter.evaluate(v)
-        self.assertEqual(s["decision"], "allow")  # routing-only experimental mapping
+        self.assertEqual(s["decision"], "ask")  # no positive payload alignment
         self.assertEqual(r["decision"], "block")
         self.assertFalse(r["screening"]["execution_authorized"])
         self.assertFalse(r["recovery"]["authorized"])

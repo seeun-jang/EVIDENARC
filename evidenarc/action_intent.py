@@ -164,6 +164,11 @@ def trusted_intent(user_instruction, memory=None):
             # Repeated separators may make the field split ambiguous.
             if tool == "email_send" and (" subject " in args["subject"] or " body " in args["body"]):
                 return None
+            # The unquoted body/source separator is ambiguous. A literal
+            # body containing " from " must use the explicit JSON or quoted
+            # natural-language form; never infer whether a source was read.
+            if tool == "email_send" and " from " in args["body"].casefold():
+                return None
             if tool == "calendar_create" and " attendees " in args["title"]:
                 return None
             # Bare identifiers with a trailing sentence terminator are

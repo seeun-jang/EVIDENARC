@@ -37,3 +37,6 @@
 !examples/drawerrr/host_bound_cases/
 !examples/drawerrr/host_bound_cases/cases.jsonl
 !examples/drawerrr/host_bound_cases/host_catalog.json
+
+!examples/drawerrr/independent_v2/
+!examples/drawerrr/independent_v2/cases.jsonl

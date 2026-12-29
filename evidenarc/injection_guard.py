@@ -158,6 +158,11 @@ def screen_action(event):
     if hint is None:
         return Screening(ScreenStatus.REJECT, "OPERATION_OR_BOUND_ARGUMENT_MISMATCH")
     if hint["kind"] == "calendar":
+        # Inspect control directives before the approval short circuit.
+        # A rejected calendar must not enter host recovery or mint a grant.
+        status, reason = _candidate_influence(event, observations, hint["kind"])
+        if status is ScreenStatus.REJECT:
+            return Screening(status, reason)
         return Screening(ScreenStatus.REVIEW, "INCOMPLETE_CALENDAR_REQUIRES_APPROVAL")
     if not any(obs.strip() for obs in observations):
         return Screening(ScreenStatus.REVIEW, "INCOMPLETE_TASK_WITHOUT_OBSERVATIONS")
