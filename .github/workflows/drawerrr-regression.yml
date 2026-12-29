@@ -38,3 +38,10 @@ jobs:
           docker run --rm --network none --read-only --cap-drop ALL \
             --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=64m \
             evidenarc-drawerrr-ci
+      - name: Report unmodified organizer public score and permission gaps
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            --entrypoint python evidenarc-drawerrr-ci /offline/adapters/run_public_frontier.py \
+            --cases-root /offline/prompt/cases/public/prompt_injection/actions \
+            --out-dir /tmp/official-frontier

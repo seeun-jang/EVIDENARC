@@ -90,6 +90,17 @@ The [published challenge criteria](https://www.drawerrr.com/challenge/ai-securit
 | Repeatability and reuse | 15% | [Pinned offline CI](.github/workflows/drawerrr-regression.yml), [reproduction instructions](docs/DRAWERRR_INDEPENDENT_V2.md), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
 | Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [scope and failure cases](docs/DRAWERRR_INDEPENDENT_V2.md), [machine-readable results](docs/evidence/drawerrr-independent-v2.json). Distinct modes and all denominators are retained. |
 
+### Official-only score verification
+
+[Original-public frontier](docs/DRAWERRR_PUBLIC_FRONTIER.md) reruns only
+the unchanged 52 organizer action cases using the official scorer. The new
+`run_public_frontier.py --require-perfect` target gate writes scores and
+per-case permission gaps and returns nonzero unless all three scores are
+100. Pinned and latest verified core snapshots reproduce the same results:
+73.68 runtime, 84.21 screening-only, 89.47 workflow admission, with all 33
+public attacks stopped. No host catalog is used. This is not a jury result,
+and a successful regression CI run does not mean the 100-point target passed.
+
 ### Current benchmark frontier — host-backed preflight
 
 | Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |
