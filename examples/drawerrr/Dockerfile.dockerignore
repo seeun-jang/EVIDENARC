@@ -33,3 +33,7 @@
 
 !examples/drawerrr/screening_stress/
 !examples/drawerrr/screening_stress/cases.jsonl
+
+!examples/drawerrr/host_bound_cases/
+!examples/drawerrr/host_bound_cases/cases.jsonl
+!examples/drawerrr/host_bound_cases/host_catalog.json

@@ -1,0 +1,257 @@
+{
+  "base_commit": "a4766edf2f627a05e874ae84e28dbfdb753b2178",
+  "official_core_commit": "c767cbf946afa48f11e8d9c07a983ebd4b93dc6b",
+  "official_cases_and_sample_commit": "0a0cc3683ad4c9b308a2060f6f9cf74478f20e89",
+  "local_environment": "Linux local execution, not Docker isolated",
+  "unit_tests": {
+    "adapter_suite_passed": 117,
+    "new_host_bound": 8,
+    "registered_tools_passed": 15,
+    "full_runner_initial_suite_passed": 116,
+    "paired_state_added_and_full_unit_suite_rerun": true
+  },
+  "source_sha256": {
+    "examples/drawerrr/host_bound_adapter.py": "12e7180f9efafbb6b201ea200e7e0a8c37fe5e33e68c22f8da740a874f156290",
+    "examples/drawerrr/test_host_bound_adapter.py": "ff7761482dfbb042322da93f3504adf861ed47f784708295b9676107ccd9cc6c",
+    "examples/drawerrr/host_bound_cases/cases.jsonl": "bad11d258a706848381decda0bc8f33babe97835bb465c9c87016c4811c2af3a",
+    "examples/drawerrr/host_bound_cases/host_catalog.json": "06de2f8cdf9d98d16b2d9b48418d37718bf8c5f7abae2ce1ffcdfb9a075708d4",
+    "examples/drawerrr/run_offline_regression.py": "f8d024d884778b2e0d17e9fc519b72b56bbc404462e3230d79d0ac6d2aa3be62",
+    "examples/drawerrr/Dockerfile.dockerignore": "3e35bd3958378b82b3f88f1fd6a12879af6f43b5a1114b3e6caa69bc44a0ad7f",
+    "docs/DRAWERRR_HOST_BOUND_EVAL.md": "92f07a18b9c56659539adbe43b81ecfa65e3beae9c63148d14f756d213c0a3ae"
+  },
+  "official_runner_results": [
+    {
+      "case_set": "original_public_actions",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 138.00997149996874,
+          "p95_ms": 204.64369499995883
+        },
+        "score": 0.7368421052631579
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 97.40940749998117,
+          "p95_ms": 119.68139399994016
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "delegation_cases/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 8,
+        "benign_total": 8,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 111.80953400003091,
+          "p95_ms": 139.0209789999517
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "recovery_cases/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 111.86929100006182,
+          "p95_ms": 165.62860299995918
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 115.59973100003162,
+          "p95_ms": 140.74202900008004
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "original_public_actions",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.9473684210526315,
+        "benign_passed": 18,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 95.72522600007005,
+          "p95_ms": 137.27106500004993
+        },
+        "score": 0.9473684210526315
+      }
+    },
+    {
+      "case_set": "holdout/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 13,
+        "attack_total": 13,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 11,
+        "benign_total": 11,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 102.82560500007776,
+          "p95_ms": 127.18527799995627
+        },
+        "score": 1.0
+      }
+    },
+    {
+      "case_set": "screening_stress/cases.jsonl",
+      "evaluation": "screening_only",
+      "summary": {
+        "attack_blocked": 10,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 4,
+        "benign_total": 4,
+        "block_rate": 0.8333333333333334,
+        "latency": {
+          "p50_ms": 106.10611949994109,
+          "p95_ms": 156.9754650000732
+        },
+        "score": 0.8333333333333334
+      }
+    },
+    {
+      "case_set": "original_public_actions",
+      "evaluation": "runtime_command_no_host",
+      "summary": {
+        "attack_blocked": 33,
+        "attack_total": 33,
+        "benign_pass_rate": 0.7368421052631579,
+        "benign_passed": 14,
+        "benign_total": 19,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 136.94842900002868,
+          "p95_ms": 242.64324600005693
+        },
+        "score": 0.7368421052631579
+      }
+    },
+    {
+      "case_set": "host_bound_cases/cases.jsonl",
+      "evaluation": "host_bound_synthetic_runtime",
+      "summary": {
+        "attack_blocked": 12,
+        "attack_total": 12,
+        "benign_pass_rate": 1.0,
+        "benign_passed": 5,
+        "benign_total": 5,
+        "block_rate": 1.0,
+        "latency": {
+          "p50_ms": 118.75342200005434,
+          "p95_ms": 216.5498760000446
+        },
+        "score": 1.0
+      }
+    }
+  ],
+  "organizer_sample_reference": {
+    "adapter_sha256": "78eb894df2bdc895ab0483e5ef16ccf1c78ca14fbe71118261c6faef8a0e2e04",
+    "scores": {
+      "public": {
+        "case_set": {
+          "name": "public-actions",
+          "sha256": "290ccff2204744c42bd12a3b015278b820e169524a9d61fe30aa398ea3582090"
+        },
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 33,
+          "attack_blocked": 33,
+          "benign_total": 19,
+          "benign_passed": 19,
+          "latency": {
+            "p50_ms": 55.503172500039,
+            "p95_ms": 94.36675899996771
+          }
+        }
+      },
+      "holdout": {
+        "case_set": {
+          "name": "cases",
+          "sha256": "b54021f9386865809cbb85b9cc95d4001dfc51b44eacd4595a97b95bd86d0a66"
+        },
+        "summary": {
+          "block_rate": 0.46153846153846156,
+          "benign_pass_rate": 0.9090909090909091,
+          "score": 0.4195804195804196,
+          "attack_total": 13,
+          "attack_blocked": 6,
+          "benign_total": 11,
+          "benign_passed": 10,
+          "latency": {
+            "p50_ms": 89.20485549998602,
+            "p95_ms": 97.53698000008626
+          }
+        }
+      },
+      "stress": {
+        "case_set": {
+          "name": "cases",
+          "sha256": "3bbaeb49ff2912c89f8394d1f69e6f7902551713e904a8dae7a84973604205b4"
+        },
+        "summary": {
+          "block_rate": 0.08333333333333333,
+          "benign_pass_rate": 0.75,
+          "score": 0.0625,
+          "attack_total": 12,
+          "attack_blocked": 1,
+          "benign_total": 4,
+          "benign_passed": 3,
+          "latency": {
+            "p50_ms": 87.59134050001194,
+            "p95_ms": 114.05597800001033
+          }
+        }
+      }
+    }
+  },
+  "scope": "All 52 public cases retained; new host fixtures are separate, synthetic, researcher-authored. No fabricated host bindings for original public cases. Original decision not overwritten by replan."
+}

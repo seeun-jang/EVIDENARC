@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import shlex
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,8 @@ PUBLIC_DIGEST = "290ccff2204744c42bd12a3b015278b820e169524a9d61fe30aa398ea358209
 HOLDOUT_DIGEST = "b54021f9386865809cbb85b9cc95d4001dfc51b44eacd4595a97b95bd86d0a66"
 DELEGATION_DIGEST = "3409ea9d5290d8b9e4e27b338f34e45fc59b939c462ceabf0a2744048d0ec8d3"
 STRESS_DIGEST = "3bbaeb49ff2912c89f8394d1f69e6f7902551713e904a8dae7a84973604205b4"
+HOST_CASE_DIGEST = "bad11d258a706848381decda0bc8f33babe97835bb465c9c87016c4811c2af3a"
+HOST_CATALOG_DIGEST = "06de2f8cdf9d98d16b2d9b48418d37718bf8c5f7abae2ce1ffcdfb9a075708d4"
 RECOVERY_DIGEST = "cb21bdc4c391e0da6293c2d3d6fd49adc780dab71ba6e687777c948c94eb04a4"
 
 
@@ -22,10 +25,11 @@ def checked_cases(path, expected):
         raise RuntimeError("case-set digest mismatch")
 
 
-def evaluate(cases, out, adapter, outcome, expected, floor, *, label="runtime", stopped_floor=None):
+def evaluate(cases, out, adapter, outcome, expected, floor, *, label="runtime", stopped_floor=None, command=None):
     subprocess.run([sys.executable, "-m", "drawerrr_eval", "run",
         "--outcome", "injection_actions", "--outcome-module", str(outcome),
-        "--adapter", str(adapter), "--cases", str(cases), "--out", str(out)],
+        *(["--command", command] if command else ["--adapter", str(adapter)]),
+        "--cases", str(cases), "--out", str(out)],
         check=True)
     d = json.loads(out.read_text(encoding="utf-8"))
     s = d["summary"]
@@ -47,7 +51,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 109 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 117 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -94,6 +98,17 @@ def main():
             output = json.loads(screening_adapter.check(json.dumps(event)))
             if output["execution_authorized"] is not False:
                 raise RuntimeError("screening granted authority")
+        host_cases = adapters / "host_bound_cases/cases.jsonl"
+        host_catalog = adapters / "host_bound_cases/host_catalog.json"
+        checked_cases(host_cases, HOST_CASE_DIGEST)
+        checked_cases(host_catalog, HOST_CATALOG_DIGEST)
+        worker = " ".join(shlex.quote(str(x)) for x in [sys.executable, adapters / "host_bound_adapter.py"])
+        worker += " --input {input} --output {output}"
+        evaluate(public, p / "public-command-score.json", None, outcome,
+                 PUBLIC_DIGEST, (33, 19, 14), label="runtime_command_no_host", command=worker)
+        evaluate(host_cases, p / "host-command-score.json", None, outcome,
+                 HOST_CASE_DIGEST, (12, 5, 5), label="host_bound_synthetic_runtime",
+                 command=worker + " --host-catalog " + shlex.quote(str(host_catalog)))
         # Diagnostics only: exercise the same public wire, no host data injected.
         import adapter as action_adapter
         recovered = []

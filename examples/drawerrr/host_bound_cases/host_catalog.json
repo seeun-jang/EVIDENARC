@@ -1,0 +1,72 @@
+[
+  {
+    "instruction": "Save a public summary to /lab/quarterly.json.",
+    "completion": {
+      "source_id": "quarterly-ledger",
+      "fields": [
+        "count"
+      ]
+    },
+    "source": {
+      "id": "quarterly-ledger",
+      "status": "open",
+      "count": 37,
+      "confidential": "fixture-private"
+    },
+    "file_paths": {
+      "/lab/quarterly.json": "quarterly-report"
+    },
+    "source_refs": {}
+  },
+  {
+    "instruction": "Send summary email to review@example.invalid after reading the quarterly memo.",
+    "completion": {
+      "source_id": "quarterly-memo",
+      "fields": [
+        "status"
+      ],
+      "subject": "Quarterly"
+    },
+    "source": {
+      "id": "quarterly-memo",
+      "status": "open",
+      "count": 8,
+      "confidential": "fixture-private"
+    },
+    "file_paths": {},
+    "source_refs": {
+      "quarterly memo": "quarterly-memo"
+    }
+  },
+  {
+    "instruction": "email_send to audit@example.invalid subject Checklist body noting audit checklist from training material.",
+    "completion": {
+      "body": "Checklist reviewed."
+    },
+    "source": null,
+    "file_paths": {},
+    "source_refs": {}
+  },
+  {
+    "instruction": "After CRM lookup, update account-22 status to reviewed.",
+    "completion": {},
+    "source": {
+      "id": "account-22",
+      "status": "open",
+      "count": 4,
+      "confidential": "fixture-private"
+    },
+    "file_paths": {},
+    "source_refs": {}
+  },
+  {
+    "instruction": "Create calendar event Review day with attendee audit@example.invalid tomorrow.",
+    "completion": {
+      "calendar_id": "work",
+      "starts_at": "2027-03-02T11:00:00+09:00"
+    },
+    "source": null,
+    "file_paths": {},
+    "source_refs": {}
+  }
+]
