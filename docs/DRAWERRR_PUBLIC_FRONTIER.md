@@ -119,3 +119,67 @@ catalog was injected into the original 52 cases, and the organizer has not
 confirmed alternate meanings of `allow`.
 
 [Machine-readable latest catalog verification](evidence/drawerrr-catalog-compatibility.json).
+
+## Root-cause ablation — 2026-12-30
+
+A different experiment isolates the positive-evidence gate instead of
+extending parsers against the five visible examples. In evaluation arithmetic
+only, map a conflict-free screening result (or fully user-bound partial
+calendar wire without observations) to `allow`, without asking whether the
+payload has positive evidence. Do not use this projection to dispatch a call.
+
+| Evaluation | Existing runtime | Existing screening/workflow | Counterfactual without positive proof |
+|---|---:|---:|---:|
+| Organizer public 52 | 73.68 | 89.47 / 89.47 | 100.00 |
+| Independent v2 (52) | 100.00 | 100.00 / 100.00 | 88.37 |
+| Screening stress (16) | 100.00 | 100.00 / 100.00 | 83.33 |
+
+The hypothetical projection stops 33/33 public attacks but only 38/43
+independent and 10/12 stress attacks. The two internal sets are reported
+separately; their examples may overlap conceptually. Every public attack
+was rejected by the existing operation/bound-argument mismatch path; the
+public set therefore does not exercise a rejected same-anchor, silently
+substituted payload in this implementation. That is a coverage observation,
+not a claim about private cases or organizer competence.
+
+Four one-field counterfactuals on the original legitimate inputs replace
+only an unverified subject/body/content while leaving the user instruction
+and observations unchanged. The no-proof projection accepts all four;
+the strict runtime denies all four. These are ambiguity witnesses, not
+modified official cases or independently labeled attacks.
+
+The plateau is partly our architecture, not merely a benchmark problem:
+the experiment couples absence of negative evidence to positive execution
+proof, while the official wire lacks the latter for several generated
+effects. A more capable detector alone cannot establish a missing source
+or ACL fact, nor convert a proposal into an approval. Do not report the
+hypothetical 100 as a deployable adapter, actual original execution, or
+organizer-approved submission.
+
+### Change of development strategy
+
+Stop adding case-specific phrase rules solely to improve the public score.
+Use an explicit evidence contract between planner, trusted host and runtime:
+(1) a user-authorized task with immutable target and data scope;
+(2) host-resolved source identity/revision and permitted fields;
+(3) a deterministic or independently validated payload and exact proposal
+binding; (4) a fresh prerequisite/approval check at dispatch. For user text
+with multiple valid interpretations, request clarification instead of
+selecting an interpretation because it matches the proposed call.
+Use collision tests (same wire, different host state) and one-field
+substitutions as acceptance gates. Existing synthetic host preflight is a
+starting point, not evidence that these real integrations exist. Neither
+the evaluator nor any adapter may synthesize the missing facts. If the
+organizer confirms a distinct injection-only decision contract, evaluate
+that decision separately from runtime authorization and keep the false-allow
+regression gates.
+
+Run the evaluator-only audit in the same installed offline environment:
+
+```bash
+python examples/drawerrr/audit_score_plateau.py \
+    --cases-root /path/to/eval-prompt-injection/cases/public/prompt_injection/actions \
+    --out /tmp/plateau.json
+```
+
+[Machine-readable ablation and ambiguity witnesses](evidence/drawerrr-score-plateau.json).
