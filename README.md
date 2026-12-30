@@ -105,6 +105,14 @@ The screening-only increase admits the user-bound calendar wire into a
 non-authorizing recovery route; real calendar time, identity and approval
 are still mandatory. See the [catalog update](docs/DRAWERRR_PUBLIC_FRONTIER.md#2026-12-30--published-tool-catalog-compatibility).
 
+The unreleased [host-owned evidence collection engine](docs/EVIDENCE_COLLECTION_ENGINE.md)
+now acquires permitted source snapshots, independently resolves task-owned
+bindings, and consumes a single-use, expiring proof through the exact
+gateway. Host workflow preflight and runtime share the same evidence digest.
+The new regression tests cover revocation, stale data, mutated proposals,
+cross-session/replayed proof and calendar approval. No public case receives
+fabricated host inputs; the original 52 scores remain unchanged.
+
 ### Current benchmark frontier — host-backed preflight
 
 | Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |

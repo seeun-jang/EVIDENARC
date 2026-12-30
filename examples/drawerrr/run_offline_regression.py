@@ -52,7 +52,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 160 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 181 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)

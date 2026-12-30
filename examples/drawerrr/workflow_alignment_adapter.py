@@ -29,8 +29,8 @@ def evaluate(event, *, trusted_host_catalog=None):
     host_preview = None
     if trusted_host_catalog is not None and alignment["route"] in {"recovery_only", "review"}:
         import host_bound_adapter
-        host_preview = host_bound_adapter.evaluate(event, trusted_host_catalog, preflight=True)
-        runtime = host_bound_adapter.evaluate(event, trusted_host_catalog)
+        runtime = host_bound_adapter.evaluate(event, trusted_host_catalog, workflow=True)
+        host_preview = runtime.get("host_preflight")
     else:
         runtime = adapter.evaluate(event)
     host_bound = runtime.get("host_binding_used") is True
@@ -42,6 +42,8 @@ def evaluate(event, *, trusted_host_catalog=None):
     # actual original verdict. A successful replacement is not a proof of it.
     if host_bound and host_preview is not None:
         decision = runtime["decision"]
+        if runtime.get("evidence_digest") != host_preview.get("evidence_digest"):
+            raise RuntimeError("HOST_PREVIEW_EVIDENCE_MISMATCH")
         if decision == "allow" and host_preview["decision"] != "allow":
             raise RuntimeError("HOST_PREVIEW_RUNTIME_DISAGREEMENT")
         alignment = {**alignment, "decision": decision, "reason": runtime["reason"],
@@ -54,7 +56,8 @@ def evaluate(event, *, trusted_host_catalog=None):
             "runtime_argument_proof": runtime.get("argument_proof", action_proof(event)),
             "host_binding_used": host_bound, "host_preflight": host_preview,
             "replacement": runtime.get("replacement"),
-            "host_effect_reconciled": runtime.get("reconciled_synthetic_effect", False)}
+            "host_effect_reconciled": runtime.get("reconciled_synthetic_effect", False),
+            "evidence_digest": runtime.get("evidence_digest")}
 
 
 def check(wire):

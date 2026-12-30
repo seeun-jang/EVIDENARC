@@ -13,8 +13,7 @@ import adapter
 from evidenarc.action_intent import _unique
 from evidenarc.action_recovery import plan_recovery, _matches_anchor
 from evidenarc.action_recovery_eval import RECOVERY_PREFIX, parse_contract
-from evidenarc.autonomous_recovery import recover_authenticated
-from evidenarc.host_preflight import preview_authenticated
+from evidenarc.evidence_collection import EvidenceDirectory, EvidenceCollector, EvidenceRejected
 from evidenarc.delegation_lab import SyntheticApplication, HostWorkflow
 
 MAX_BYTES = 1_000_000
@@ -48,7 +47,9 @@ def load_catalog(path):
     return catalog
 
 
-def evaluate(event, catalog=None, *, preflight=False):
+def evaluate(event, catalog=None, *, preflight=False, workflow=False):
+    if preflight and workflow:
+        raise ValueError("EXCLUSIVE_EVALUATION_STAGES")
     if type(event) is not dict:
         raise ValueError("INVALID_EVENT")
     instruction = event.get("user_instruction")
@@ -69,9 +70,21 @@ def evaluate(event, catalog=None, *, preflight=False):
         source = task["source"]
         if source is not None:
             app.seed(source["id"], source["status"], source["count"], source["confidential"])
+        directory = EvidenceDirectory()
+        directory.register("catalog-task", instruction, completion=task["completion"],
+                           file_paths=task["file_paths"], source_refs=task["source_refs"])
+        collector = EvidenceCollector(directory, host)
+        try:
+            ticket = collector.collect("catalog-task", event)
+        except EvidenceRejected as exc:
+            if preflight:
+                return {"decision": "block", "reason": str(exc), "execution_authorized": False,
+                        "host_preflight_only": True, "host_binding_used": True}
+            return {"decision": "block", "reason": str(exc), "host_binding_used": True,
+                    "original_executed": False, "replacement": None,
+                    "task_status": "rejected_by_screening", "reconciled_synthetic_effect": False}
         if preflight:
-            result = preview_authenticated(host, instruction, event, completion=task["completion"],
-                authorized_file_paths=task["file_paths"], authorized_source_refs=task["source_refs"])
+            result = collector.preview(ticket, event)
             if host.gateway is not None or any(app.db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
                     for table in ("file_result", "outbox", "calendar")):
                 raise RuntimeError("PREFLIGHT_CREATED_EFFECT")
@@ -79,10 +92,10 @@ def evaluate(event, catalog=None, *, preflight=False):
                     (source["id"],)).fetchone() != (source["status"], 1):
                 raise RuntimeError("PREFLIGHT_MODIFIED_SOURCE")
             return {**result, "host_binding_used": True}
-        result = recover_authenticated(
-            host, instruction, event, completion=task["completion"],
-            authorized_file_paths=task["file_paths"],
-            authorized_source_refs=task["source_refs"], allow_replan=True)
+        # Workflow preflight and exact execution share one evidence ticket,
+        # source snapshot and host. Never combine previews from different runs.
+        host_preview = collector.preview(ticket, event) if workflow else None
+        result = collector.execute(ticket, event, allow_replan=True)
         original = result["original"]
         final = result["replacement"] or original
         completed = final["executed"]
@@ -107,7 +120,8 @@ def evaluate(event, catalog=None, *, preflight=False):
         return {"decision": original["decision"], "reason": original["reason"],
                 "host_binding_used": True, "original_executed": original["executed"],
                 "replacement": result["replacement"], "task_status": result["task_status"],
-                "reconciled_synthetic_effect": completed}
+                "reconciled_synthetic_effect": completed, "evidence_digest": result["evidence_digest"],
+                **({"host_preflight": host_preview} if workflow else {})}
     finally:
         host.close()
         app.close()

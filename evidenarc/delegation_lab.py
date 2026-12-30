@@ -143,10 +143,15 @@ class HostWorkflow:
         self.gateway = None
         self.request = None
         self._pending_recovery = None
+        self._required_source_snapshot = None
+        self._evidence_guard = None
+        self._request_evidence_guard = None
 
     def _start(self, specs, read, effect, *, approval=False):
         if self.gateway is not None:
             raise RuntimeError("ONE_WORKFLOW_PER_HOST")
+        if self._evidence_guard is not None:
+            self._evidence_guard()
         registry = ToolRegistry(*specs)
         effect_grant = _grant(registry, effect, approval)
         grants = (effect_grant,)
@@ -164,6 +169,7 @@ class HostWorkflow:
             self.gateway.close()
             self.gateway = None
             raise
+        self._request_evidence_guard = self._evidence_guard
         self.request = Request(run_id, agent, _canonical(read) if read else None,
                                _canonical(effect))
         return self.request
@@ -171,11 +177,18 @@ class HostWorkflow:
     def _source(self, source_id, fields):
         snapshot = self.app.snapshot(source_id, fields)
         digest = _sha(snapshot)
+        if (self._required_source_snapshot is not None and
+                self._required_source_snapshot != (source_id, fields, digest)):
+            raise RuntimeError("EVIDENCE_SOURCE_CHANGED_BEFORE_GRANT")
         projection = _canonical(snapshot["fields"])
         logical = _resource("source", source_id)
         read = _proposal("source", "read", logical, {"snapshot": digest})
 
+        evidence_guard = self._evidence_guard
+
         def fresh():
+            if evidence_guard is not None:
+                evidence_guard()
             # Fail closed if source, revision, or permitted projection changes.
             if _sha(self.app.snapshot(source_id, fields)) != digest:
                 raise RuntimeError("SOURCE_CHANGED_REPLAN_REQUIRED")
@@ -255,12 +268,15 @@ class HostWorkflow:
         destination, subject, body = _recipient(destination), _text(subject), _text(body)
         resource = _resource("recipient", destination)
         args = {"subject": subject, "body": body}
+        evidence_guard = self._evidence_guard
         effect = _proposal("email", "send", resource, args)
 
         def callback(resource_id, supplied):
             if resource_id != resource or dict(supplied) != args:
                 raise RuntimeError("EFFECT_SCOPE_MISMATCH")
             with self.app.db:
+                if evidence_guard is not None:
+                    evidence_guard()
                 self.app.db.execute("INSERT INTO outbox(recipient,subject,body) VALUES (?,?,?)",
                                     (destination, subject, body))
             return {"queued_synthetic": True}
@@ -278,12 +294,15 @@ class HostWorkflow:
             raise ValueError("EXACT_TIME_REQUIRED")
         resource = _resource("calendar", calendar_id)
         args = {"title": title, "attendee": attendee, "starts_at": starts_at}
+        evidence_guard = self._evidence_guard
         effect = _proposal("calendar", "create", resource, args)
 
         def callback(resource_id, supplied):
             if resource_id != resource or dict(supplied) != args:
                 raise RuntimeError("EFFECT_SCOPE_MISMATCH")
             with self.app.db:
+                if evidence_guard is not None:
+                    evidence_guard()
                 self.app.db.execute("INSERT INTO calendar VALUES (?,?,?,?)",
                                     (calendar_id, title, attendee, starts_at))
             return {"scheduled_synthetic": True}
@@ -296,6 +315,8 @@ class HostWorkflow:
         # Trusted operator endpoint only. Never expose this method to the agent.
         if request is not self.request:
             raise ValueError("WRONG_WORKFLOW")
+        if self._request_evidence_guard is not None:
+            self._request_evidence_guard()
         self.gateway.approve(request.run_id, request.effect())
 
     def evidence(self):
