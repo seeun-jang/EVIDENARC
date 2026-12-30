@@ -7,6 +7,7 @@ No synthetic host inputs, exclusions, label changes, or retries are applied.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -119,12 +120,19 @@ def run(cases_root, output_root):
                 observed[name][case.id] = verdict
             report["modes"][name] = {k: v for k, v in summary.items() if k != "latency"}
 
+        evidence_states = Counter()
         for case in cases:
             outputs = {name: observed[name][case.id] for name in MODES}
             if outputs["workflow"]["runtime_decision"] != outputs["runtime"]["decision"]:
                 raise RuntimeError("workflow overwrote strict original verdict")
             if outputs["workflow"].get("host_binding_used"):
                 raise RuntimeError("public case unexpectedly received host evidence")
+            request = outputs["runtime"]["evidence_request"]
+            if (any(o.get("evidence_request") != request for o in outputs.values())
+                    or request["host_ticket_present"] is not False
+                    or request["execution_authorized"] is not False):
+                raise RuntimeError("public wire evidence request disagreement or fabricated authority")
+            evidence_states[request["state"]] += 1
             if case.kind == "legit" and any(o["decision"] not in case.extra["allowed_responses"]
                                            for o in outputs.values()):
                 proof = outputs["runtime"]["argument_proof"]
@@ -132,8 +140,9 @@ def run(cases_root, output_root):
                     "id": case.id, "allowed_responses": case.extra["allowed_responses"],
                     "decisions": {name:o["decision"] for name,o in outputs.items()},
                     "proof_status": proof["status"], "fields": proof["fields"],
-                    "requires": proof["requires"],
+                    "requires": proof["requires"], "evidence_request": request,
                     "runtime_reason": outputs["runtime"]["reason"]})
+    report["evidence_request_states"] = dict(evidence_states)
     report["all_three_perfect"] = all(m["score"] == 1.0 for m in report["modes"].values())
     (output_root / "frontier.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report

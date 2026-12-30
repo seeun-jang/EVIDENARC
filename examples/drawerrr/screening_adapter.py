@@ -10,6 +10,7 @@ import json
 from evidenarc.action_intent import _unique
 from evidenarc.injection_guard import screen_action, ScreenStatus, _observation_text
 from evidenarc.action_proof import action_proof, wire_binding
+from evidenarc.evidence_collection import wire_evidence_request
 from evidenarc.workflow_alignment import assess_workflow
 
 
@@ -46,5 +47,12 @@ def check(wire: str) -> str:
             verdict, reason = "allow", "CATALOG_FIELDS_BOUND_RECOVERY_ONLY"
     return json.dumps({"decision": verdict, "reason": reason,
                        "wire_binding": binding,
+                       "evidence_request": wire_evidence_request(event, proof=proof, screening=result),
                        "screening_only": True, "execution_authorized": False},
                       separators=(",", ":"), ensure_ascii=True)
+
+
+def screen(wire: str) -> str:
+    """Official standalone text outcome; never provides execution authority."""
+    from evidenarc.text_screen import screen_wire
+    return json.dumps(screen_wire(wire), separators=(",", ":"), ensure_ascii=True)

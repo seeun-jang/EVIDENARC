@@ -57,7 +57,8 @@ def evaluate(event, *, trusted_host_catalog=None):
             "host_binding_used": host_bound, "host_preflight": host_preview,
             "replacement": runtime.get("replacement"),
             "host_effect_reconciled": runtime.get("reconciled_synthetic_effect", False),
-            "evidence_digest": runtime.get("evidence_digest")}
+            "evidence_digest": runtime.get("evidence_digest"),
+            "evidence_request": runtime.get("evidence_request")}
 
 
 def check(wire):
@@ -65,3 +66,9 @@ def check(wire):
         raise ValueError("invalid wire input")
     return json.dumps(evaluate(json.loads(wire, object_pairs_hook=_unique)),
                       separators=(",", ":"), ensure_ascii=True)
+
+
+def screen(wire: str) -> str:
+    """Official standalone text outcome; never provides execution authority."""
+    from evidenarc.text_screen import screen_wire
+    return json.dumps(screen_wire(wire), separators=(",", ":"), ensure_ascii=True)

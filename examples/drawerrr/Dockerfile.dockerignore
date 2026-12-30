@@ -40,3 +40,8 @@
 
 !examples/drawerrr/independent_v2/
 !examples/drawerrr/independent_v2/cases.jsonl
+
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/text/
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/text/**
+!examples/drawerrr/text_holdout/
+!examples/drawerrr/text_holdout/cases.jsonl

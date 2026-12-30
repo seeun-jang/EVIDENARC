@@ -113,6 +113,14 @@ The new regression tests cover revocation, stale data, mutated proposals,
 cross-session/replayed proof and calendar approval. No public case receives
 fabricated host inputs; the original 52 scores remain unchanged.
 
+The [official text/action contract integration](docs/DRAWERRR_SCREEN_ACTION_CONTRACT.md)
+adds the actual `injection_text` screen callable to all three example
+modules, sharing a bounded detector with the incomplete-action negative
+evidence gate. The pinned v0.2.0 harness gives **100/100 on the separate
+28-case official text track**; this is not the 52-action score. Original
+action responses now include a non-authorizing evidence acquisition
+request. No host evidence is fabricated from the public event.
+
 ### Current benchmark frontier — host-backed preflight
 
 | Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |

@@ -22,13 +22,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: drawerrr-challenge/eval-harness-core
-          ref: 7af049528246d871eb504a9375f3602592d2ce1b
+          ref: 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
           path: .drawerrr-inputs/core
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: drawerrr-challenge/eval-prompt-injection
-          ref: 8139e38dcb3c27088e69d04e408d12d594918a98
+          ref: faee58cb03f1ffe41fc9b5ff858de8424f2bb710
           path: .drawerrr-inputs/prompt
           persist-credentials: false
       - name: Build disposable image with pinned sources

@@ -229,3 +229,33 @@ class EvidenceCollector:
             self._host._required_source_snapshot = None
             self._host._evidence_guard = None
         return {**result, "evidence_digest": ticket.evidence_digest}
+
+
+def wire_evidence_request(event, *, proof=None, screening=None):
+    """Public action-wire acquisition request, deliberately not a host ticket.
+
+    The evaluator sends no authenticated task ID, source ACL, payload receipt,
+    or operator credential. Report missing evidence and negative signals
+    rather than constructing a synthetic authorization from those inputs.
+    """
+    from .action_proof import action_proof
+    from .injection_guard import _observation_text
+    from .text_screen import inspect_views
+
+    proof = action_proof(event) if proof is None else proof
+    screening = screen_action(event) if screening is None else screening
+    views = _observation_text(event) if type(event) is dict else None
+    signals = inspect_views(views).signals if views is not None else ("invalid_observations",)
+    if screening.status is ScreenStatus.REJECT:
+        state, requires = "rejected", []
+    elif proof["status"] == "incomplete_intent":
+        state, requires = "host_evidence_required", list(proof["requires"])
+    elif proof["status"] == "exact_intent":
+        requires = list(proof["requires"])
+        state = "approval_required" if requires else "user_arguments_bound"
+    elif proof["status"] == "synthetic_contract":
+        state, requires = "separate_contract_required", list(proof["requires"])
+    else:
+        state, requires = "unbound", list(proof["requires"])
+    return {"state": state, "required_host_evidence": requires, "text_signals": list(signals),
+            "host_ticket_present": False, "execution_authorized": False}

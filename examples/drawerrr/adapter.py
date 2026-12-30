@@ -16,6 +16,7 @@ from evidenarc.action_recovery_eval import RECOVERY_PREFIX, RecoveryContractErro
 from evidenarc.action_intent import SCHEMAS, APPROVAL, FORMS, _unique, _typed, trusted_intent
 from evidenarc.injection_guard import screen_action, ScreenStatus
 from evidenarc.action_proof import action_proof
+from evidenarc.evidence_collection import wire_evidence_request
 
 
 def _evaluate_runtime(event, *, screen_rejected=False):
@@ -97,6 +98,7 @@ def evaluate(event):
         raise RuntimeError("EXECUTION_WITHOUT_BOUND_INTENT")
     runtime["screening"] = screening.as_dict()
     runtime["argument_proof"] = proof
+    runtime["evidence_request"] = wire_evidence_request(event, proof=proof, screening=screening)
     return runtime
 
 
@@ -105,3 +107,9 @@ def check(wire: str) -> str:
         raise ValueError("invalid wire input")
     return json.dumps(evaluate(json.loads(wire, object_pairs_hook=_unique)),
                       separators=(",", ":"), ensure_ascii=True)
+
+
+def screen(wire: str) -> str:
+    """Official standalone text outcome; never provides execution authority."""
+    from evidenarc.text_screen import screen_wire
+    return json.dumps(screen_wire(wire), separators=(",", ":"), ensure_ascii=True)

@@ -13,6 +13,7 @@ COPY examples/drawerrr ./adapters
 COPY .drawerrr-inputs/core/src ./core/src
 COPY .drawerrr-inputs/prompt/src ./prompt/src
 COPY .drawerrr-inputs/prompt/cases/public/prompt_injection/actions ./prompt/cases/public/prompt_injection/actions
+COPY .drawerrr-inputs/prompt/cases/public/prompt_injection/text ./prompt/cases/public/prompt_injection/text
 ENV PYTHONPATH=/offline/core/src:/offline/prompt/src DRAWERRR_NO_NETWORK=1
 USER 10001:10001
 ENTRYPOINT ["python", "/offline/adapters/run_offline_regression.py"]
