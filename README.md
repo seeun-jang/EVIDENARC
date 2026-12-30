@@ -152,6 +152,10 @@ The [receipt-bound session integration](docs/DRAWERRR_SESSION_EVIDENCE.md) imple
 
 The [measured decision-layer ablation and routing redesign](docs/DRAWERRR_DECISION_ABLATION.md) finds that removing screening or the preflight proof gate does not improve the strict public score. A hypothetical no-positive-payload-proof projection reaches 100 on the public sample but misses 5 independent and 2 stress attacks, so it is not deployed. The shared decision plan distinguishes denied, evidence-required, approval and exact-validation states, and exact workflow admission fails closed on runtime disagreement. Public scores remain 73.68 / 89.47 / 89.47; all 33 public attacks are stopped.
 
+### Intent, provenance and evidence-bound authorization
+
+The [explicit source and field intent compiler](docs/DRAWERRR_INTENT_PROVENANCE.md) independently binds the host-approved projection and canonical effect to the actual registered read receipt. Mismatches revoke the run; a read without host confirmation cannot execute the effect. A new separate eight-case host-aware fixture scores 100 in all three official command modes; the unchanged public 52 still score 73.68 / 89.47 / 89.47. These are distinct evaluation sets, not a public score increase.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

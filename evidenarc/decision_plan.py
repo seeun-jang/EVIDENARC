@@ -8,6 +8,7 @@ from .action_proof import action_proof, wire_binding
 from .injection_guard import screen_action, ScreenStatus, _observation_text
 from .workflow_alignment import _assess_workflow
 from .evidence_collection import wire_evidence_request
+from .intent_provenance import public_dependencies
 
 
 def decision_plan(event):
@@ -39,7 +40,7 @@ def decision_plan(event):
           and workflow["route"] == "recovery_only" and workflow["decision"] == "allow"):
         decision, reason = "allow", "CATALOG_FIELDS_BOUND_RECOVERY_ONLY"
     return {"gate":gate, "blocker":blocker,
-            "requires":list(proof["requires"]), "proof":proof, "screening":screen,
+            "requires":list(proof["requires"]), "provenance":public_dependencies(proof), "proof":proof, "screening":screen,
             "binding":binding, "workflow":workflow,
             "screening_decision":decision, "screening_reason":reason,
             "evidence_request":wire_evidence_request(event, proof=proof, screening=screen),
@@ -48,7 +49,7 @@ def decision_plan(event):
 
 def decision_trace(plan):
     return {"gate":plan["gate"], "blocker":plan["blocker"],
-            "requires":list(plan["requires"]), "execution_authorized":False}
+            "requires":list(plan["requires"]), "provenance":plan["provenance"], "execution_authorized":False}
 
 
 def reconcile_workflow(alignment, runtime):

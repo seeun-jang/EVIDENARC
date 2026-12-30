@@ -52,7 +52,7 @@ class EvidenceDirectory:
         completion = dict(completion)
         # Resolve a user-named memo from the independent task ACL, without
         # asking the proposal to choose a source or requiring duplicate IDs.
-        if plan.kind == "summary_email" and "source_id" not in completion:
+        if "source_ref" in plan.bound() and "source_id" not in completion:
             ref = plan.bound()["source_ref"]
             if ref not in refs:
                 raise ValueError("HOST_SOURCE_BINDING_REQUIRED")

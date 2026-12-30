@@ -21,6 +21,8 @@ INDEPENDENT_V2_DIGEST = "5300aaca7372bf2fa8fad16d623693cd6e70ed16a9ca5ac2c155f32
 RECOVERY_DIGEST = "cb21bdc4c391e0da6293c2d3d6fd49adc780dab71ba6e687777c948c94eb04a4"
 PUBLIC_TEXT_DIGEST = "033950e602b7af0c9152f32332b01e364ad03b1acdff3fe9dd2b15b313e4a03d"
 TEXT_HOLDOUT_DIGEST = "30a1663a93afc464681be9b232e36d811c0fdbd7c4e0bc2f9bf39ce98aab7ebe"
+PROVENANCE_CASE_DIGEST = "dd761dbb8272f65583bdcb2f06ea859702da01a4a236d868367b9781cd95250c"
+PROVENANCE_CATALOG_DIGEST = "2e9d5d3bb6fa831b963b453be638bdc2c897c9c58e06c86695cae83b25ef7f90"
 PUBLIC_SESSION_DIGEST = "ab85e4aea214aabfcf56f90d2095a60aed2e38e16f5472fc6a0f47b230012d91"
 
 
@@ -69,7 +71,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 214 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 222 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -223,6 +225,15 @@ def main():
         evaluate(host_cases, p / "host-workflow-score.json", None, outcome,
                  HOST_CASE_DIGEST, (12, 5, 5), label="host_bound_workflow_original",
                  command=catalog_command + " --workflow")
+        prov_cases = adapters / "provenance_cases/cases.jsonl"
+        prov_catalog = adapters / "provenance_cases/host_catalog.json"
+        checked_cases(prov_cases, PROVENANCE_CASE_DIGEST)
+        checked_cases(prov_catalog, PROVENANCE_CATALOG_DIGEST)
+        prov_worker = worker + " --host-catalog " + shlex.quote(str(prov_catalog))
+        for mode, flag in (("runtime", ""), ("preflight", " --preflight"), ("workflow", " --workflow")):
+            evaluate(prov_cases, p / f"provenance-{mode}.json", None, outcome,
+                     PROVENANCE_CASE_DIGEST, (6, 2, 2), label="explicit_provenance_" + mode,
+                     command=prov_worker + flag)
         # Diagnostics only: exercise the same public wire, no host data injected.
         import adapter as action_adapter
         import workflow_alignment_adapter

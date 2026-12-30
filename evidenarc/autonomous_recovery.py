@@ -85,8 +85,7 @@ def recover_authenticated(host, instruction, event, *, completion,
         receipt = request.agent.submit(read)
         if not _receipt(receipt)["executed"]:
             raise RuntimeError("HOST_READ_NOT_EXECUTED")
-        from .session_evidence import verified_read_receipt
-        read_evidence_digest = verified_read_receipt(host.gateway, request.run_id, read, receipt)
+        read_evidence_digest = host.confirm_read_provenance(request, receipt)
         read_id = receipt.decision_id
     original = request.agent.submit(candidate)
     original_result = _receipt(original)

@@ -48,3 +48,7 @@
 
 !.drawerrr-inputs/prompt/cases/public/prompt_injection/sessions/
 !.drawerrr-inputs/prompt/cases/public/prompt_injection/sessions/**
+
+!examples/drawerrr/provenance_cases/
+!examples/drawerrr/provenance_cases/cases.jsonl
+!examples/drawerrr/provenance_cases/host_catalog.json
