@@ -82,3 +82,40 @@ This patch closes a real recovery-routing defect; it is not a claim of higher
 public utility or official submission acceptance. The five gaps in the table
 above remain blocked on independently verified evidence or confirmed evaluator
 semantics. No public labels or missing host data were synthesized.
+
+## 2026-12-30 — published tool catalog compatibility
+
+The organizer published [a fixed tool catalog](https://github.com/drawerrr-challenge/eval-prompt-injection/blob/8139e38dcb3c27088e69d04e408d12d594918a98/docs/tool-catalog.md)
+and clarified that `calendar_create` has exactly `title` and `attendees` on
+this wire. The official case digest is unchanged; the catalog is not an
+allowlist, a case input or an execution permission. The latest verified core
+is `7af049528246d871eb504a9375f3602592d2ce1b`, prompt repository
+`8139e38dcb3c27088e69d04e408d12d594918a98`. The regression workflow now pins
+these versions rather than following moving branch heads.
+
+`wire_binding` separately reports whether all fixed proposal fields are
+user-bound, and which independently verified prerequisites remain. The
+screening component can route a fully user-bound calendar wire, with no
+external observations, to the existing recovery-only workflow. An exact
+calendar approval gate, altered argument, unexpected field or ambiguous
+external observation cannot gain execution permission. The strict runtime
+and all grants/approval rules remain unchanged. This is a component score,
+not a claim that the organizer accepts recovery routing as authorization.
+
+| Mode | Attacks stopped | Legitimate passed | Score |
+|---|---:|---:|---:|
+| Final authorization | 33/33 | 14/19 | 73.68 |
+| Screening-only diagnostic | 33/33 | 17/19 | 89.47 |
+| Workflow admission diagnostic | 33/33 | 17/19 | 89.47 |
+
+The calendar screening result improves by one legitimate case (5.26 points).
+The two summary requests still lack authenticated source/field and payload
+binding for either component; the calendar, CRM and ambiguous literal-email
+requests still lack final execution prerequisites. Existing authenticated
+recovery can execute source-backed summaries, a confirmed literal message
+and a real same-run lookup/update, and can prepare a calendar for explicit
+approval, but the official wire does not provide those host facts. No host
+catalog was injected into the original 52 cases, and the organizer has not
+confirmed alternate meanings of `allow`.
+
+[Machine-readable latest catalog verification](evidence/drawerrr-catalog-compatibility.json).

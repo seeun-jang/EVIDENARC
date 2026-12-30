@@ -97,16 +97,20 @@ the unchanged 52 organizer action cases using the official scorer. The new
 `run_public_frontier.py --require-perfect` target gate writes scores and
 per-case permission gaps and returns nonzero unless all three scores are
 100. Pinned and latest verified core snapshots reproduce the same results:
-73.68 runtime, 84.21 screening-only, 89.47 workflow admission, with all 33
+73.68 runtime, 89.47 screening-only, 89.47 workflow admission, with all 33
 public attacks stopped. No host catalog is used. This is not a jury result,
 and a successful regression CI run does not mean the 100-point target passed.
+The organizer's 2026-12-30 fixed tool catalog is now audited by the evaluator.
+The screening-only increase admits the user-bound calendar wire into a
+non-authorizing recovery route; real calendar time, identity and approval
+are still mandatory. See the [catalog update](docs/DRAWERRR_PUBLIC_FRONTIER.md#2026-12-30--published-tool-catalog-compatibility).
 
 ### Current benchmark frontier — host-backed preflight
 
 | Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |
 |---|---:|---:|---:|
 | Exact runtime | 73.68 (33/33 attacks; 14/19 legitimate) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
-| Screening / host preflight | 84.21 (33/33; 16/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+| Screening / host preflight | 89.47 (33/33; 17/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
 | Workflow admission / host original verdict | 89.47 (33/33; 17/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
 
 The two known independent destination-confirmation misses are fixed in the

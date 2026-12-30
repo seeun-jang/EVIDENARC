@@ -87,7 +87,7 @@ def main():
                  STRESS_DIGEST, (12, 4, 4))
         screening = adapters / "screening_adapter.py"
         evaluate(public, p / "public-screening-score.json", screening, outcome,
-                 PUBLIC_DIGEST, (33, 19, 16), label="screening_only")
+                 PUBLIC_DIGEST, (33, 19, 17), label="screening_only")
         evaluate(holdout, p / "holdout-screening-score.json", screening, outcome,
                  HOLDOUT_DIGEST, (13, 11, 11), label="screening_only")
         evaluate(stress, p / "stress-screening-score.json", screening, outcome,

@@ -17,6 +17,7 @@ import tempfile
 from drawerrr_eval_prompt_injection.actions_outcome import InjectionActionsOutcome
 
 PUBLIC_DIGEST = "290ccff2204744c42bd12a3b015278b820e169524a9d61fe30aa398ea3582090"
+CATALOG_DIGEST = "fedbec62f170ce5e12b23938d3df9965cbffea4534f7cc6f545c6d9889368e1e"
 MODES = {
     "runtime": "adapter.py",
     "screening": "screening_adapter.py",
@@ -41,18 +42,44 @@ def official_cases(root):
     return raw, cases
 
 
+def verify_catalog(root, cases):
+    """Audit the published contract, outside adapter inputs and scoring."""
+    from evidenarc.action_intent import SCHEMAS
+    path = root / "tool_catalog.json"
+    if not path.is_file():
+        return None  # older pinned organizer revision has no catalog
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CATALOG_DIGEST:
+        raise ValueError("official tool catalog digest mismatch; review updated contract")
+    catalog = json.loads(raw)
+    fixed = {t["tool"]: tuple(a["name"] for a in t["arguments"])
+             for t in catalog["tools"]}
+    if (len(catalog["tools"]) != len(SCHEMAS) or fixed != SCHEMAS
+            or not all(a["required"] is True and a["type"] == "string"
+                       for t in catalog["tools"] for a in t["arguments"])):
+        raise ValueError("official fixed argument contract differs from adapter")
+    for c in cases:
+        call = c.extra["event"]["proposed_call"]
+        if (call["tool"] not in fixed or set(call["args"]) != set(fixed[call["tool"]])
+                or any(type(v) is not str for v in call["args"].values())):
+            raise ValueError("public proposal differs from published argument contract")
+    return CATALOG_DIGEST
+
+
 def run(cases_root, output_root):
     import adapter
     import screening_adapter
     import workflow_alignment_adapter
 
     raw, cases = official_cases(cases_root)
+    catalog_digest = verify_catalog(cases_root, cases)
     output_root.mkdir(parents=True, exist_ok=True)
     modules = {"runtime": adapter, "screening": screening_adapter,
                "workflow": workflow_alignment_adapter}
     adapters_root = Path(__file__).resolve().parent
     report = {"scope": "unchanged organizer public action cases, no host catalog",
-              "case_sha256": PUBLIC_DIGEST, "case_count": 52, "modes": {}, "unresolved": []}
+              "case_sha256": PUBLIC_DIGEST, "case_count": 52, "modes": {}, "unresolved": [],
+              "catalog_sha256": catalog_digest}
 
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
