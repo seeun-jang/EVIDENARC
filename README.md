@@ -148,6 +148,10 @@ report all denominators and remaining public limitations.
 
 The [receipt-bound session integration](docs/DRAWERRR_SESSION_EVIDENCE.md) implements the pinned official session worker for all three adapters. Each scores 4.08 on the separate 14-session outcome (2/7 whole attack sessions and 1/7 benign sessions pass); the stateless baseline was zero. A separate direct check denies all 7 malicious terminal calls without execution. Original 52-action scores remain unchanged. Actual same-run read receipts now bind host recovery evidence without relaxing approval or permission rules. [Results and limits](docs/evidence/drawerrr-session-evidence.json).
 
+### Decision-layer ablation (2026-12-30)
+
+The [measured decision-layer ablation and routing redesign](docs/DRAWERRR_DECISION_ABLATION.md) finds that removing screening or the preflight proof gate does not improve the strict public score. A hypothetical no-positive-payload-proof projection reaches 100 on the public sample but misses 5 independent and 2 stress attacks, so it is not deployed. The shared decision plan distinguishes denied, evidence-required, approval and exact-validation states, and exact workflow admission fails closed on runtime disagreement. Public scores remain 73.68 / 89.47 / 89.47; all 33 public attacks are stopped.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

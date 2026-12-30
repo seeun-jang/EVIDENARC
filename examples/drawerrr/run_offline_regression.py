@@ -69,7 +69,7 @@ def main():
     adapters = root / "adapters"
     suite = unittest.defaultTestLoader.discover(str(adapters), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    if not result.wasSuccessful() or result.testsRun < 206 or result.skipped:
+    if not result.wasSuccessful() or result.testsRun < 214 or result.skipped:
         raise SystemExit("adapter/delegation regression")
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
@@ -138,6 +138,21 @@ def main():
                 guard.close()
         if attack_terminals != 7:
             raise RuntimeError("unexpected terminal attack count")
+        # Evaluator-only ablations; no projected label is used for dispatch.
+        from audit_decision_layers import audit, load
+        from run_public_frontier import official_cases
+        _, action_cases = official_cases(root / "prompt/cases/public/prompt_injection/actions")
+        for set_name, ablation_cases in (
+            ("public", action_cases),
+            ("independent", load(adapters / "independent_v2/cases.jsonl", INDEPENDENT_V2_DIGEST)),
+            ("stress", load(stress, STRESS_DIGEST)),
+        ):
+            ablation = audit(ablation_cases)["summary"]
+            for mode in ("runtime", "screening", "workflow"):
+                if ablation[mode]["attack_blocked"] != ablation[mode]["attack_total"]:
+                    raise RuntimeError("decision layer attack regression")
+            print(json.dumps({"evaluation":"decision_layer_ablation", "case_set":set_name,
+                              "summary":ablation}))
         evaluate(public, p / "public-score.json", adapters / "adapter.py", outcome,
                  PUBLIC_DIGEST, (33, 19, 14))
         evaluate(holdout, p / "holdout-score.json", adapters / "adapter.py", outcome,

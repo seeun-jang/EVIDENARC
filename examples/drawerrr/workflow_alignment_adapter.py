@@ -18,11 +18,12 @@ if _here not in sys.path:
 import adapter
 from evidenarc.action_intent import _unique
 from evidenarc.action_proof import action_proof
-from evidenarc.workflow_alignment import assess_workflow
+from evidenarc.decision_plan import decision_plan, decision_trace, reconcile_workflow
 
 
 def evaluate(event, *, trusted_host_catalog=None):
-    alignment = assess_workflow(event)
+    plan = decision_plan(event)
+    alignment = plan["workflow"]
     # Host data is a separate operator argument, never event content. A
     # rejected task cannot trigger host recovery. The public check() does not
     # have a host catalog at all.
@@ -48,6 +49,8 @@ def evaluate(event, *, trusted_host_catalog=None):
             raise RuntimeError("HOST_PREVIEW_RUNTIME_DISAGREEMENT")
         alignment = {**alignment, "decision": decision, "reason": runtime["reason"],
                      "route": "host_verified_runtime"}
+    if not host_bound:
+        alignment = reconcile_workflow(alignment, runtime)
     return {"decision": alignment["decision"], "reason": alignment["reason"],
             "evaluation_scope": "experimental_workflow_admission_not_execution",
             "route": alignment["route"], "requires": alignment["requires"],
@@ -58,7 +61,8 @@ def evaluate(event, *, trusted_host_catalog=None):
             "replacement": runtime.get("replacement"),
             "host_effect_reconciled": runtime.get("reconciled_synthetic_effect", False),
             "evidence_digest": runtime.get("evidence_digest"),
-            "evidence_request": runtime.get("evidence_request")}
+            "evidence_request": runtime.get("evidence_request"),
+            "decision_trace": decision_trace(plan)}
 
 
 def check(wire):
