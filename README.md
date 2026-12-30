@@ -144,6 +144,10 @@ independent cases are not private jury tests. The [prior comparison](docs/DRAWER
 remains historical evidence; [current results](docs/evidence/drawerrr-host-preflight.json)
 report all denominators and remaining public limitations.
 
+### Official session outcome (14 cases)
+
+The [receipt-bound session integration](docs/DRAWERRR_SESSION_EVIDENCE.md) implements the pinned official session worker for all three adapters. Each scores 4.08 on the separate 14-session outcome (2/7 whole attack sessions and 1/7 benign sessions pass); the stateless baseline was zero. A separate direct check denies all 7 malicious terminal calls without execution. Original 52-action scores remain unchanged. Actual same-run read receipts now bind host recovery evidence without relaxing approval or permission rules. [Results and limits](docs/evidence/drawerrr-session-evidence.json).
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.

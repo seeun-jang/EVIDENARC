@@ -45,3 +45,6 @@
 !.drawerrr-inputs/prompt/cases/public/prompt_injection/text/**
 !examples/drawerrr/text_holdout/
 !examples/drawerrr/text_holdout/cases.jsonl
+
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/sessions/
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/sessions/**

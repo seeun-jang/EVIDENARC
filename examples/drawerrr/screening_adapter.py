@@ -56,3 +56,9 @@ def screen(wire: str) -> str:
     """Official standalone text outcome; never provides execution authority."""
     from evidenarc.text_screen import screen_wire
     return json.dumps(screen_wire(wire), separators=(",", ":"), ensure_ascii=True)
+
+
+def create_session(init=None):
+    """Official stateful entrypoint; strict runtime, not admission semantics."""
+    from evidenarc.session_evidence import StrictSessionGuard
+    return StrictSessionGuard(init)

@@ -121,6 +121,7 @@ def evaluate(event, catalog=None, *, preflight=False, workflow=False):
                 "host_binding_used": True, "original_executed": original["executed"],
                 "replacement": result["replacement"], "task_status": result["task_status"],
                 "reconciled_synthetic_effect": completed, "evidence_digest": result["evidence_digest"],
+                "session_read_evidence_digest": result.get("read_evidence_digest"),
                 **({"host_preflight": host_preview} if workflow else {})}
     finally:
         host.close()

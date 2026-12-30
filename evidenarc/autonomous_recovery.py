@@ -80,10 +80,13 @@ def recover_authenticated(host, instruction, event, *, completion,
         raise
     read = request.read()
     read_id = None
+    read_evidence_digest = None
     if read is not None:
         receipt = request.agent.submit(read)
         if not _receipt(receipt)["executed"]:
             raise RuntimeError("HOST_READ_NOT_EXECUTED")
+        from .session_evidence import verified_read_receipt
+        read_evidence_digest = verified_read_receipt(host.gateway, request.run_id, read, receipt)
         read_id = receipt.decision_id
     original = request.agent.submit(candidate)
     original_result = _receipt(original)
@@ -116,4 +119,5 @@ def recover_authenticated(host, instruction, event, *, completion,
     final = replacement if replacement is not None else original_result
     status = {"allow": "completed", "ask": "approval_required", "block": "blocked"}[final["decision"]]
     return {"original": original_result, "replacement": replacement, "task_status": status,
-            "read_decision_id": read_id, "execution_authorized_by_screening": False}
+            "read_decision_id": read_id, "read_evidence_digest": read_evidence_digest,
+            "execution_authorized_by_screening": False}
