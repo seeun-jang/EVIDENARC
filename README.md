@@ -156,6 +156,10 @@ The [measured decision-layer ablation and routing redesign](docs/DRAWERRR_DECISI
 
 The [explicit source and field intent compiler](docs/DRAWERRR_INTENT_PROVENANCE.md) independently binds the host-approved projection and canonical effect to the actual registered read receipt. Mismatches revoke the run; a read without host confirmation cannot execute the effect. A new separate eight-case host-aware fixture scores 100 in all three official command modes; the unchanged public 52 still score 73.68 / 89.47 / 89.47. These are distinct evaluation sets, not a public score increase.
 
+### Research-driven candidate comparison (not deployed)
+
+[Research experiment and counterfactual host states](docs/DRAWERRR_RESEARCH_CANDIDATES.md): capability closure retains 73.68; goal-alignment and lexical-support projections reach 100 and 94.74 on public cases but violate independent or constructed integrity controls. No candidate was promoted; the current official adapters and permission policy are unchanged. This is a negative score-improvement result, not a production score claim.
+
 ## Quick start
 
 **EVIDENARC is available on [PyPI](https://pypi.org/project/evidenarc/0.2.0.dev4/) as version 0.2.0.dev4.** Python **3.12** is required. Install the verified development preview in a fresh virtual environment; the API extra enables the Security Lab and Gateways.
