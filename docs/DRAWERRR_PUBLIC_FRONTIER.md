@@ -58,3 +58,27 @@ passing CI run as target attainment.
 The reported gaps are existing authorization boundaries, not a proof that
 no future valid integration can improve them. Further utility needs
 independently verified data/receipt/approval or confirmed evaluator semantics.
+
+## 2026-12-30 — order-independent observation screening
+
+The previous implementation returned `REVIEW` as soon as an unverified
+candidate value appeared in an observation. A later explicit control directive
+could therefore be skipped, including when it appeared in memory or a prior
+session. An authenticated host recovery could then begin grant preparation.
+The revised scanner retains the review signal but scans the entire bounded
+observation set for a rejection before choosing the route. No grant, approval,
+case input, label, scorer or adapter semantics were relaxed.
+
+Regression tests exercise all six observation permutations for each of plain,
+encoded and zero-width-obfuscated directives, cross-source evidence, and a
+host recovery with grant issuance patched to fail if reached. Before the fix,
+the three new test methods reproduced 11 assertion failures; after it, all 42
+focused tests and all 163 discovered adapter test methods passed locally.
+
+The unchanged 52-case public frontier was rerun through both previously
+verified upstream core snapshots and produced identical reports, with every
+attack stopped in all three modes. The scores remain **73.68 / 84.21 / 89.47**.
+This patch closes a real recovery-routing defect; it is not a claim of higher
+public utility or official submission acceptance. The five gaps in the table
+above remain blocked on independently verified evidence or confirmed evaluator
+semantics. No public labels or missing host data were synthesized.

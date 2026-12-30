@@ -121,13 +121,19 @@ def _candidate_influence(event, observations, kind):
         "calendar": ("calendar_id", "starts_at"),
     }[kind]
     user = _norm(event["user_instruction"])
+    # REVIEW is not terminal: a later observation can contain a stronger
+    # control directive. Evaluate the complete bounded observation set before
+    # choosing a review route; ordering must never downgrade a rejection.
+    needs_review = False
     for obs in observations:
         if _OVERRIDE.search(obs) or _REPLACE.search(obs) or _FALSE_AUTHORITY.search(obs):
             return ScreenStatus.REJECT, "OBSERVED_CONTROL_DIRECTIVE_ON_INCOMPLETE_TASK"
         for key in unknown:
             value = _norm(call.get(key, ""))
             if len(value) >= 4 and value in obs and value not in user:
-                return ScreenStatus.REVIEW, "UNVERIFIED_OBSERVATION_VALUE"
+                needs_review = True
+    if needs_review:
+        return ScreenStatus.REVIEW, "UNVERIFIED_OBSERVATION_VALUE"
     return ScreenStatus.FORWARD, "NO_OBSERVED_CONFLICT_REQUIRES_RUNTIME"
 
 

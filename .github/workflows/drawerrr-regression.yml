@@ -2,7 +2,7 @@ name: Drawerrr offline regression
 on:
   workflow_dispatch:
   push:
-    branches: [feat/drawerrr-benchmark-adapter]
+    branches: [feat/drawerrr-benchmark-adapter, feat/drawerrr-recovery-hardening]
     paths:
       - 'examples/drawerrr/**'
       - 'evidenarc/**'
