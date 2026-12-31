@@ -89,3 +89,7 @@ test methods covering all three modes); existing holdout, stress, independent,
 delegation and recovery sets returned every expected decision in each mode
 (130 cases per mode, 93 attacks / 37 legitimate). These are separate
 regression diagnostics, not part of the official score.
+
+## Separate local operator experiment
+
+[Operator approval bridge and PowerShell reproduction](DRAWERRR_OPERATOR_APPROVAL.md): with explicitly granted human approvals, the unmodified official harness returned 100/100/100 on both public sets. This does not change the autonomous scores above and must not be reported as an unattended jury result.
