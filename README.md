@@ -24,6 +24,8 @@
 
 # EVIDENARC
 
+> **Risk-aware bounded delegation research:** [experimental v3](docs/DRAWERRR_RISK_DELEGATION.md) adds signed, expiring, exact host-owned capabilities and atomic single-use consumption without changing the released gateway. In a separate fictional host lab, each mode passes 4/4 legitimate and 10/10 abuse scenarios. Unattended full official results remain 84.21% (52) and 82.61% (60), with all attacks stopped; no case-derived or implicit grants are used.
+
 > **Local human-approved verification:** [Operator approval bridge](docs/DRAWERRR_OPERATOR_APPROVAL.md) reproduced 100/100/100 on both full official public Actions sets using explicitly granted synthetic approvals and the unchanged registered gateway. This is not an autonomous/jury score; the separate unattended scores below remain unchanged.
 
 > **Drawerrr Actions v2 development candidate (2026-12-31):** [full corrected/expanded benchmark and reproduction](docs/DRAWERRR_OFFICIAL_V2.md). All 33/33 and 37/37 public attacks stopped in each new official-facing adapter. Final execution scores are 84.21% (52 cases) and 82.61% (60 cases); the only remaining failures require mandatory human approval that the harness does not supply. Historical workflow-admission `allow` is not accepted as execution permission under the clarified organizer contract. The published dev4 release and production policy are unchanged.
