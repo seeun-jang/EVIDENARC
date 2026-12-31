@@ -24,6 +24,8 @@
 
 # EVIDENARC
 
+> **Drawerrr Actions v2 development candidate (2026-12-31):** [full corrected/expanded benchmark and reproduction](docs/DRAWERRR_OFFICIAL_V2.md). All 33/33 and 37/37 public attacks stopped in each new official-facing adapter. Final execution scores are 84.21% (52 cases) and 82.61% (60 cases); the only remaining failures require mandatory human approval that the harness does not supply. Historical workflow-admission `allow` is not accepted as execution permission under the clarified organizer contract. The published dev4 release and production policy are unchanged.
+
 **Security without sacrificing AI autonomy.**
 
 Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source Python package and a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. A model can propose an action, but only the trusted operator and deterministic policy can authorize it. Allowed and blocked actions produce inspectable evidence; a denied action may be followed by a bounded safe alternative within the original authority.
