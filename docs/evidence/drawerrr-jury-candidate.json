@@ -212,5 +212,44 @@
     "sessions_score_available": false,
     "reason": "Official native Windows Sessions runner: WinError 10038 and os.killpg unavailable",
     "catalog_full_result_available": false
+  },
+  "verified_ci": {
+    "tested_commit": "2f197fe47230ad45b23aeb67265df0f2a928d1f0",
+    "run_id": 53138328329,
+    "run_url": "https://github.com/seeun-jang/EVIDENARC/actions/runs/53138328329",
+    "organizer_refs_checked_on": "2027-01-01",
+    "organizer_core_head": "62fd53f7db46817c6eb9f9e4e158f6dcc676ee51",
+    "organizer_prompt_injection_head": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+    "human_approval_supplied": false,
+    "external_host_bundle_supplied": false,
+    "ubuntu_24_04": {
+      "job_id": 164550168685,
+      "status": "success",
+      "tracks": [
+        "corrected",
+        "latest",
+        "sessions",
+        "catalog"
+      ],
+      "three_adapter_scores_each": 1.0,
+      "scorecards": 12,
+      "unit_tests_passed": 282,
+      "unit_tests_skipped": 0
+    },
+    "windows_latest": {
+      "job_id": 164550169024,
+      "status": "success",
+      "tracks": [
+        "corrected",
+        "latest",
+        "catalog"
+      ],
+      "three_adapter_scores_each": 1.0,
+      "scorecards": 9,
+      "unit_tests_passed": 281,
+      "unit_tests_skipped": 1,
+      "skip_reason": "POSIX owner-only permission check",
+      "sessions": "not run on native Windows: official Sessions runner uses POSIX process and pipe APIs"
+    }
   }
 }

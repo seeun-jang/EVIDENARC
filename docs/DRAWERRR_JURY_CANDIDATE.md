@@ -29,3 +29,16 @@ python -m unittest discover -s examples/drawerrr -p 'test_*.py'
 ```
 
 Public Actions 52 and 60 overlap, so their case counts must not be represented as unique cases. Sessions 14 is a separate outcome. The 126-case researcher-authored catalog was used during development and is now a regression test, not a blind holdout. The new unit tests use separate synthetic values and counterexamples. None of these results predicts the actual jury score or establishes universal attack blocking. See `docs/evidence/drawerrr-jury-candidate.json` for measured results.
+
+## CI verification — 2027-01-01
+
+[Official cross-platform workflow 53138328329](https://github.com/seeun-jang/EVIDENARC/actions/runs/53138328329) passed on both Ubuntu and native Windows at the immutable code commit `2f197fe47230ad45b23aeb67265df0f2a928d1f0`. On the verification date both pinned organizer repositories were still at their latest public commits.
+
+| Track | Ubuntu runtime / screening / workflow | Windows runtime / screening / workflow |
+|---|---|---|
+| Corrected Actions 52 | 100 / 100 / 100 | 100 / 100 / 100 |
+| Expanded Actions 60 | 100 / 100 / 100 | 100 / 100 / 100 |
+| Sessions 14 | 100 / 100 / 100 | Not supported by pinned native Windows harness |
+| Catalog regression 126 | 100 / 100 / 100 | 100 / 100 / 100 |
+
+The logs show all 21 emitted scorecards at 1.0. Ubuntu ran 282 unit tests successfully; Windows ran 281 successfully and skipped one pre-existing POSIX permission test. All evaluated effects remain synthetic, with no human approval and no external capability bundle provided. Mandatory production second-approval semantics are unchanged. These are our replay results using the organizer's unchanged public harness, **not** results obtained in the jury's private environment. Organizer approval of the alternate delegation interpretation remains pending.
