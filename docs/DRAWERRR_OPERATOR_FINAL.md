@@ -62,3 +62,10 @@ respectively. No operator allowlist, credentials or live approval ledger was
 committed. No money moved or external calendar events were created. These are
 **human-assisted official-public-harness scores**, not unattended or jury
 scores. Both unattended sets retain the strict-policy ceiling reported above.
+
+The first native Windows CI uncovered a pre-existing test cleanup issue:
+`test_stale_data_fails_closed_even_after_read` committed its external SQLite
+connection's transaction but did not close the handle. Windows refused to remove
+the open database (WinError 32). The test now explicitly closes that connection;
+the stale-data assertion and all other tests are unchanged. The next CI run
+must verify the fix on native Windows.

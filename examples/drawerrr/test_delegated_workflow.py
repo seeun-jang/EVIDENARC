@@ -1,4 +1,5 @@
 import json
+from contextlib import closing
 from pathlib import Path
 import tempfile
 import sqlite3
@@ -78,7 +79,7 @@ class DelegationTests(unittest.TestCase):
         r = self.host.prepare_summary(source_id="record-a", fields=("count",), kind="file",
                                       destination="public-summary")
         self.read(r)
-        with sqlite3.connect(Path(self.tmp.name) / "app.sqlite3") as external:
+        with closing(sqlite3.connect(Path(self.tmp.name) / "app.sqlite3")) as external, external:
             external.execute("UPDATE source SET count=8, revision=revision+1 WHERE id='record-a'")
         receipt = r.agent.submit(r.effect())
         self.assertEqual(receipt.outcome, "OUTCOME_UNKNOWN")
