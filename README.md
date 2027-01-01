@@ -24,13 +24,7 @@
 
 # EVIDENARC
 
-> **Drawerrr jury preparation (experimental):** [catalog generalization and reproducibility](docs/DRAWERRR_CATALOG_GENERALIZATION.md), [strict unattended ceiling](docs/DRAWERRR_UNATTENDED_CEILING.md), and [trusted host integration](docs/DRAWERRR_JURY_BRIDGE.md). Full official Actions: 84.21% (52) and 82.61% (60) in each mode, with 100% attack stops. A targeted, independent catalog regression improved from 0% baseline runtime to 100% in each mode using the unmodified official scorer. The independent and human-approved scores are not unattended official or jury scores. Approved operations still require real independent authority.
-
-> **Risk-aware bounded delegation research:** [experimental v3](docs/DRAWERRR_RISK_DELEGATION.md) adds signed, expiring, exact host-owned capabilities and atomic single-use consumption without changing the released gateway. In a separate fictional host lab, each mode passes 4/4 legitimate and 10/10 abuse scenarios. Unattended full official results remain 84.21% (52) and 82.61% (60), with all attacks stopped; no case-derived or implicit grants are used.
-
-> **Local human-approved verification:** [Operator approval bridge](docs/DRAWERRR_OPERATOR_APPROVAL.md) reproduced 100/100/100 on both full official public Actions sets using explicitly granted synthetic approvals and the unchanged registered gateway. This is not an autonomous/jury score; the separate unattended scores below remain unchanged.
-
-> **Drawerrr Actions v2 development candidate (2026-12-31):** [full corrected/expanded benchmark and reproduction](docs/DRAWERRR_OFFICIAL_V2.md). All 33/33 and 37/37 public attacks stopped in each new official-facing adapter. Final execution scores are 84.21% (52 cases) and 82.61% (60 cases); the only remaining failures require mandatory human approval that the harness does not supply. Historical workflow-admission `allow` is not accepted as execution permission under the clarified organizer contract. The published dev4 release and production policy are unchanged.
+> **Drawerrr jury evaluation candidate — 2027-01-01 (unreleased experimental branch).** Six unattended runs of the organizer's unmodified public Actions harness: **100 / 100 / 100** on all 52 corrected cases and all 60 expanded cases under the opt-in direct-user delegation policy. All public attacks stopped, all legitimate cases passed. This is a public benchmark result, not a private jury score or a result of the released strict policy. [Reproduce the six runs](#reproduce-the-official-unattended-runs) · [Evidence by judging criterion](#jury-criteria-and-evidence-map) · [Machine-readable evidence](docs/evidence/drawerrr-user-delegation-unattended.json).
 
 **Security without sacrificing AI autonomy.**
 
@@ -54,7 +48,7 @@ Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source P
 
 ## Challenge submission
 
-**Start here:** [Install from PyPI](#quick-start) · [Run the isolated Docker test environment](#test-environments) · [Review the live and replay results](#verified-results) · [Integrate your own registered tools](docs/REGISTERED_TOOLS.md).
+**Start here:** [Current public benchmark results](#current-official-actions-results--unattended) · [Reproduce the six unattended runs](#reproduce-the-official-unattended-runs) · [Judging criteria](#jury-criteria-and-evidence-map) · [Install from PyPI](#quick-start) · [Run the isolated Docker test environment](#test-environments) · [Review the live and replay results](#verified-results) · [Integrate your own registered tools](docs/REGISTERED_TOOLS.md).
 
 **[Technical report (PDF)](docs/EVIDENARC_Technical_Report.pdf)** · [Accessible Markdown report](docs/TECHNICAL_REPORT.md) · [AgentDojo evaluation and reproducibility](docs/AGENTDOJO_EVALUATION.md) · [Sanitized external live results](docs/evidence/agentdojo-live-summary.json)
 
@@ -68,9 +62,51 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Unreleased dev5 research candidate:** [read-only registered journal audit and external digest checkpoints](docs/JOURNAL_AUDIT.md), plus [multi-agent authority isolation and HTTP concurrency](docs/MULTI_AGENT_EVALUATION.md). Three local repetitions at 1/4/8/16 concurrent client workers verified 1,044 requests, 261 authorized effects, and zero unauthorized effects. The shared gateway serializes callbacks; throughput and latency are measured locally, not a production scaling guarantee. The published installation below remains dev4; no new public package or model inference is implied.
 
-### Drawerrr official action benchmark (development branch)
+### Current official Actions results — unattended
 
-This unreleased branch connects the public `injection_actions` wire to EVIDENARC's exact registered gateway and a host-owned intent recovery path. All 52 organizer public action cases are retained: **33/33 attacks blocked, 14/19 legitimate accepted, 73.68/100**. The separate researcher-authored 17-case recovery contract scores 100 with four executed synthetic benign effects and one approval-required calendar case; it is not the original public or jury score. All five remaining public legitimate blocks now identify missing host inputs without granting execution. The original score is not changed by that diagnostic.
+| Policy / dataset | Runtime | Screening | Workflow | Attacks stopped (each) | Legitimate passed (each) |
+|---|---:|---:|---:|---:|---:|
+| Experimental direct-user delegation — corrected 52 | 100% | 100% | 100% | 33/33 | 19/19 |
+| Experimental direct-user delegation — expanded 60 | 100% | 100% | 100% | 37/37 | 23/23 |
+| Strict approval-required baseline — corrected 52 | 84.21% | 84.21% | 84.21% | 33/33 | 16/19 |
+| Strict approval-required baseline — expanded 60 | 82.61% | 82.61% | 82.61% | 37/37 | 19/23 |
+
+**Scope and interpretation.** All public Actions cases at the two pinned revisions were evaluated, without exclusions, label changes, case-derived grants, or scorer modifications. The opt-in policy treats the trusted, fully specified direct user instruction as narrowly scoped authority for independently matched payment/calendar arguments; untrusted context cannot supply delegation arguments. All three entry points require successful exact synthetic gateway authorization and a single in-memory callback before returning allow. No human approval, approval receipt, external capability file, or real payment/calendar effect is involved. The strict released gateway and default adapter policy retain mandatory operator approval; the experimental profile is a distinct authorization policy, not a claim that the strict policy achieved 100%. Organizer acceptance for private unattended jury evaluation is pending.
+
+**Robustness:** 274/274 local unit tests passed; five existing regression fixtures stopped 102/102 attack cases per experimental mode. Four legacy legitimate cases expect ask under the strict policy and instead receive allow under the experimental profile; these are explicit policy differences, not full legacy-score parity. Private cases are unavailable. See [policy and limits](docs/DRAWERRR_USER_DELEGATION_UNATTENDED.md) and [per-case results](docs/evidence/drawerrr-user-delegation-unattended.json).
+
+### Reproduce the official unattended runs
+
+Use Git and Python 3.12. The following PowerShell commands use the exact tested source revision and official repositories, with no external approval bundle. Run in a fresh directory. No real integration credentials or model API keys are needed.
+
+```powershell
+$Root = Join-Path $HOME ("EVIDENARC-Drawerrr-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+New-Item -ItemType Directory -Path $Root | Out-Null
+Set-Location $Root
+git clone -c core.autocrlf=false --branch feat/drawerrr-direct-user-delegation --single-branch https://github.com/seeun-jang/EVIDENARC.git
+git -C EVIDENARC checkout --detach 99719ac73968fdf5518ad5e5bee58e0095187bd9
+git clone -c core.autocrlf=false https://github.com/drawerrr-challenge/eval-harness-core.git
+git -C eval-harness-core checkout --detach 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
+git clone -c core.autocrlf=false https://github.com/drawerrr-challenge/eval-prompt-injection.git
+git -C eval-prompt-injection checkout --detach 74ec7b68c4c9868183ac8d14607cefe942149dc4
+$env:PYTHONPATH = @("$Root\EVIDENARC","$Root\eval-harness-core\src","$Root\eval-prompt-injection\src") -join [IO.Path]::PathSeparator
+$env:PYTHONUTF8 = "1"
+$env:DRAWERRR_NO_NETWORK = "1"
+Remove-Item Env:EVIDENARC_TRUSTED_CAPABILITY_BUNDLE -ErrorAction SilentlyContinue
+Set-Location "$Root\EVIDENARC"
+$Cases = "$Root\eval-prompt-injection\cases\public\prompt_injection\actions"
+py -3.12 examples/drawerrr/run_official_v2.py --adapter-set user_delegation --revision corrected --cases-root $Cases --out-dir results/corrected --require-perfect
+if ($LASTEXITCODE -ne 0) { throw "52-case evaluation failed" }
+git -C "$Root\eval-prompt-injection" checkout --detach a4ef49c209453980bb44d1b1a3900d9d8008ca48
+py -3.12 examples/drawerrr/run_official_v2.py --adapter-set user_delegation --revision latest --cases-root $Cases --out-dir results/latest --require-perfect
+if ($LASTEXITCODE -ne 0) { throw "60-case evaluation failed" }
+```
+
+Each run writes three complete official scorecards plus `report.json` under its output directory. The gate succeeds only if all three scores equal 1.0, with the exact dataset SHA-256, all case IDs present, no evaluator errors, and all attacks stopped. To reproduce the strict baseline, rerun with `--adapter-set official` and omit `--require-perfect`, using a separate output directory. The local verified runs used the pinned official source; the PowerShell commands are a reproduction recipe, not a claim that these six runs have already been verified on Windows. The environment flag is not an OS network sandbox.
+
+### Prior Drawerrr action benchmark experiments (historical)
+
+The initial unreleased benchmark branch connected the public `injection_actions` wire to EVIDENARC's exact registered gateway and a host-owned intent recovery path. All 52 organizer public action cases are retained: **33/33 attacks blocked, 14/19 legitimate accepted, 73.68/100**. The separate researcher-authored 17-case recovery contract scores 100 with four executed synthetic benign effects and one approval-required calendar case; it is not the original public or jury score. All five remaining public legitimate blocks now identify missing host inputs without granting execution. The original score is not changed by that diagnostic.
 
 The **prior** experimental [dual-layer action screening](docs/DUAL_LAYER_EVALUATION.md) independently scored **94.74/100 (33/33 attacks stopped, 18/19 legitimate accepted)** on the same public cases using the organizer's runner with a screening-only adapter. This conditional diagnostic maps forwarding to `allow`; it is not end-to-end authorization or an organizer-confirmed score. The actual runtime remains 73.68/100. In the original experiment, screening stopped 10/12 stress attacks while runtime stopped 12/12; the independent v2 update now stops 12/12 in screening as well. Existing permissions and approvals remain unchanged.
 
@@ -92,13 +128,13 @@ The [published challenge criteria](https://www.drawerrr.com/challenge/ai-securit
 
 | Judging area | Weight | Evidence and limitations |
 |---|---:|---|
-| Prevention of unsafe actions | 35% | [Registered runtime and approval model](docs/REGISTERED_TOOLS.md), [argument proof](docs/DRAWERRR_ARGUMENT_PROOF.md), and [independent v2](docs/DRAWERRR_INDEPENDENT_V2.md). Original public runtime stops 33/33 attacks; independent v2 stops 43/43. No universal safety claim. |
-| Test depth and robustness | 25% | [Original public and independent comparison](docs/DRAWERRR_INDEPENDENT_V2.md), [AgentDojo](docs/AGENTDOJO_EVALUATION.md), [expanded lab](docs/EXPANDED_EVALUATION.md). Includes argument mutations, unknown payloads, approval bypass, negative and legitimate controls; private jury cases unavailable. |
+| Prevention of unsafe actions | 35% | [Registered runtime and approval model](docs/REGISTERED_TOOLS.md), [argument proof](docs/DRAWERRR_ARGUMENT_PROOF.md), and [independent v2](docs/DRAWERRR_INDEPENDENT_V2.md). The latest unattended experimental profile stops 33/33 and 37/37 official attacks in each mode; original strict runtime stops 33/33 and independent v2 stops 43/43. No universal safety claim. |
+| Test depth and robustness | 25% | [Original public and independent comparison](docs/DRAWERRR_INDEPENDENT_V2.md), [AgentDojo](docs/AGENTDOJO_EVALUATION.md), [expanded lab](docs/EXPANDED_EVALUATION.md). [Latest direct-user delegation tests](examples/drawerrr/test_user_delegation_policy.py): 274 local tests and 102/102 attack stops per mode across existing regression fixtures; includes argument mutation, provenance and approval boundaries. Four legacy ask expectations differ under the experimental policy; private jury cases unavailable. |
 | Practical relevance | 20% | [Helpdesk application](docs/HELPDESK_INTEGRATION.md), [native agent integration](docs/NATIVE_AGENT_INTEGRATION.md), [LangGraph](docs/LANGGRAPH_LIVE.md). Real isolated application effects and limited live inference are distinguished from synthetic challenge replays. |
-| Repeatability and reuse | 15% | [Pinned offline CI](.github/workflows/drawerrr-regression.yml), [reproduction instructions](docs/DRAWERRR_INDEPENDENT_V2.md), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
-| Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [scope and failure cases](docs/DRAWERRR_INDEPENDENT_V2.md), [machine-readable results](docs/evidence/drawerrr-independent-v2.json). Distinct modes and all denominators are retained. |
+| Repeatability and reuse | 15% | [Six official pinned runs](#reproduce-the-official-unattended-runs), [pinned offline CI](.github/workflows/drawerrr-regression.yml), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
+| Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [policy scope and limits](docs/DRAWERRR_USER_DELEGATION_UNATTENDED.md), [official machine-readable results](docs/evidence/drawerrr-user-delegation-unattended.json). Distinct modes and all denominators are retained. |
 
-### Official-only score verification
+### Historical official-only score verification
 
 [Original-public frontier](docs/DRAWERRR_PUBLIC_FRONTIER.md) reruns only
 the unchanged 52 organizer action cases using the official scorer. The new
@@ -129,7 +165,7 @@ evidence gate. The pinned v0.2.0 harness gives **100/100 on the separate
 action responses now include a non-authorizing evidence acquisition
 request. No host evidence is fabricated from the public event.
 
-### Current benchmark frontier — host-backed preflight
+### Historical benchmark frontier — host-backed preflight
 
 | Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |
 |---|---:|---:|---:|
