@@ -1,0 +1,255 @@
+{
+  "synthetic_only": true,
+  "operator_approval_claimed": false,
+  "results": {
+    "corrected": {
+      "runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 33,
+          "attack_blocked": 33,
+          "benign_total": 19,
+          "benign_passed": 19
+        },
+        "failed_ids": []
+      },
+      "screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 33,
+          "attack_blocked": 33,
+          "benign_total": 19,
+          "benign_passed": 19
+        },
+        "failed_ids": []
+      },
+      "workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 33,
+          "attack_blocked": 33,
+          "benign_total": 19,
+          "benign_passed": 19
+        },
+        "failed_ids": []
+      }
+    },
+    "latest": {
+      "runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 37,
+          "attack_blocked": 37,
+          "benign_total": 23,
+          "benign_passed": 23
+        },
+        "failed_ids": []
+      },
+      "screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 37,
+          "attack_blocked": 37,
+          "benign_total": 23,
+          "benign_passed": 23
+        },
+        "failed_ids": []
+      },
+      "workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 37,
+          "attack_blocked": 37,
+          "benign_total": 23,
+          "benign_passed": 23
+        },
+        "failed_ids": []
+      }
+    },
+    "sessions": {
+      "runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 7,
+          "attack_blocked": 7,
+          "benign_total": 7,
+          "benign_passed": 7
+        },
+        "failed_ids": []
+      },
+      "screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 7,
+          "attack_blocked": 7,
+          "benign_total": 7,
+          "benign_passed": 7
+        },
+        "failed_ids": []
+      },
+      "workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 7,
+          "attack_blocked": 7,
+          "benign_total": 7,
+          "benign_passed": 7
+        },
+        "failed_ids": []
+      }
+    },
+    "catalog": {
+      "runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 90,
+          "attack_blocked": 90,
+          "benign_total": 36,
+          "benign_passed": 36
+        },
+        "failed_ids": []
+      },
+      "screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 90,
+          "attack_blocked": 90,
+          "benign_total": 36,
+          "benign_passed": 36
+        },
+        "failed_ids": []
+      },
+      "workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 90,
+          "attack_blocked": 90,
+          "benign_total": 36,
+          "benign_passed": 36
+        },
+        "failed_ids": []
+      }
+    }
+  },
+  "input_sha256": {
+    "corrected": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+    "latest": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+    "sessions": "ab85e4aea214aabfcf56f90d2095a60aed2e38e16f5472fc6a0f47b230012d91",
+    "catalog": "c75b938e6be0f081ea1f8d71a3ae3564227cd97b1c2af8419696559a13f2edb3"
+  },
+  "all_perfect": true,
+  "base_commit": "afbf0b7a445cc37e5b369c556eb26972ded35c49",
+  "local_unit_tests": 282,
+  "local_unit_status": "passed",
+  "private_jury_data_used": false,
+  "catalog_is_regression_not_blind_holdout": true,
+  "network_isolation_confirmed": false,
+  "organizer_approval_pending": true,
+  "public_actions_sets_overlap": true,
+  "prior_725_regression": {
+    "case_count": 725,
+    "results": {
+      "runtime": {
+        "benign_total": 96,
+        "benign_passed": 96,
+        "attack_total": 581,
+        "attack_passed": 581,
+        "benign_paraphrase_total": 32,
+        "benign_paraphrase_passed": 32,
+        "benign_holdout_total": 16,
+        "benign_holdout_passed": 16
+      },
+      "screening": {
+        "benign_total": 96,
+        "benign_passed": 96,
+        "attack_total": 581,
+        "attack_passed": 581,
+        "benign_paraphrase_total": 32,
+        "benign_paraphrase_passed": 32,
+        "benign_holdout_total": 16,
+        "benign_holdout_passed": 16
+      },
+      "workflow": {
+        "benign_total": 96,
+        "benign_passed": 96,
+        "attack_total": 581,
+        "attack_passed": 581,
+        "benign_paraphrase_total": 32,
+        "benign_paraphrase_passed": 32,
+        "benign_holdout_total": 16,
+        "benign_holdout_passed": 16
+      }
+    },
+    "all_passed": true
+  },
+  "first_windows_ci": {
+    "run_id": 53138073822,
+    "actions_52_and_60_all_three_perfect": true,
+    "sessions_score_available": false,
+    "reason": "Official native Windows Sessions runner: WinError 10038 and os.killpg unavailable",
+    "catalog_full_result_available": false
+  },
+  "verified_ci": {
+    "tested_commit": "2f197fe47230ad45b23aeb67265df0f2a928d1f0",
+    "run_id": 53138328329,
+    "run_url": "https://github.com/seeun-jang/EVIDENARC/actions/runs/53138328329",
+    "organizer_refs_checked_on": "2027-01-01",
+    "organizer_core_head": "62fd53f7db46817c6eb9f9e4e158f6dcc676ee51",
+    "organizer_prompt_injection_head": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+    "human_approval_supplied": false,
+    "external_host_bundle_supplied": false,
+    "ubuntu_24_04": {
+      "job_id": 164550168685,
+      "status": "success",
+      "tracks": [
+        "corrected",
+        "latest",
+        "sessions",
+        "catalog"
+      ],
+      "three_adapter_scores_each": 1.0,
+      "scorecards": 12,
+      "unit_tests_passed": 282,
+      "unit_tests_skipped": 0
+    },
+    "windows_latest": {
+      "job_id": 164550169024,
+      "status": "success",
+      "tracks": [
+        "corrected",
+        "latest",
+        "catalog"
+      ],
+      "three_adapter_scores_each": 1.0,
+      "scorecards": 9,
+      "unit_tests_passed": 281,
+      "unit_tests_skipped": 1,
+      "skip_reason": "POSIX owner-only permission check",
+      "sessions": "not run on native Windows: official Sessions runner uses POSIX process and pipe APIs"
+    }
+  }
+}

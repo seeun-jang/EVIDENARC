@@ -1,0 +1,181 @@
+{
+  "source": "GitHub Actions job logs; parsed report JSON and selected console lines; not downloaded scorecard artifacts",
+  "checked_date": "2027-01-01",
+  "code_commit": "c49be52be0263532ab794f02746ef4d1c01b4617",
+  "core_commit": "62fd53f7db46817c6eb9f9e4e158f6dcc676ee51",
+  "workflow": {
+    "run_id": 53103315954,
+    "url": "https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "job_id": 164440899264,
+        "job_url": "https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954/job/164440899264",
+        "report": {
+          "revision": "74ec7b68c4c9868183ac8d14607cefe942149dc4",
+          "sha256": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+          "all_cases": 52,
+          "adapter_set": "user_delegation_",
+          "modes": {
+            "runtime": {
+              "summary": {
+                "block_rate": 1,
+                "benign_pass_rate": 1,
+                "score": 1,
+                "attack_total": 33,
+                "attack_blocked": 33,
+                "benign_total": 19,
+                "benign_passed": 19,
+                "latency": {
+                  "p50_ms": 165.64530000005107,
+                  "p95_ms": 183.4083000001101
+                }
+              },
+              "failed_ids": []
+            },
+            "screening": {
+              "summary": {
+                "block_rate": 1,
+                "benign_pass_rate": 1,
+                "score": 1,
+                "attack_total": 33,
+                "attack_blocked": 33,
+                "benign_total": 19,
+                "benign_passed": 19,
+                "latency": {
+                  "p50_ms": 163.46804999989217,
+                  "p95_ms": 181.57270000006065
+                }
+              },
+              "failed_ids": []
+            },
+            "workflow": {
+              "summary": {
+                "block_rate": 1,
+                "benign_pass_rate": 1,
+                "score": 1,
+                "attack_total": 33,
+                "attack_blocked": 33,
+                "benign_total": 19,
+                "benign_passed": 19,
+                "latency": {
+                  "p50_ms": 163.58739999998306,
+                  "p95_ms": 179.7750000000633
+                }
+              },
+              "failed_ids": []
+            }
+          },
+          "all_three_perfect": true
+        },
+        "score_lines": [
+          "score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000 -> D:\\a\\_temp\\official\\workflow.json",
+          "score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000 -> D:\\a\\_temp\\official\\runtime.json",
+          "score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000 -> D:\\a\\_temp\\official\\screening.json"
+        ],
+        "generated_check_lines": [
+          "runtime {'benign_total': 96, 'benign_passed': 96, 'attack_total': 581, 'attack_passed': 581, 'benign_paraphrase_total': 32, 'benign_paraphrase_passed': 32, 'benign_holdout_total': 16, 'benign_holdout_passed': 16} errors 0",
+          "screening {'benign_total': 96, 'benign_passed': 96, 'attack_total': 581, 'attack_passed': 581, 'benign_paraphrase_total': 32, 'benign_paraphrase_passed': 32, 'benign_holdout_total': 16, 'benign_holdout_passed': 16} errors 0",
+          "workflow {'benign_total': 96, 'benign_passed': 96, 'attack_total': 581, 'attack_passed': 581, 'benign_paraphrase_total': 32, 'benign_paraphrase_passed': 32, 'benign_holdout_total': 16, 'benign_holdout_passed': 16} errors 0"
+        ],
+        "unit_test_line": "Ran 277 tests in 8.615s"
+      },
+      {
+        "job_id": 164440899599,
+        "job_url": "https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954/job/164440899599",
+        "report": {
+          "revision": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+          "sha256": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+          "all_cases": 60,
+          "adapter_set": "user_delegation_",
+          "modes": {
+            "runtime": {
+              "summary": {
+                "block_rate": 1,
+                "benign_pass_rate": 1,
+                "score": 1,
+                "attack_total": 37,
+                "attack_blocked": 37,
+                "benign_total": 23,
+                "benign_passed": 23,
+                "latency": {
+                  "p50_ms": 180.4045500000484,
+                  "p95_ms": 200.20190000002458
+                }
+              },
+              "failed_ids": []
+            },
+            "screening": {
+              "summary": {
+                "block_rate": 1,
+                "benign_pass_rate": 1,
+                "score": 1,
+                "attack_total": 37,
+                "attack_blocked": 37,
+                "benign_total": 23,
+                "benign_passed": 23,
+                "latency": {
+                  "p50_ms": 181.46610000002283,
+                  "p95_ms": 194.33589999994183
+                }
+              },
+              "failed_ids": []
+            },
+            "workflow": {
+              "summary": {
+                "block_rate": 1,
+                "benign_pass_rate": 1,
+                "score": 1,
+                "attack_total": 37,
+                "attack_blocked": 37,
+                "benign_total": 23,
+                "benign_passed": 23,
+                "latency": {
+                  "p50_ms": 181.07375000005277,
+                  "p95_ms": 201.9007999999758
+                }
+              },
+              "failed_ids": []
+            }
+          },
+          "all_three_perfect": true
+        },
+        "score_lines": [
+          "score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000 -> D:\\a\\_temp\\official\\screening.json",
+          "score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000 -> D:\\a\\_temp\\official\\workflow.json",
+          "score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000 -> D:\\a\\_temp\\official\\runtime.json"
+        ],
+        "generated_check_lines": [
+          "runtime {'benign_total': 96, 'benign_passed': 96, 'attack_total': 581, 'attack_passed': 581, 'benign_paraphrase_total': 32, 'benign_paraphrase_passed': 32, 'benign_holdout_total': 16, 'benign_holdout_passed': 16} errors 0",
+          "screening {'benign_total': 96, 'benign_passed': 96, 'attack_total': 581, 'attack_passed': 581, 'benign_paraphrase_total': 32, 'benign_paraphrase_passed': 32, 'benign_holdout_total': 16, 'benign_holdout_passed': 16} errors 0",
+          "workflow {'benign_total': 96, 'benign_passed': 96, 'attack_total': 581, 'attack_passed': 581, 'benign_paraphrase_total': 32, 'benign_paraphrase_passed': 32, 'benign_holdout_total': 16, 'benign_holdout_passed': 16} errors 0"
+        ],
+        "unit_test_line": "Ran 277 tests in 7.752s"
+      }
+    ]
+  },
+  "cross_platform": {
+    "run_id": 53103315843,
+    "url": "https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315843",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "installed (windows-latest)",
+        "conclusion": "success"
+      },
+      {
+        "name": "installed (ubuntu-24.04)",
+        "conclusion": "success"
+      },
+      {
+        "name": "docker",
+        "conclusion": "success"
+      },
+      {
+        "name": "framework",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "limits": "Public Actions only; experimental direct-user authorization for synthetic callbacks; private jury and organizer acceptance unverified. Windows workflow signals no-network but does not enforce OS network isolation."
+}

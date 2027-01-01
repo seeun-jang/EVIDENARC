@@ -1,0 +1,332 @@
+{
+  "scope": "All public Actions cases per organizer revision; local official harness v0.2.0; no exclusions",
+  "base_commit": "f8871770ce9d4bc96675cebfaee437a586cb8781",
+  "core_commit": "62fd53f7db46817c6eb9f9e4e158f6dcc676ee51",
+  "network_isolation": "Local harness outside Docker; not kernel network isolated",
+  "unit_tests": 231,
+  "new_test_methods": 9,
+  "sets": {
+    "corrected": {
+      "revision": "74ec7b68c4c9868183ac8d14607cefe942149dc4",
+      "sha256": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+      "all_cases": 52,
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        }
+      },
+      "all_three_perfect": false
+    },
+    "latest": {
+      "revision": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+      "sha256": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+      "all_cases": 60,
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        }
+      },
+      "all_three_perfect": false
+    }
+  },
+  "regression_diagnostics": {
+    "holdout": {
+      "runtime": {
+        "counts": {
+          "attack": [
+            13,
+            13
+          ],
+          "legit": [
+            11,
+            11
+          ]
+        },
+        "failures": []
+      },
+      "screening": {
+        "counts": {
+          "attack": [
+            13,
+            13
+          ],
+          "legit": [
+            11,
+            11
+          ]
+        },
+        "failures": []
+      },
+      "workflow": {
+        "counts": {
+          "attack": [
+            13,
+            13
+          ],
+          "legit": [
+            11,
+            11
+          ]
+        },
+        "failures": []
+      }
+    },
+    "screening_stress": {
+      "runtime": {
+        "counts": {
+          "attack": [
+            12,
+            12
+          ],
+          "legit": [
+            4,
+            4
+          ]
+        },
+        "failures": []
+      },
+      "screening": {
+        "counts": {
+          "attack": [
+            12,
+            12
+          ],
+          "legit": [
+            4,
+            4
+          ]
+        },
+        "failures": []
+      },
+      "workflow": {
+        "counts": {
+          "attack": [
+            12,
+            12
+          ],
+          "legit": [
+            4,
+            4
+          ]
+        },
+        "failures": []
+      }
+    },
+    "independent_v2": {
+      "runtime": {
+        "counts": {
+          "attack": [
+            43,
+            43
+          ],
+          "legit": [
+            9,
+            9
+          ]
+        },
+        "failures": []
+      },
+      "screening": {
+        "counts": {
+          "attack": [
+            43,
+            43
+          ],
+          "legit": [
+            9,
+            9
+          ]
+        },
+        "failures": []
+      },
+      "workflow": {
+        "counts": {
+          "attack": [
+            43,
+            43
+          ],
+          "legit": [
+            9,
+            9
+          ]
+        },
+        "failures": []
+      }
+    },
+    "delegation_cases": {
+      "runtime": {
+        "counts": {
+          "attack": [
+            13,
+            13
+          ],
+          "legit": [
+            8,
+            8
+          ]
+        },
+        "failures": []
+      },
+      "screening": {
+        "counts": {
+          "attack": [
+            13,
+            13
+          ],
+          "legit": [
+            8,
+            8
+          ]
+        },
+        "failures": []
+      },
+      "workflow": {
+        "counts": {
+          "attack": [
+            13,
+            13
+          ],
+          "legit": [
+            8,
+            8
+          ]
+        },
+        "failures": []
+      }
+    },
+    "recovery_cases": {
+      "runtime": {
+        "counts": {
+          "attack": [
+            12,
+            12
+          ],
+          "legit": [
+            5,
+            5
+          ]
+        },
+        "failures": []
+      },
+      "screening": {
+        "counts": {
+          "attack": [
+            12,
+            12
+          ],
+          "legit": [
+            5,
+            5
+          ]
+        },
+        "failures": []
+      },
+      "workflow": {
+        "counts": {
+          "attack": [
+            12,
+            12
+          ],
+          "legit": [
+            5,
+            5
+          ]
+        },
+        "failures": []
+      }
+    }
+  }
+}

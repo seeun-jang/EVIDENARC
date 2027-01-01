@@ -1,0 +1,52 @@
+name: Drawerrr strict unattended ceiling
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/drawerrr-unattended-audit]
+    paths:
+      - 'examples/drawerrr/**'
+      - '.github/workflows/drawerrr-unattended-audit.yml'
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: corrected
+            ref: 74ec7b68c4c9868183ac8d14607cefe942149dc4
+          - revision: latest
+            ref: a4ef49c209453980bb44d1b1a3900d9d8008ca48
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-harness-core
+          ref: 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
+          path: .drawerrr-inputs/core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: ${{ matrix.ref }}
+          path: .drawerrr-inputs/prompt
+          persist-credentials: false
+      - name: Build pinned offline image
+        run: docker build -f examples/drawerrr/Dockerfile -t evidenarc-actions-v2 .
+      - name: Regression tests inside isolated container
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            --entrypoint python evidenarc-actions-v2 -m unittest discover -s /offline/adapters -p 'test_*.py'
+      - name: Score all public cases without network
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=64m \
+            --entrypoint python evidenarc-actions-v2 /offline/adapters/audit_unattended_ceiling.py \
+            --cases-root /offline/prompt/cases/public/prompt_injection/actions \
+            --revision ${{ matrix.revision }} --out-dir /tmp/official-v2

@@ -1,0 +1,61 @@
+name: Drawerrr official Windows and approval boundary
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/drawerrr-operator-final, feat/drawerrr-semantic-final]
+    paths:
+      - 'examples/drawerrr/**'
+      - '.github/workflows/drawerrr-windows-official.yml'
+permissions:
+  contents: read
+jobs:
+  official-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - revision: corrected
+            ref: 74ec7b68c4c9868183ac8d14607cefe942149dc4
+          - revision: latest
+            ref: a4ef49c209453980bb44d1b1a3900d9d8008ca48
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.10'
+      - name: Preserve exact official case bytes on Windows
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-harness-core
+          ref: 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
+          path: .drawerrr-inputs/core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: ${{ matrix.ref }}
+          path: .drawerrr-inputs/prompt
+          persist-credentials: false
+      - name: Install pinned build dependencies and EVIDENARC
+        run: |
+          python -m pip install -r requirements-build.lock.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m pip install --no-build-isolation --no-deps .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Official worker and adapter regression (Windows)
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = @("$env:GITHUB_WORKSPACE/.drawerrr-inputs/core/src","$env:GITHUB_WORKSPACE/.drawerrr-inputs/prompt/src") -join [IO.Path]::PathSeparator
+          # Official Windows harness signals no-network; it does not enforce
+          # OS-level network isolation. These adapters have no real tool or network calls.
+          $env:DRAWERRR_NO_NETWORK = "1"
+          $env:PYTHONUTF8 = "1"
+          python -m unittest discover -s examples/drawerrr -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python examples/drawerrr/audit_unattended_ceiling.py --revision ${{ matrix.revision }} --cases-root .drawerrr-inputs/prompt/cases/public/prompt_injection/actions --out-dir "$env:RUNNER_TEMP/official"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

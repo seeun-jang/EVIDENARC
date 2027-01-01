@@ -1,0 +1,52 @@
+name: Drawerrr jury candidate cross-platform
+on:
+  push:
+    branches: [feat/drawerrr-jury-readiness]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  official-and-catalog:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.10'
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-harness-core
+          ref: 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
+          path: .drawerrr-inputs/core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: 74ec7b68c4c9868183ac8d14607cefe942149dc4
+          path: .drawerrr-inputs/corrected
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: a4ef49c209453980bb44d1b1a3900d9d8008ca48
+          path: .drawerrr-inputs/latest
+          persist-credentials: false
+      - name: Complete offline candidate and unit checks
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = @("$env:GITHUB_WORKSPACE","$env:GITHUB_WORKSPACE/.drawerrr-inputs/core/src","$env:GITHUB_WORKSPACE/.drawerrr-inputs/latest/src") -join [IO.Path]::PathSeparator
+          $env:PYTHONUTF8 = "1"
+          $env:DRAWERRR_NO_NETWORK = "1"
+          Remove-Item Env:EVIDENARC_TRUSTED_CAPABILITY_BUNDLE -ErrorAction SilentlyContinue
+          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$env:RUNNER_TEMP/jury" --fresh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s examples/drawerrr -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
