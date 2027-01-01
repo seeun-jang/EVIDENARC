@@ -71,3 +71,20 @@ Existing mandatory approval without a valid independent authorization cannot
 produce allow on the remaining three/four public allow-only cases. Changing
 that result without authority would weaken the existing policy. The prior
 candidate and published releases remain separate from this development branch.
+
+## Hosted Windows and alternative official command transport
+
+On 2027-01-01, both [Windows official host-launcher jobs](https://github.com/seeun-jang/EVIDENARC/actions/runs/53134574633) succeeded for the exact executable commit `080f51547b28f922f5b3db07bde18c2d0c50a521`.
+Job logs confirm all three strict mode scores on each dataset with both absent and empty authority; the independent fictional host lab and distinct direct-user experimental policy remain perfect. Both jobs report 281 unit tests passing. [Cross-platform package CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53134574516) passed Windows, Ubuntu, Docker, and framework jobs.
+
+The current upstream main refs still match the pinned core and expanded case revisions. The core's `runner.py` and `worker.py` supply one input and one output file per case; there is no interactive approval response in the Actions contract. The official `--command` transport inherits the host process environment just as the Python adapter path does, and cannot independently confer authority.
+
+A second local experiment used the unmodified official `--command` transport with the existing official worker and host capability adapter. It passed the same 12-case independent synthetic host lab at 100/100/100 and re-ran both full public case sets with **no authority** (84.21/84.21/84.21 and 82.61/82.61/82.61, all attacks stopped). It does not demonstrate a new official 100 score under the existing policy.
+
+For a host that already has permission to supply a bundle, the command template can call the stock worker, e.g. using Python from the active environment and the working directory at the repository root:
+
+```text
+python -m drawerrr_eval.worker --adapter examples/drawerrr/host_capability_runtime_adapter.py --input {input} --output {output} --method check
+```
+
+Substitute the corresponding screening/workflow adapter for each other mode; supply the trusted host bundle only in the evaluator-controlled environment. Do not issue or derive it from public case files. The alternative transport was tested locally, not in Windows CI. The official results and separate fictional results are preserved in [log-derived evidence](evidence/drawerrr-host-launcher-windows-command.json). No valid judge-provided bundle or private jury score has been observed.
