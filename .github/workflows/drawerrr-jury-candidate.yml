@@ -1,7 +1,7 @@
 name: Drawerrr jury candidate cross-platform
 on:
   push:
-    branches: [feat/drawerrr-jury-readiness]
+    branches: [feat/drawerrr-jury-readiness, feat/drawerrr-final-generalization]
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,7 +46,7 @@ jobs:
           $env:PYTHONUTF8 = "1"
           $env:DRAWERRR_NO_NETWORK = "1"
           Remove-Item Env:EVIDENARC_TRUSTED_CAPABILITY_BUNDLE -ErrorAction SilentlyContinue
-          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$env:RUNNER_TEMP/jury" --fresh
+          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$env:RUNNER_TEMP/jury" --fresh --generalization
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s examples/drawerrr -p 'test_*.py'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
