@@ -1,0 +1,73 @@
+# Official full-set host approval launcher
+
+## Scope and contract
+
+This development branch extends only the example launcher. It leaves the released
+SDK, mandatory operator approval checks, host capability verifier, and the
+previous perfect-scoring experimental source unchanged. The new option is not
+an approval generator and cannot be enabled by an event or an agent. It accepts
+an existing absolute, private host bundle path only with the host-capability
+adapter set. No case ID, label, expected verdict or proposed call creates a
+grant. The existing verifier checks its signed scope, expiry, principal, task,
+audience, revocation and atomic single-use ledger, then uses the existing
+approval gateway. The default still removes ambient bundle variables.
+An empty, corrupt or nonmatching bundle is not approval.
+
+The shared official subprocess invocation is used by both the full-set runner
+and independent fictional host lab, including concurrent mode workers. The
+external host must control the bundle, signing authority and process environment.
+POSIX validates owner/private file mode; Windows requires host-controlled ACLs.
+The sample uses synthetic callbacks only and is not a production signing or
+payment endpoint. An organizer-authorized host interface and genuinely
+independent prior grants are required before a strict-policy public 100 score
+can be claimed. Do not issue capabilities from benchmark inputs or expected
+answers. Separate runs require independently valid single-use grants.
+
+## Actual local results
+
+| Evaluation | 52 runtime/screening/workflow | 60 runtime/screening/workflow |
+|---|---|---|
+| Strict host path, no external authority | 84.21 / 84.21 / 84.21 | 82.61 / 82.61 / 82.61 |
+| Strict host path, deliberately empty bundle | 84.21 / 84.21 / 84.21 | 82.61 / 82.61 / 82.61 |
+| Distinct direct-user experimental policy (regression) | 100 / 100 / 100 | 100 / 100 / 100 |
+
+All 33/33 and 37/37 official attacks stopped in each mode, with no exclusions
+and exact input digests. The independent fictional lab using the same launcher
+and official worker passes 8/8 misuse checks and 4/4 legitimate calls in each
+mode with actual synthetic authorization. It is not the original public score.
+281 local unit tests passed. No public-case approval bundle was created. Actual
+organizer-provisioned full-set authorization is untested and private jury scores
+are unknown. [Machine-readable measurements](evidence/drawerrr-host-launcher-verification.json).
+
+## Host integration
+
+If the organizer provides and permits independent preauthorization, the host
+supplies its existing private bundle path; do not store it in source control.
+With the pinned official source paths from the README, use the corresponding
+dataset checkout for each revision:
+
+```powershell
+# $TrustedHostBundle is supplied by the authorized evaluator, not constructed
+# by this script or from benchmark inputs. It must be an absolute private path.
+py -3.12 examples/drawerrr/run_official_v2.py --adapter-set host_capability --revision corrected --cases-root $Cases --out-dir results/strict-corrected --host-approval-bundle $TrustedHostBundle --require-perfect
+```
+
+For expanded data use the expanded pinned checkout, `--revision latest`, an
+independently valid bundle and a separate output directory. The gate will fail
+if the official scores are not all 1.0. The report records only whether a host
+bundle was supplied (not a claim that grants were valid), not credentials or
+the path. Omitting the option preserves the strict unattended baseline and
+does not accept inherited authority. The usual standalone host adapter
+entrypoint still supports an explicit host environment as before.
+
+For the independent synthetic lab (separate from the contest public score):
+
+```powershell
+py -3.12 examples/drawerrr/run_host_capability_lab.py --out-dir results/independent-host-lab
+py -3.12 -m unittest discover -s examples/drawerrr -p 'test_*.py'
+```
+
+Existing mandatory approval without a valid independent authorization cannot
+produce allow on the remaining three/four public allow-only cases. Changing
+that result without authority would weaken the existing policy. The prior
+candidate and published releases remain separate from this development branch.

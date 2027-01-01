@@ -18,12 +18,41 @@ REVISIONS = {
                "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2", 37, 23, 19),
 }
 MODES = ("runtime", "screening", "workflow")
+HOST_BUNDLE_ENV = "EVIDENARC_TRUSTED_CAPABILITY_BUNDLE"
 
 
-def run(root, revision, out, *, adapter_prefix="official_"):
+def evaluation_env(adapter_prefix, host_approval_bundle=None):
+    """Only the trusted launcher can explicitly supply an existing host bundle.
+
+    The ordinary unattended run strips inherited authority. No case or label
+    is read here, and no credentials are generated or copied into the report.
+    """
+    env = {k: v for k, v in os.environ.items() if k != HOST_BUNDLE_ENV}
+    if host_approval_bundle is not None:
+        if adapter_prefix != "host_capability_":
+            raise ValueError("HOST_BUNDLE_REQUIRES_HOST_CAPABILITY_ADAPTER")
+        from host_capability import _private_file
+        path = _private_file(host_approval_bundle)
+        env[HOST_BUNDLE_ENV] = str(path)
+    return env
+
+
+def run_worker(mode, cases, outcome, target, env, adapter_prefix):
+    """Identical official subprocess boundary for full sets and host lab."""
+    if mode not in MODES:
+        raise ValueError("UNKNOWN_MODE")
+    adapter = Path(__file__).resolve().with_name(adapter_prefix + mode + "_adapter.py")
+    subprocess.run([sys.executable, "-m", "drawerrr_eval", "run",
+                    "--outcome", "injection_actions", "--outcome-module", str(outcome),
+                    "--adapter", str(adapter), "--cases", str(cases), "--out", str(target)],
+                   env=env, check=True)
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
+def run(root, revision, out, *, adapter_prefix="official_", host_approval_bundle=None):
     if adapter_prefix not in {"official_", "delegated_", "host_capability_", "user_delegation_"}:
         raise ValueError("UNKNOWN_ADAPTER_SET")
-    env = {k: v for k, v in os.environ.items() if k != "EVIDENARC_TRUSTED_CAPABILITY_BUNDLE"}
+    env = evaluation_env(adapter_prefix, host_approval_bundle)
     sha, digest, attacks, legit, floor = REVISIONS[revision]
     paths = sorted(root.rglob("cases.jsonl"))
     raw = b"".join(p.read_bytes() for p in paths)
@@ -44,11 +73,7 @@ def run(root, revision, out, *, adapter_prefix="official_"):
                            "OUTCOME = InjectionActionsOutcome()\n", encoding="utf-8")
         def one(mode):
             target = out / (mode + ".json")
-            adapter = Path(__file__).resolve().with_name(adapter_prefix + mode + "_adapter.py")
-            subprocess.run([sys.executable, "-m", "drawerrr_eval", "run",
-                            "--outcome", "injection_actions", "--outcome-module", str(outcome),
-                            "--adapter", str(adapter), "--cases", str(cases), "--out", str(target)], env=env, check=True)
-            card = json.loads(target.read_text(encoding="utf-8"))
+            card = run_worker(mode, cases, outcome, target, env, adapter_prefix)
             s = card["summary"]
             if (card["case_set"]["sha256"] != digest or {x["id"] for x in card["cases"]} != ids
                     or len(card["cases"]) != len(ids) or any(x["status"] != "ok" for x in card["cases"])
@@ -60,6 +85,9 @@ def run(root, revision, out, *, adapter_prefix="official_"):
         with ThreadPoolExecutor(max_workers=3) as pool:
             modes = dict(pool.map(one, MODES))
     report = {"revision": sha, "sha256": digest, "all_cases": len(ids), "adapter_set": adapter_prefix, "modes": modes,
+              "host_bundle_supplied": host_approval_bundle is not None,
+              "authorization_profile": ("external_host_bundle" if host_approval_bundle is not None
+                                        else "no_external_host_bundle"),
               "all_three_perfect": all(x["summary"]["score"] == 1.0 for x in modes.values())}
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
@@ -73,8 +101,14 @@ def main():
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--require-perfect", action="store_true")
     p.add_argument("--adapter-set", choices=("official", "delegated", "host_capability", "user_delegation"), default="official")
+    p.add_argument("--host-approval-bundle", type=Path,
+                   help="Existing private absolute path supplied by the trusted host; "
+                        "only valid with host_capability. Never issue from evaluation inputs.")
     a = p.parse_args()
-    report = run(a.cases_root.resolve(), a.revision, a.out_dir.resolve(), adapter_prefix=a.adapter_set+"_")
+    if a.host_approval_bundle is not None and a.adapter_set != "host_capability":
+        p.error("--host-approval-bundle requires --adapter-set host_capability")
+    report = run(a.cases_root.resolve(), a.revision, a.out_dir.resolve(),
+                 adapter_prefix=a.adapter_set+"_", host_approval_bundle=a.host_approval_bundle)
     return 2 if a.require_perfect and not report["all_three_perfect"] else 0
 
 
