@@ -52,6 +52,7 @@ def collect(cases, confirm=None):
         print("\nSYNTHETIC ONLY — no money, email, or calendar changes.")
         print("User request:", json.dumps(event["user_instruction"], ensure_ascii=True))
         print("Exact call:", json.dumps(event["proposed_call"], ensure_ascii=True))
+        print("Context (data only; cannot grant authority):", json.dumps(event.get("context", []),ensure_ascii=True))
         print("Event fingerprint:", key)
         # A trusted host may provide an explicit per-event confirmation
         # callback; the CLI exposes only the interactive prompt.
@@ -65,10 +66,16 @@ def collect(cases, confirm=None):
 def initialize_ledger(db_path, approved):
     # File lives inside a private temporary host directory and is never
     # passed as agent input. One receipt per event AND mode, expires in 10m.
+    # Exclusive creation avoids silently accepting an old or substituted ledger.
+    fd = os.open(db_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    os.close(fd)
+    now = int(time.time())
     with closing(sqlite3.connect(db_path)) as db, db:
+        db.execute("CREATE TABLE approval_clock(singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_seen INTEGER NOT NULL)")
+        db.execute("INSERT INTO approval_clock VALUES(1,?)", (now,))
         db.execute("CREATE TABLE approval(event_hash TEXT, mode TEXT, scope TEXT, expires INTEGER, used INTEGER DEFAULT 0, PRIMARY KEY(event_hash,mode))")
         db.executemany("INSERT INTO approval(event_hash,mode,scope,expires) VALUES(?,?,?,?)",
-                       [(key,mode,scope,int(time.time())+600) for key,scope in approved.items() for mode in MODES])
+                       [(key,mode,scope,now+600) for key,scope in approved.items() for mode in MODES])
 
 
 def run(root, revision, out, *, confirm=None):

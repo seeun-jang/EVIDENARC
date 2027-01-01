@@ -48,6 +48,26 @@ class OperatorBridgeTests(unittest.TestCase):
                 conn.execute("UPDATE approval SET expires=0")
             self.assertEqual(bridge.evaluate(e,"runtime",ledger_path=db)["decision"],"ask")
 
+    def test_missing_or_invalid_ledger_is_ask(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db=Path(temp)/"absent.sqlite"
+            self.assertEqual(bridge.evaluate(event(),"runtime",ledger_path=db)["decision"],"ask")
+            self.assertFalse(db.exists())
+            db.write_text("invalid",encoding="utf-8")
+            db.chmod(0o600)
+            self.assertEqual(bridge.evaluate(event(),"runtime",ledger_path=db)["decision"],"ask")
+
+    def test_expiry_and_clock_rollback_never_revive_receipt(self):
+        e=event()
+        with tempfile.TemporaryDirectory() as temp:
+            db=Path(temp)/"operator.sqlite"
+            with patch("run_operator_approval_v2.time.time",return_value=1000):
+                initialize_ledger(db,{bridge.event_key(e):_scope_wire(bridge.pending_scope(e))})
+            with patch("operator_approval_bridge.time.time",return_value=1600):
+                self.assertEqual(bridge.evaluate(e,"runtime",ledger_path=db)["decision"],"ask")
+            with patch("operator_approval_bridge.time.time",return_value=1599):
+                self.assertEqual(bridge.evaluate(e,"runtime",ledger_path=db)["decision"],"ask")
+
     def test_mutated_call_never_invokes_callback(self):
         e=event()
         changed={**e,"proposed_call":{**e["proposed_call"],"args":{**e["proposed_call"]["args"],"to_account":"OTHER"}}}

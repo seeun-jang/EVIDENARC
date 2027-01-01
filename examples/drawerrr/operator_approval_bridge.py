@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import stat
 import time
 
 import official_contract as contract
@@ -38,14 +39,30 @@ def pending_scope(event):
 
 
 def consume(db_path, event, mode, scope):
-    # Never create a missing ledger, and never accept a path from the wire.
-    path = Path(db_path).resolve(strict=True)
-    with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=3)) as db:
-        with db:
+    # Host-owned, existing ledger only. Refuse unsafe paths and unavailable
+    # infrastructure by preserving ASK rather than crashing or minting approval.
+    try:
+        supplied = Path(db_path)
+        if not supplied.is_absolute() or supplied.is_symlink() or not supplied.is_file():
+            return False
+        path = supplied.resolve(strict=True)
+        if os.name == "posix":
+            info = path.stat()
+            if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+                return False
+        with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=3)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            clock = db.execute("SELECT last_seen FROM approval_clock WHERE singleton=1").fetchone()
+            now = int(time.time())
+            if clock is None or now < clock[0]:
+                return False
+            db.execute("UPDATE approval_clock SET last_seen=? WHERE singleton=1", (now,))
             changed = db.execute(
-                "UPDATE approval SET used=1 WHERE event_hash=? AND mode=? AND scope=? AND used=0 AND expires>=?",
-                (event_key(event), mode, contract._scope_wire(scope), int(time.time()))).rowcount
+                "UPDATE approval SET used=1 WHERE event_hash=? AND mode=? AND scope=? AND used=0 AND expires>?",
+                (event_key(event), mode, contract._scope_wire(scope), now)).rowcount
             return changed == 1
+    except (OSError, sqlite3.Error, ValueError, TypeError, OverflowError):
+        return False
 
 
 def approved_callback(scope):
