@@ -74,12 +74,22 @@ def classify(scope):
 
 class DelegationAuthority:
     """Trusted host service. Key and database must not be agent-accessible."""
-    def __init__(self, db_path, *, key, issuer, clock=time.time):
+    def __init__(self, db_path, *, key, issuer, clock=time.time, open_existing=False):
         if type(key) is not bytes or len(key) < 32 or type(issuer) is not str or not _NAME.fullmatch(issuer):
             raise ValueError("INVALID_TRUSTED_AUTHORITY")
         self._key, self._issuer, self._db, self._clock = key, issuer, str(db_path), clock
-        with closing(sqlite3.connect(self._db)) as db, db:
+        self._existing_only = open_existing
+        if open_existing:
+            from pathlib import Path
+            self._db = Path(db_path).resolve(strict=True).as_uri() + "?mode=rw"
+            with closing(self._connect()) as db:
+                db.execute("SELECT id, manifest, remaining, revoked FROM capabilities LIMIT 0")
+            return
+        with closing(self._connect()) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS capabilities(id TEXT PRIMARY KEY, manifest TEXT NOT NULL, remaining INTEGER NOT NULL CHECK(remaining>=0), revoked INTEGER NOT NULL DEFAULT 0 CHECK(revoked IN(0,1)))")
+
+    def _connect(self, timeout=5):
+        return sqlite3.connect(self._db, uri=self._existing_only, timeout=timeout)
 
     def _sign(self, claims):
         return hmac.new(self._key, canonical(claims).encode(), hashlib.sha256).hexdigest()
@@ -90,6 +100,8 @@ class DelegationAuthority:
         This is an explicit preauthorization for one exact synthetic effect.
         Issuance is not called by evaluate(), check(), or case loading.
         """
+        if self._existing_only:
+            raise ValueError("CONSUMER_CANNOT_ISSUE")
         if (type(principal) is not str or not _NAME.fullmatch(principal)
                 or type(task) is not str or not _NAME.fullmatch(task)
                 or audience not in AUDIENCES or type(ttl) is not int or type(uses) is not int):
@@ -105,13 +117,13 @@ class DelegationAuthority:
                   "intent_sha256":digest(user_instruction), "scope":scope, "risk":risk.tier,
                   "issued":now, "expires":now+ttl, "uses":uses, "environment":"synthetic-only"}
         token = {"claims":claims, "signature":self._sign(claims)}
-        with closing(sqlite3.connect(self._db)) as db, db:
+        with closing(self._connect()) as db, db:
             db.execute("INSERT INTO capabilities(id,manifest,remaining) VALUES(?,?,?)",
                        (claims["id"],digest(claims),uses))
         return token
 
     def revoke(self, token_id):
-        with closing(sqlite3.connect(self._db)) as db, db:
+        with closing(self._connect()) as db, db:
             return db.execute("UPDATE capabilities SET revoked=1 WHERE id=?", (token_id,)).rowcount == 1
 
     def consume(self, token, event, scope, *, principal, task, audience):
@@ -140,7 +152,7 @@ class DelegationAuthority:
                 or type(c["id"]) is not str or not re.fullmatch(r"[0-9a-f]{32}",c["id"])):
             return False
         try:
-            with closing(sqlite3.connect(self._db, timeout=3)) as db, db:
+            with closing(self._connect(timeout=3)) as db, db:
                 # Recheck lifetime after acquiring the SQLite write lock. A
                 # capability that expired while waiting must not be redeemed.
                 db.execute("BEGIN IMMEDIATE")
