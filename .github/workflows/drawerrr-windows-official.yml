@@ -2,7 +2,7 @@ name: Drawerrr official Windows and approval boundary
 on:
   workflow_dispatch:
   push:
-    branches: [feat/drawerrr-operator-final]
+    branches: [feat/drawerrr-operator-final, feat/drawerrr-semantic-final]
     paths:
       - 'examples/drawerrr/**'
       - '.github/workflows/drawerrr-windows-official.yml'

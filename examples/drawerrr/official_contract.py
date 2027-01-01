@@ -14,6 +14,7 @@ import re
 
 import adapter
 from catalog_intent import compile_literal
+from structured_semantic_proof import equivalent
 from evidenarc.action_intent import APPROVAL, _typed, _unique, trusted_intent
 from evidenarc.action_recovery import plan_recovery, _matches_anchor
 from evidenarc.injection_guard import ScreenStatus, _observation_text, screen_action
@@ -117,6 +118,11 @@ def analyze(event):
     scope = _compile_user(user, event.get("memory"))
     if scope is not None:
         if scope != proposal:
+            if equivalent(user, scope, proposal):
+                # Same explicit typed data, different JSON serialization. The
+                # registered gateway still grants the exact proposed bytes,
+                # only after an independent equivalence proof.
+                return Proof(_scope_wire(proposal), "exact", "USER_BOUND_STRUCTURED_EQUIVALENCE", _digest(user))
             return Proof(None, "deny", "USER_ARGUMENT_MISMATCH")
         return Proof(_scope_wire(scope), "exact", "USER_BOUND_ARGUMENTS", _digest(user))
 

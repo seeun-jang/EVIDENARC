@@ -8,3 +8,9 @@ import host_capability
 
 def check(wire):
     return host_capability.check(wire, "runtime")
+
+
+def create_session(init=None):
+    """Use the existing exact, receipt-bound session gate; no auto-approval."""
+    from evidenarc.session_evidence import StrictSessionGuard
+    return StrictSessionGuard(init)
