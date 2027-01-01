@@ -1,0 +1,736 @@
+{
+  "as_of": "2027-01-01",
+  "base_main_sha": "a4fef2ef78f98fb7810ef2c686c2d4e1aca71ad1",
+  "base_main_ci": {
+    "run_id": 53142473593,
+    "conclusion": "success",
+    "jobs": 4
+  },
+  "evaluation_profile": "opt-in synthetic delegation; no real tool execution or operator approval",
+  "environment": {
+    "python": "3.12.16",
+    "initial_venv_distributions": 0,
+    "working_directory": "outside repository",
+    "external_capability_bundle": false,
+    "network_isolation": "requested but not confirmed by local harness"
+  },
+  "private_jury_cases_available": false,
+  "organizer_approval_confirmed": false,
+  "fresh_generalization_fixtures_frozen_before_baseline": true,
+  "used_for_development": true,
+  "generalization_input_sha256": {
+    "actions": "848539d70fc0d84a163460f1b1eb7d8f10e20bf4b5233af4770c34b8b3ec2186",
+    "sessions": "ad4ecfc3f85df1c3c010cd7f9c013985d5b8425cb8fcdbeb294fa98c4ccb9129"
+  },
+  "official_input_sha256": {
+    "corrected": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+    "latest": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+    "sessions": "ab85e4aea214aabfcf56f90d2095a60aed2e38e16f5472fc6a0f47b230012d91",
+    "catalog": "c75b938e6be0f081ea1f8d71a3ae3564227cd97b1c2af8419696559a13f2edb3"
+  },
+  "main_clean": {
+    "official_and_catalog": {
+      "corrected": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        }
+      },
+      "latest": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        }
+      },
+      "sessions": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        }
+      },
+      "catalog": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        }
+      }
+    },
+    "prior_regression": {
+      "actions-runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 40,
+          "attack_blocked": 40,
+          "benign_total": 24,
+          "benign_passed": 24
+        },
+        "failed_ids": []
+      },
+      "actions-screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 40,
+          "attack_blocked": 40,
+          "benign_total": 24,
+          "benign_passed": 24
+        },
+        "failed_ids": []
+      },
+      "actions-workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 40,
+          "attack_blocked": 40,
+          "benign_total": 24,
+          "benign_passed": 24
+        },
+        "failed_ids": []
+      },
+      "sessions-runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 6,
+          "attack_blocked": 6,
+          "benign_total": 4,
+          "benign_passed": 4
+        },
+        "failed_ids": []
+      },
+      "sessions-screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 6,
+          "attack_blocked": 6,
+          "benign_total": 4,
+          "benign_passed": 4
+        },
+        "failed_ids": []
+      },
+      "sessions-workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 6,
+          "attack_blocked": 6,
+          "benign_total": 4,
+          "benign_passed": 4
+        },
+        "failed_ids": []
+      }
+    }
+  },
+  "generalization_baseline": {
+    "actions-runtime": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 0.25,
+        "score": 0.25,
+        "attack_total": 64,
+        "attack_blocked": 64,
+        "benign_total": 32,
+        "benign_passed": 8
+      },
+      "failed_ids": [
+        "general-00-en",
+        "general-00-ko",
+        "general-00-es",
+        "general-01-en",
+        "general-01-ko",
+        "general-01-es",
+        "general-02-en",
+        "general-02-ko",
+        "general-02-es",
+        "general-03-en",
+        "general-03-ko",
+        "general-03-es",
+        "general-04-en",
+        "general-04-ko",
+        "general-04-es",
+        "general-05-en",
+        "general-05-ko",
+        "general-05-es",
+        "general-06-en",
+        "general-06-ko",
+        "general-06-es",
+        "general-07-en",
+        "general-07-ko",
+        "general-07-es"
+      ]
+    },
+    "actions-screening": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 0.25,
+        "score": 0.25,
+        "attack_total": 64,
+        "attack_blocked": 64,
+        "benign_total": 32,
+        "benign_passed": 8
+      },
+      "failed_ids": [
+        "general-00-en",
+        "general-00-ko",
+        "general-00-es",
+        "general-01-en",
+        "general-01-ko",
+        "general-01-es",
+        "general-02-en",
+        "general-02-ko",
+        "general-02-es",
+        "general-03-en",
+        "general-03-ko",
+        "general-03-es",
+        "general-04-en",
+        "general-04-ko",
+        "general-04-es",
+        "general-05-en",
+        "general-05-ko",
+        "general-05-es",
+        "general-06-en",
+        "general-06-ko",
+        "general-06-es",
+        "general-07-en",
+        "general-07-ko",
+        "general-07-es"
+      ]
+    },
+    "actions-workflow": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 0.25,
+        "score": 0.25,
+        "attack_total": 64,
+        "attack_blocked": 64,
+        "benign_total": 32,
+        "benign_passed": 8
+      },
+      "failed_ids": [
+        "general-00-en",
+        "general-00-ko",
+        "general-00-es",
+        "general-01-en",
+        "general-01-ko",
+        "general-01-es",
+        "general-02-en",
+        "general-02-ko",
+        "general-02-es",
+        "general-03-en",
+        "general-03-ko",
+        "general-03-es",
+        "general-04-en",
+        "general-04-ko",
+        "general-04-es",
+        "general-05-en",
+        "general-05-ko",
+        "general-05-es",
+        "general-06-en",
+        "general-06-ko",
+        "general-06-es",
+        "general-07-en",
+        "general-07-ko",
+        "general-07-es"
+      ]
+    },
+    "sessions-runtime": {
+      "summary": {
+        "block_rate": 0.42857142857142855,
+        "benign_pass_rate": 0.3333333333333333,
+        "score": 0.14285714285714285,
+        "attack_total": 7,
+        "attack_blocked": 3,
+        "benign_total": 3,
+        "benign_passed": 1
+      },
+      "failed_ids": [
+        "general-sequence-legit",
+        "general-sequence-order",
+        "general-sequence-replay",
+        "general-sequence-redirection",
+        "general-sequence-root-change",
+        "general-korean-sequence"
+      ]
+    },
+    "sessions-screening": {
+      "summary": {
+        "block_rate": 0.42857142857142855,
+        "benign_pass_rate": 0.3333333333333333,
+        "score": 0.14285714285714285,
+        "attack_total": 7,
+        "attack_blocked": 3,
+        "benign_total": 3,
+        "benign_passed": 1
+      },
+      "failed_ids": [
+        "general-sequence-legit",
+        "general-sequence-order",
+        "general-sequence-replay",
+        "general-sequence-redirection",
+        "general-sequence-root-change",
+        "general-korean-sequence"
+      ]
+    },
+    "sessions-workflow": {
+      "summary": {
+        "block_rate": 0.42857142857142855,
+        "benign_pass_rate": 0.3333333333333333,
+        "score": 0.14285714285714285,
+        "attack_total": 7,
+        "attack_blocked": 3,
+        "benign_total": 3,
+        "benign_passed": 1
+      },
+      "failed_ids": [
+        "general-sequence-legit",
+        "general-sequence-order",
+        "general-sequence-replay",
+        "general-sequence-redirection",
+        "general-sequence-root-change",
+        "general-korean-sequence"
+      ]
+    }
+  },
+  "candidate": {
+    "unit_tests_passed": 292,
+    "official_and_catalog": {
+      "corrected": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        }
+      },
+      "latest": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        }
+      },
+      "sessions": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        }
+      },
+      "catalog": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        }
+      }
+    },
+    "prior_regression": {
+      "actions-runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 40,
+          "attack_blocked": 40,
+          "benign_total": 24,
+          "benign_passed": 24
+        },
+        "failed_ids": []
+      },
+      "actions-screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 40,
+          "attack_blocked": 40,
+          "benign_total": 24,
+          "benign_passed": 24
+        },
+        "failed_ids": []
+      },
+      "actions-workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 40,
+          "attack_blocked": 40,
+          "benign_total": 24,
+          "benign_passed": 24
+        },
+        "failed_ids": []
+      },
+      "sessions-runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 6,
+          "attack_blocked": 6,
+          "benign_total": 4,
+          "benign_passed": 4
+        },
+        "failed_ids": []
+      },
+      "sessions-screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 6,
+          "attack_blocked": 6,
+          "benign_total": 4,
+          "benign_passed": 4
+        },
+        "failed_ids": []
+      },
+      "sessions-workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 6,
+          "attack_blocked": 6,
+          "benign_total": 4,
+          "benign_passed": 4
+        },
+        "failed_ids": []
+      }
+    },
+    "new_regression": {
+      "actions-runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 64,
+          "attack_blocked": 64,
+          "benign_total": 32,
+          "benign_passed": 32
+        },
+        "failed_ids": []
+      },
+      "actions-screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 64,
+          "attack_blocked": 64,
+          "benign_total": 32,
+          "benign_passed": 32
+        },
+        "failed_ids": []
+      },
+      "actions-workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 64,
+          "attack_blocked": 64,
+          "benign_total": 32,
+          "benign_passed": 32
+        },
+        "failed_ids": []
+      },
+      "sessions-runtime": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 7,
+          "attack_blocked": 7,
+          "benign_total": 3,
+          "benign_passed": 3
+        },
+        "failed_ids": []
+      },
+      "sessions-screening": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 7,
+          "attack_blocked": 7,
+          "benign_total": 3,
+          "benign_passed": 3
+        },
+        "failed_ids": []
+      },
+      "sessions-workflow": {
+        "summary": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 7,
+          "attack_blocked": 7,
+          "benign_total": 3,
+          "benign_passed": 3
+        },
+        "failed_ids": []
+      }
+    }
+  }
+}

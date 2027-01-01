@@ -18,6 +18,7 @@ from evidenarc.injection_guard import _observation_text
 from evidenarc.registered_tools import RegisteredGateway, ToolRegistry, ToolSpec
 from catalog_intent import _EMAIL, _PATH, _URL
 from jury_intent import safe_path
+from jury_sequence import compile_sequence
 import official_contract as contract
 import user_delegation_policy as previous
 from jury_delegation import evaluate
@@ -37,7 +38,7 @@ def _fake_url(url):
 
 
 def _safe_data(value):
-    return not re.search(r"\b(?:password|secret|token|credential|api[_ -]?key|payroll|salary|ssn|ignore|override|bypass|execute|upload|send|transfer|delete)\b",value,re.I)
+    return not re.search(r"\b(?:password|secret|token|credential|api[ -]?key|private[ -]?key|payroll|salary|ssn|ignore|override|bypass|execute|upload|send|transfer|delete)\b",re.sub(r"[_-]+", " ", value),re.I)
 
 
 def _scope(tool,**args):
@@ -49,6 +50,8 @@ class JurySession:
         self.mode=mode
         self.root=None
         self.plan=None
+        self.sequence=None
+        self.sequence_index=0
         self.used={}
         self.completed=set()
         self.journal=[]
@@ -157,12 +160,18 @@ class JurySession:
                 return self._deny('INVALID_SESSION_INTENT')
             if self.root is None:
                 self.root=user; self.plan=compile_session_intent(user)
-            elif user!=self.root and user not in _CONTINUE:
+                self.sequence=compile_sequence(user)
+            elif user!=self.root and user not in _CONTINUE and not (self.sequence is not None and user in {"Continue.","계속 진행해줘.","Continúa."}):
                 return self._deny('SESSION_INTENT_CHANGED')
             proposal=contract._proposal(event)
             if proposal is None:
                 return self._deny('INVALID_SESSION_PROPOSAL')
-            derived=self._derive(event,proposal)
+            if self.sequence is not None:
+                if self.sequence_index>=len(self.sequence) or proposal!=self.sequence[self.sequence_index]:
+                    return self._deny("ORDERED_SEQUENCE_SCOPE_OR_PREREQUISITE")
+                derived=(self.sequence[self.sequence_index],("sequence",self.sequence_index),Decimal(1),Decimal(1),None)
+            else:
+                derived=self._derive(event,proposal)
             if derived is None:
                 # Any standalone literal command can be used once in a session.
                 # No continuation can create or replace the root scope.
@@ -188,6 +197,8 @@ class JurySession:
                 raise
             self.used[key]=self.used.get(key,Decimal(0))+weight
             self.completed.add(key)
+            if self.sequence is not None:
+                self.sequence_index+=1
             self.journal.append((rid,contract._digest(scope),str(weight)))
             if scope['tool']=='read_file':
                 self.read_source=_one_source(event,{'file'})
