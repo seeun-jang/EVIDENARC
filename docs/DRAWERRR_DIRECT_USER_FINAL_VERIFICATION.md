@@ -1,4 +1,4 @@
-# Direct-user delegation v2 final local verification
+# Direct-user delegation v2 final local and hosted verification
 
 The experimental branch only, not the released SDK or the operator-approval
 policy. The private jury dataset is unavailable. This is not a jury score or
@@ -42,15 +42,12 @@ allow is not evidence of released-policy approval. No real effects occurred.
 
 The original official core and dataset pins are unchanged. No case exclusions,
 label changes, expected-answer lookup or external approval bundles. Local OS
-network isolation was not independently verified. Organizer approval of this
-experimental policy is pending, as is Windows verification of the final
-revision at the time of this local report.
+network isolation was not independently verified. Organizer approval of this experimental policy is pending. Both hosted Windows jobs passed on the exact candidate commit `c49be52be0263532ab794f02746ef4d1c01b4617` on 2027-01-01. Each emitted three perfect official score lines, a complete JSON summary with zero failed IDs, 277 passing unit tests, and 725 generated checks per mode with zero errors. [Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954) · [log-derived JSON](evidence/drawerrr-direct-user-windows-ci.json). [Cross-platform CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315843) also passed all four jobs.
 
 ## Reproduction
 
 Use the official pinned repositories and source paths in the README. For the
-final v2 revision use the branch commit containing this report, not the older
-v1 code pin in the historical recipe. Run the same two official commands
+final v2 revision use the immutable tested commit `c49be52be0263532ab794f02746ef4d1c01b4617` (also pinned in the README). Run the same two official commands
 with the matching dataset revisions. Additionally from the EVIDENARC checkout:
 
 ```powershell

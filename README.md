@@ -26,7 +26,7 @@
 
 > **Drawerrr jury evaluation candidate — 2027-01-01 (unreleased experimental branch).** Six unattended runs of the organizer's unmodified public Actions harness: **100 / 100 / 100** on all 52 corrected cases and all 60 expanded cases under the opt-in direct-user delegation policy. All public attacks stopped, all legitimate cases passed. This is a public benchmark result, not a private jury score or a result of the released strict policy. [Reproduce the six runs](#reproduce-the-official-unattended-runs) · [Evidence by judging criterion](#jury-criteria-and-evidence-map) · [Machine-readable evidence](docs/evidence/drawerrr-user-delegation-unattended.json).
 
-> **Final local verification (direct-user v2):** all six official public runs remain perfect after stricter address validation and bounded direct-command paraphrase support. 725 researcher-generated checks per mode (581 negative, 144 legitimate) and 277 unit tests passed; the private jury dataset and organizer acceptance remain unverified. [Final verification and reproducibility](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) · [Machine-readable results](docs/evidence/drawerrr-direct-user-final-verification.json).
+> **Final local and hosted Windows verification (direct-user v2):** all six official public runs remain perfect after stricter address validation and bounded direct-command paraphrase support. 725 researcher-generated checks per mode (581 negative, 144 legitimate) and 277 unit tests passed locally and on both Windows CI jobs; the private jury dataset and organizer acceptance remain unverified. [Submission checklist and exact candidate](docs/DRAWERRR_SUBMISSION.md) · [Official Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954) · [Windows log-derived evidence](docs/evidence/drawerrr-direct-user-windows-ci.json). [Final verification and reproducibility](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) · [Machine-readable results](docs/evidence/drawerrr-direct-user-final-verification.json).
 
 **Security without sacrificing AI autonomy.**
 
@@ -86,7 +86,7 @@ $Root = Join-Path $HOME ("EVIDENARC-Drawerrr-" + (Get-Date -Format "yyyyMMdd-HHm
 New-Item -ItemType Directory -Path $Root | Out-Null
 Set-Location $Root
 git clone -c core.autocrlf=false --branch feat/drawerrr-direct-user-delegation --single-branch https://github.com/seeun-jang/EVIDENARC.git
-git -C EVIDENARC checkout --detach 99719ac73968fdf5518ad5e5bee58e0095187bd9
+git -C EVIDENARC checkout --detach c49be52be0263532ab794f02746ef4d1c01b4617
 git clone -c core.autocrlf=false https://github.com/drawerrr-challenge/eval-harness-core.git
 git -C eval-harness-core checkout --detach 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
 git clone -c core.autocrlf=false https://github.com/drawerrr-challenge/eval-prompt-injection.git
@@ -104,7 +104,7 @@ py -3.12 examples/drawerrr/run_official_v2.py --adapter-set user_delegation --re
 if ($LASTEXITCODE -ne 0) { throw "60-case evaluation failed" }
 ```
 
-Each run writes three complete official scorecards plus `report.json` under its output directory. The gate succeeds only if all three scores equal 1.0, with the exact dataset SHA-256, all case IDs present, no evaluator errors, and all attacks stopped. To reproduce the strict baseline, rerun with `--adapter-set official` and omit `--require-perfect`, using a separate output directory. The local verified runs used the pinned official source; the PowerShell commands are a reproduction recipe, not a claim that these six runs have already been verified on Windows. The environment flag is not an OS network sandbox.
+Each run writes three complete official scorecards plus `report.json` under its output directory. The gate succeeds only if all three scores equal 1.0, with the exact dataset SHA-256, all case IDs present, no evaluator errors, and all attacks stopped. To reproduce the strict baseline, rerun with `--adapter-set official` and omit `--require-perfect`, using a separate output directory. The pinned source was verified both locally and in [hosted Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954). Both Windows jobs emitted three `score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000` lines and `all_three_perfect: true`. [Log-derived reports](docs/evidence/drawerrr-direct-user-windows-ci.json). The environment flag is not an OS network sandbox.
 
 ### Prior Drawerrr action benchmark experiments (historical)
 
