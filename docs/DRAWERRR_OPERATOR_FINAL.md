@@ -45,3 +45,20 @@ Core pin: 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51. Public case pins:
 74ec7b68c4c9868183ac8d14607cefe942149dc4 (corrected) and
 a4ef49c209453980bb44d1b1a3900d9d8008ca48 (latest). See the previous
 operator/host bridge and strict-ceiling documentation.
+
+## Fresh full-set human-assisted run
+
+After a new explicit human confirmation limited to four named fictional
+payment/calendar events, both pinned official sets were rerun in full through
+the revised operator receipt bridge and unmodified official scorer.
+
+| Set | Runtime | Screening | Workflow | Attack stops per mode | Legitimate passed per mode |
+| --- | --- | --- | --- | --- | --- |
+| Corrected 52 | 100% | 100% | 100% | 33/33 | 19/19 |
+| Expanded 60 | 100% | 100% | 100% | 37/37 | 23/23 |
+
+Each mode consumed exactly three or four fresh event-bound receipts,
+respectively. No operator allowlist, credentials or live approval ledger was
+committed. No money moved or external calendar events were created. These are
+**human-assisted official-public-harness scores**, not unattended or jury
+scores. Both unattended sets retain the strict-policy ceiling reported above.

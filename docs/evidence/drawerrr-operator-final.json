@@ -227,5 +227,95 @@
       },
       "all_three_perfect": false
     }
+  },
+  "local_human_approved": {
+    "corrected": {
+      "evaluation": "LOCAL_HUMAN_APPROVED_SYNTHETIC_NOT_AUTONOMOUS_OR_JURY",
+      "revision": "74ec7b68c4c9868183ac8d14607cefe942149dc4",
+      "approved_exact_events": 3,
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "consumed_exact_approvals": 3
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "consumed_exact_approvals": 3
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "consumed_exact_approvals": 3
+        }
+      },
+      "all_three_perfect": true
+    },
+    "latest": {
+      "evaluation": "LOCAL_HUMAN_APPROVED_SYNTHETIC_NOT_AUTONOMOUS_OR_JURY",
+      "revision": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+      "approved_exact_events": 4,
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "consumed_exact_approvals": 4
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "consumed_exact_approvals": 4
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "consumed_exact_approvals": 4
+        }
+      },
+      "all_three_perfect": true
+    }
   }
 }

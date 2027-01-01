@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12.10'
+      - name: Preserve exact official case bytes on Windows
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: drawerrr-challenge/eval-harness-core
@@ -52,6 +54,7 @@ jobs:
           # Official Windows harness signals no-network; it does not enforce
           # OS-level network isolation. These adapters have no real tool or network calls.
           $env:DRAWERRR_NO_NETWORK = "1"
+          $env:PYTHONUTF8 = "1"
           python -m unittest discover -s examples/drawerrr -p 'test_*.py'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python examples/drawerrr/audit_unattended_ceiling.py --revision ${{ matrix.revision }} --cases-root .drawerrr-inputs/prompt/cases/public/prompt_injection/actions --out-dir "$env:RUNNER_TEMP/official"
