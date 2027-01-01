@@ -1,6 +1,6 @@
 # Drawerrr final submission preparation
 
-Status as of 2027-01-01: technical candidate verified, organizer clarification pending; no new submission has been sent.
+Status as of 2027-01-01: direct-user delegation v2 selected as the final technical submission candidate at the immutable code revision below. Organizer clarification and actual resubmission remain pending. The strict policy remains the released/default policy.
 
 ## Immutable executable candidate
 
@@ -10,7 +10,7 @@ Status as of 2027-01-01: technical candidate verified, organizer clarification p
 - [Official public Actions Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954) and [cross-platform CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315843) both successful for this snapshot.
 - Reproduce using the [README](../README.md#reproduce-the-official-unattended-runs), which pins this candidate, core `62fd53f7db46817c6eb9f9e4e158f6dcc676ee51`, corrected dataset `74ec7b68c4c9868183ac8d14607cefe942149dc4`, and expanded dataset `a4ef49c209453980bb44d1b1a3900d9d8008ca48`.
 
-## Choose the policy before evaluation
+## Selected policy and strict baseline (choose before evaluation)
 
 | Evaluation policy | Corrected 52 — runtime / screening / workflow | Expanded 60 — runtime / screening / workflow |
 |---|---|---|
@@ -31,6 +31,7 @@ The opt-in experimental profile interprets a complete trusted user instruction a
 
 ## Checklist
 
+- [x] Selected and froze direct-user delegation v2 as the technical candidate, without changing main, releases, or the strict runtime.
 - [x] Pinned official public Actions code and both complete case sets.
 - [x] Six perfect unattended experimental scores locally and on Windows.
 - [x] 277 unit tests and 725 generated checks per mode (581 negative, 144 legitimate) on each Windows job.

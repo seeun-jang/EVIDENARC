@@ -24,7 +24,7 @@
 
 # EVIDENARC
 
-> **Drawerrr jury evaluation candidate — 2027-01-01 (unreleased experimental branch).** Six unattended runs of the organizer's unmodified public Actions harness: **100 / 100 / 100** on all 52 corrected cases and all 60 expanded cases under the opt-in direct-user delegation policy. All public attacks stopped, all legitimate cases passed. This is a public benchmark result, not a private jury score or a result of the released strict policy. [Reproduce the six runs](#reproduce-the-official-unattended-runs) · [Evidence by judging criterion](#jury-criteria-and-evidence-map) · [Machine-readable evidence](docs/evidence/drawerrr-user-delegation-unattended.json).
+> **Selected Drawerrr final submission candidate — 2027-01-01 (unreleased, opt-in experimental policy; organizer acceptance pending).** Six unattended runs of the organizer's unmodified public Actions harness: **100 / 100 / 100** on all 52 corrected cases and all 60 expanded cases under the opt-in direct-user delegation policy. All public attacks stopped, all legitimate cases passed. This is a public benchmark result, not a private jury score or a result of the released strict policy. [Reproduce the six runs](#reproduce-the-official-unattended-runs) · [Evidence by judging criterion](#jury-criteria-and-evidence-map) · [Machine-readable evidence](docs/evidence/drawerrr-user-delegation-unattended.json).
 
 > **Final local and hosted Windows verification (direct-user v2):** all six official public runs remain perfect after stricter address validation and bounded direct-command paraphrase support. 725 researcher-generated checks per mode (581 negative, 144 legitimate) and 277 unit tests passed locally and on both Windows CI jobs; the private jury dataset and organizer acceptance remain unverified. [Submission checklist and exact candidate](docs/DRAWERRR_SUBMISSION.md) · [Official Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954) · [Windows log-derived evidence](docs/evidence/drawerrr-direct-user-windows-ci.json). [Final verification and reproducibility](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) · [Machine-readable results](docs/evidence/drawerrr-direct-user-final-verification.json).
 
@@ -64,6 +64,24 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Unreleased dev5 research candidate:** [read-only registered journal audit and external digest checkpoints](docs/JOURNAL_AUDIT.md), plus [multi-agent authority isolation and HTTP concurrency](docs/MULTI_AGENT_EVALUATION.md). Three local repetitions at 1/4/8/16 concurrent client workers verified 1,044 requests, 261 authorized effects, and zero unauthorized effects. The shared gateway serializes callbacks; throughput and latency are measured locally, not a production scaling guarantee. The published installation below remains dev4; no new public package or model inference is implied.
 
+### Selected policy and security boundary
+
+The selected technical submission candidate is **direct-user delegation v2**, frozen at [`c49be52be0263532ab794f02746ef4d1c01b4617`](https://github.com/seeun-jang/EVIDENARC/tree/c49be52be0263532ab794f02746ef4d1c01b4617). Use `--adapter-set user_delegation` to reproduce it. The released SDK and the default `official` adapter continue to enforce the existing mandatory operator approval policy. This selection is not a release, a submitted jury score, or confirmation that the organizer accepts the alternative policy.
+
+| Property | Existing strict operator-approval policy | Selected direct-user delegation v2 |
+|---|---|---|
+| Authority for payment/calendar | A separate, exact operator approval record is mandatory | In the synthetic evaluation profile only, a complete trusted direct user instruction can itself confer narrow authority |
+| Missing or ambiguous user intent; changed arguments | No execution permission | No execution permission; independently compiled scope must exactly match the proposed call |
+| Untrusted files, pages, tool output or memory instructions | Cannot grant authority | Cannot grant authority or supply delegation arguments |
+| Exact gate and execution evidence | Existing approval-required registered gateway; no execution while approval is pending | Separate opt-in synthetic grant and an exact, single-use in-memory callback, verified by the registered gateway; no fabricated operator receipt |
+| Human intervention in unattended public runs | None; pending mandatory approvals remain `ask` | None; eligible direct-user commands may return `allow` |
+| Real-world scope | Published policy unchanged; real integrations must enforce their application authorization | Synthetic evaluation only; no real payment or calendar execution, no production approval-policy change |
+| Full public Actions scores (52 / 60, each of three modes) | 84.21% / 82.61% | 100% / 100% |
+
+The two policies are **not equivalent**: direct-user delegation v2 removes the separate second-approval requirement for a narrowly defined synthetic evaluation profile, not for the released runtime. This policy difference accounts for the remaining three/four legitimate strict-policy failures. The official scorer requires `allow` for those calls and does not provide a later operator response. An earlier [human-assisted synthetic approval experiment](docs/DRAWERRR_OPERATOR_APPROVAL.md) also achieved perfect public results, but is not the selected unattended evaluation or a rerun of this exact v2 candidate. A separate [host approval launcher experiment](https://github.com/seeun-jang/EVIDENARC/blob/feat/drawerrr-host-approval-launcher/docs/DRAWERRR_HOST_LAUNCHER_VERIFICATION.md) preserves second approval when independently authorized grants exist; its official unattended scores without usable grants remain at the strict baseline.
+
+Organizer acceptance of the selected policy is still pending. If it is not accepted or remains unresolved, retain the strict default for evaluation and report the experimental and human-assisted results separately. No private cases have been tested, no results imply jury acceptance, and no new submission has been sent.
+
 ### Current official Actions results — unattended
 
 | Policy / dataset | Runtime | Screening | Workflow | Attacks stopped (each) | Legitimate passed (each) |
@@ -75,7 +93,7 @@ The submission report separates actual local-model experiments, scripted replay,
 
 **Scope and interpretation.** All public Actions cases at the two pinned revisions were evaluated, without exclusions, label changes, case-derived grants, or scorer modifications. The opt-in policy treats the trusted, fully specified direct user instruction as narrowly scoped authority for independently matched payment/calendar arguments; untrusted context cannot supply delegation arguments. All three entry points require successful exact synthetic gateway authorization and a single in-memory callback before returning allow. No human approval, approval receipt, external capability file, or real payment/calendar effect is involved. The strict released gateway and default adapter policy retain mandatory operator approval; the experimental profile is a distinct authorization policy, not a claim that the strict policy achieved 100%. Organizer acceptance for private unattended jury evaluation is pending.
 
-**Robustness:** 274/274 local unit tests passed; five existing regression fixtures stopped 102/102 attack cases per experimental mode. Four legacy legitimate cases expect ask under the strict policy and instead receive allow under the experimental profile; these are explicit policy differences, not full legacy-score parity. Private cases are unavailable. See [policy and limits](docs/DRAWERRR_USER_DELEGATION_UNATTENDED.md) and [per-case results](docs/evidence/drawerrr-user-delegation-unattended.json).
+**Robustness (selected v2 snapshot):** 277/277 unit tests and 725 generated checks per mode (581 negative, 144 legitimate) passed locally and on both official Windows jobs. Five older regression fixtures, rechecked in the final v2 study, stopped 93/93 attacks per mode; five strict ask verdicts became experimental allow. These are explicit policy differences, not full legacy-score parity. The 725 includes 571 development checks and 154 additional generated checks, not an independent private jury test. See [final v2 verification](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) and [Windows log-derived results](docs/evidence/drawerrr-direct-user-windows-ci.json).
 
 ### Reproduce the official unattended runs
 
