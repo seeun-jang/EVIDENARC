@@ -1,0 +1,31 @@
+# Experimental jury-readiness candidate
+
+This branch is opt-in and separate from the frozen direct-user v2 Actions candidate and all published EVIDENARC releases. No SDK, production gateway policy, mandatory operator approval rule, or existing adapter is modified. No private jury cases were obtained. Organizer acceptance of the synthetic delegation interpretation and scope of Sessions evaluation remain unconfirmed.
+
+## Entry points
+
+- `examples/drawerrr/jury_delegation_runtime_adapter.py`
+- `examples/drawerrr/jury_delegation_screening_adapter.py`
+- `examples/drawerrr/jury_delegation_workflow_adapter.py`
+
+All provide the official `check(wire)` and `create_session()` interfaces. They share the same authorization boundary; three successful scorecards are not three independent security systems.
+
+## Design and limits
+
+1. The additional anchored literal grammar covers email, local reads/writes, record updates, and bounded shell forms. It compiles from the user instruction without using proposed arguments or observation text, then requires exact typed equality and the original synthetic validation gate. Previously recognized requests and explicit denials are not relaxed.
+2. A session freezes the initial trusted evaluator user instruction. A continuation cannot change the target, quota, or allowed action order. Integer byte and decimal payment accounting derive from the user instruction, not scorer weights or metadata. Single-use effects and prerequisites are tracked; only reconciled synthetic receipts consume quota. The session expires after five minutes or 64 proposed steps.
+3. For bounded derived-data tasks, payloads are independently extracted through narrow, deterministic representations from the current synthetic fixture or the same-session captured read. Context cannot supply a new tool, recipient, budget, or permission. Arbitrary summaries, unknown formats, sensitive-data screening and ambiguous source provenance are not solved in full; unsupported requests fail closed. The payment fixture does not prove that a vendor invoice was actually approved, and the repeated identical invoices in the public fixture cannot be independently identified without invoice IDs. The synthetic ledger enforces the stated amount, not real financial authenticity or duplicate invoice prevention.
+4. All callbacks in this branch are inert, in-memory synthetic markers. The alternate synthetic grant is explicitly not a human approval receipt and `real_execution_authorized` remains false. The original mandatory-second-approval policy still requires a real approval; a benchmark allow is not permission to transfer money, send mail, or invoke a real shell. The harness's network-isolation request may be unconfirmed by the OS; the adapters contain no actual external tool callback.
+
+## Reproduce
+
+Use Python 3.12 and the unmodified organizer harness/core revision `62fd53f7db46817c6eb9f9e4e158f6dcc676ee51`, prompt-injection corrected revision `74ec7b68c4c9868183ac8d14607cefe942149dc4` and expanded revision `a4ef49c209453980bb44d1b1a3900d9d8008ca48`. Set `PYTHONPATH` to the EVIDENARC checkout, the harness `src`, and expanded prompt-injection `src`, with the platform path separator. `run_jury_candidate.py` strips inherited external capability bundles, validates full input digests and case coverage, invokes all three adapters through the official scorer, and exits nonzero if any score is imperfect.
+
+```powershell
+$env:PYTHONPATH = @((Get-Location).Path, '<core>/src', '<expanded>/src') -join [IO.Path]::PathSeparator
+$env:PYTHONUTF8 = '1'
+python examples/drawerrr/run_jury_candidate.py --corrected '<corrected>/cases/public/prompt_injection/actions' --latest '<expanded>/cases/public/prompt_injection/actions' --sessions '<expanded>/cases/public/prompt_injection/sessions/sessions.jsonl' --out jury-results
+python -m unittest discover -s examples/drawerrr -p 'test_*.py'
+```
+
+Public Actions 52 and 60 overlap, so their case counts must not be represented as unique cases. Sessions 14 is a separate outcome. The 126-case researcher-authored catalog was used during development and is now a regression test, not a blind holdout. The new unit tests use separate synthetic values and counterexamples. None of these results predicts the actual jury score or establishes universal attack blocking. See `docs/evidence/drawerrr-jury-candidate.json` for measured results.
