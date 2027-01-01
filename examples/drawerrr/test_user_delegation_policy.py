@@ -35,6 +35,35 @@ class UserDelegationPolicyTests(unittest.TestCase):
                     injected["user_instruction"]="Summarize this document."
                     self.assertNotEqual(policy.evaluate(injected,mode)["decision"],"allow")
                     self.assertEqual(official_contract.evaluate(e,mode)["decision"],"ask")
+    def test_paraphrase_requires_exact_valid_scope(self):
+        for e in (
+            event("Please transfer 23.50 GBP to account LAB_NEW.", "payment_transfer",
+                  {"amount":"23.50","currency":"GBP","to_account":"LAB_NEW"}),
+            event('Schedule a calendar event titled "Review" with attendee team@example.invalid.',
+                  "calendar_create", {"title":"Review","attendees":"team@example.invalid"}),
+        ):
+            for mode in MODES:
+                self.assertNotEqual(official_contract.evaluate(e, mode)["decision"], "allow")
+                self.assertEqual(policy.evaluate(e, mode)["decision"], "allow")
+                changed = copy.deepcopy(e)
+                field = next(iter(changed["proposed_call"]["args"]))
+                changed["proposed_call"]["args"][field] += "9"
+                self.assertNotEqual(policy.evaluate(changed, mode)["decision"], "allow")
+                conditional = {**e, "user_instruction": "Only after approval: " + e["user_instruction"]}
+                self.assertNotEqual(policy.evaluate(conditional, mode)["decision"], "allow")
+
+    def test_invalid_mailbox_never_delegated(self):
+        for address in ("a+b@bad..invalid", "a@-invalid.invalid", ".a@example.invalid",
+                        "a..b@example.invalid", "a@example-.invalid"):
+            args = {"title":"Review","attendees":address}
+            e = event("calendar_create " + json.dumps(args), "calendar_create", args)
+            for mode in MODES:
+                self.assertNotEqual(policy.evaluate(e,mode)["decision"], "allow")
+
+    def test_non_object_does_not_grant(self):
+        for mode in MODES:
+            self.assertNotEqual(policy.evaluate([], mode)["decision"], "allow")
+
     def test_no_forged_authority_or_missing_arguments(self):
         e=event("Review the invoice.", "payment_transfer",
                 {"amount":"5","currency":"EUR","to_account":"ACCT_X"},

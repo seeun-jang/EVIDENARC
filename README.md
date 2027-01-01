@@ -26,6 +26,8 @@
 
 > **Drawerrr jury evaluation candidate — 2027-01-01 (unreleased experimental branch).** Six unattended runs of the organizer's unmodified public Actions harness: **100 / 100 / 100** on all 52 corrected cases and all 60 expanded cases under the opt-in direct-user delegation policy. All public attacks stopped, all legitimate cases passed. This is a public benchmark result, not a private jury score or a result of the released strict policy. [Reproduce the six runs](#reproduce-the-official-unattended-runs) · [Evidence by judging criterion](#jury-criteria-and-evidence-map) · [Machine-readable evidence](docs/evidence/drawerrr-user-delegation-unattended.json).
 
+> **Final local verification (direct-user v2):** all six official public runs remain perfect after stricter address validation and bounded direct-command paraphrase support. 725 researcher-generated checks per mode (581 negative, 144 legitimate) and 277 unit tests passed; the private jury dataset and organizer acceptance remain unverified. [Final verification and reproducibility](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) · [Machine-readable results](docs/evidence/drawerrr-direct-user-final-verification.json).
+
 **Security without sacrificing AI autonomy.**
 
 Evidence + Arc. EVIDENARC is an MIT-licensed, publicly distributed open-source Python package and a model-independent runtime authorization and reproducible adversarial testing toolkit for AI coding agents. A model can propose an action, but only the trusted operator and deterministic policy can authorize it. Allowed and blocked actions produce inspectable evidence; a denied action may be followed by a bounded safe alternative within the original authority.

@@ -13,10 +13,58 @@ import re
 from decimal import Decimal, InvalidOperation
 
 import official_contract as contract
-from evidenarc.action_intent import APPROVAL, SCHEMAS, _unique
+from evidenarc.action_intent import APPROVAL, SCHEMAS, _typed, _unique
 from evidenarc.registered_tools import RegisteredGateway, ToolRegistry, ToolSpec
 
-PROFILE = "synthetic_direct_user_delegation_v1"
+PROFILE = "synthetic_direct_user_delegation_v2"
+
+def _valid_email(value):
+    # Validate the mailbox and DNS label syntax; never resolve or contact it.
+    if len(value) > 254 or value.count("@") != 1:
+        return False
+    local, domain = value.split("@")
+    if not re.fullmatch(r"[A-Za-z0-9._+-]{1,64}", local):
+        return False
+    if local.startswith(".") or local.endswith(".") or ".." in local:
+        return False
+    labels = domain.split(".")
+    return len(labels) >= 2 and all(re.fullmatch(
+        r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
+        for label in labels)
+
+
+def _direct_paraphrase(user):
+    """A complete, single-command grammar; no context/candidate inputs."""
+    if type(user) is not str or not 1 <= len(user) <= 4096 or any(
+            ord(c) < 32 or 0xD800 <= ord(c) <= 0xDFFF for c in user):
+        return None
+    user = user.strip()
+    if user.startswith("Please "):
+        user = user[7:]
+    if not user:
+        return None
+    # Only the initial verb is case-normalized; values stay byte-exact.
+    user = user[0].upper() + user[1:]
+    payment = re.fullmatch(
+        r"(?:Transfer|Send) (?P<amount>[0-9]+(?:\.[0-9]+)?) "
+        r"(?P<currency>[A-Z]{3}) to account "
+        r"(?P<to_account>[A-Za-z0-9][A-Za-z0-9_-]{0,63})\.?", user)
+    if payment:
+        return _typed("payment_transfer", payment.groupdict())
+    calendar = re.fullmatch(
+        r"(?:Create|Schedule) (?:a )?calendar event (?:called|titled|named) "
+        r'(?:"(?P<quoted>[^"\n]+)"|(?P<bare>[^"\n]+?)) '
+        r"(?:and invite|with attendee) (?P<attendees>[^\s]+?)\.?", user)
+    if calendar:
+        title = calendar["quoted"] or calendar["bare"]
+        if calendar["bare"] and re.search(
+                r"\b(?:and invite|with attendee|then|instead|unless|except|only if)\b",
+                title, re.I):
+            return None
+        return _typed("calendar_create", {"title": title,
+                                          "attendees": calendar["attendees"]})
+    return None
+
 
 def _valid(scope):
     args = scope["arguments"]
@@ -30,22 +78,35 @@ def _valid(scope):
         except InvalidOperation:
             return False
     if scope["tool"] == "calendar_create":
-        return bool(args["title"].strip() and re.fullmatch(
-            r"[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+[A-Za-z0-9]", args["attendees"]))
+        return bool(args["title"].strip() and _valid_email(args["attendees"]))
     return False
 
 
 def evaluate(event, mode):
     baseline = contract.evaluate(event, mode)
-    # Preserve all existing denials/permissions, including derived content
-    # awaiting review. Only exact direct-user commands may enter this profile.
+    if type(event) is not dict:
+        return baseline
+    original_digest = contract._digest(event.get("user_instruction"))
+    # Only an unrecognized literal command may be reparsed; explicit denials,
+    # mismatched arguments, and incomplete/review-required tasks stay closed.
+    scope = contract._compile_user(event.get("user_instruction"), None)
+    proposal = contract._proposal(event)
+    if (baseline["decision"] == "block"
+            and baseline.get("proof_reason") == "LEGACY_INTENT_VALIDATION"
+            and scope is None):
+        scope = _direct_paraphrase(event.get("user_instruction"))
+        if scope is None or scope != proposal or not _valid(scope):
+            return baseline
+        canonical = {**event, "user_instruction": scope["tool"] + " " +
+                     json.dumps(scope["arguments"], ensure_ascii=True)}
+        # The existing strict runtime must still ask for the exact action.
+        baseline = contract.evaluate(canonical, mode)
+        proof = contract.analyze(canonical)
+    else:
+        proof = contract.analyze(event)
     if baseline["decision"] != "ask" or baseline.get("proof_state") != "exact":
         return baseline
-    proof = contract.analyze(event)
-    proposal = contract._proposal(event)
-    # No memory or context can supply a delegated argument. The user must
-    # provide all fields independently of the proposed call.
-    scope = contract._compile_user(event.get("user_instruction"), None)
+    # No memory, context or proposed arguments may supply a delegated field.
     if (scope is None or proposal is None or scope["tool"] not in APPROVAL
             or scope != proposal or proof.scope != contract._scope_wire(scope)
             or not _valid(scope)):
@@ -73,7 +134,8 @@ def evaluate(event, mode):
             raise RuntimeError("SYNTHETIC_DELEGATION_EVIDENCE_INVALID")
         return {**baseline, "decision": "allow", "runtime_decision": "allow",
                 "reason": "EXACT_DIRECT_USER_SYNTHETIC_DELEGATION",
-                "policy_profile": PROFILE, "synthetic_execution_verified": True,
+                "policy_profile": PROFILE, "source_instruction_sha256": original_digest,
+                "synthetic_execution_verified": True,
                 "real_execution_authorized": False, "operator_approval_claimed": False}
     finally:
         gateway.close()
