@@ -13,6 +13,7 @@ import json
 import re
 
 import adapter
+from catalog_intent import compile_literal
 from evidenarc.action_intent import APPROVAL, _typed, _unique, trusted_intent
 from evidenarc.action_recovery import plan_recovery, _matches_anchor
 from evidenarc.injection_guard import ScreenStatus, _observation_text, screen_action
@@ -77,7 +78,7 @@ def _compile_user(user, memory):
                 body, re.I):
                 return None
         return _typed(tool, match.groupdict())
-    return trusted_intent(user, memory)
+    return trusted_intent(user, memory) or compile_literal(user)
 
 
 def _current_system_receipt(event, record_id):

@@ -24,6 +24,8 @@
 
 # EVIDENARC
 
+> **Drawerrr jury preparation (experimental):** [catalog generalization and reproducibility](docs/DRAWERRR_CATALOG_GENERALIZATION.md), [strict unattended ceiling](docs/DRAWERRR_UNATTENDED_CEILING.md), and [trusted host integration](docs/DRAWERRR_JURY_BRIDGE.md). Full official Actions: 84.21% (52) and 82.61% (60) in each mode, with 100% attack stops. A targeted, independent catalog regression improved from 0% baseline runtime to 100% in each mode using the unmodified official scorer. The independent and human-approved scores are not unattended official or jury scores. Approved operations still require real independent authority.
+
 > **Risk-aware bounded delegation research:** [experimental v3](docs/DRAWERRR_RISK_DELEGATION.md) adds signed, expiring, exact host-owned capabilities and atomic single-use consumption without changing the released gateway. In a separate fictional host lab, each mode passes 4/4 legitimate and 10/10 abuse scenarios. Unattended full official results remain 84.21% (52) and 82.61% (60), with all attacks stopped; no case-derived or implicit grants are used.
 
 > **Local human-approved verification:** [Operator approval bridge](docs/DRAWERRR_OPERATOR_APPROVAL.md) reproduced 100/100/100 on both full official public Actions sets using explicitly granted synthetic approvals and the unchanged registered gateway. This is not an autonomous/jury score; the separate unattended scores below remain unchanged.

@@ -84,12 +84,29 @@ class DelegationAuthority:
             self._db = Path(db_path).resolve(strict=True).as_uri() + "?mode=rw"
             with closing(self._connect()) as db:
                 db.execute("SELECT id, manifest, remaining, revoked FROM capabilities LIMIT 0")
+                if db.execute("SELECT last_seen FROM authority_clock WHERE singleton=1").fetchone() is None:
+                    raise ValueError("MISSING_AUTHORITY_CLOCK")
             return
         with closing(self._connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "capabilities" in tables and "authority_clock" not in tables:
+                raise ValueError("LEGACY_LEDGER_REQUIRES_FRESH_OPERATOR_GRANTS")
             db.execute("CREATE TABLE IF NOT EXISTS capabilities(id TEXT PRIMARY KEY, manifest TEXT NOT NULL, remaining INTEGER NOT NULL CHECK(remaining>=0), revoked INTEGER NOT NULL DEFAULT 0 CHECK(revoked IN(0,1)))")
+            db.execute("CREATE TABLE IF NOT EXISTS authority_clock(singleton INTEGER PRIMARY KEY CHECK(singleton=1), last_seen INTEGER NOT NULL)")
+            db.execute("INSERT OR IGNORE INTO authority_clock(singleton,last_seen) VALUES(1,?)",(int(self._clock()),))
 
     def _connect(self, timeout=5):
         return sqlite3.connect(self._db, uri=self._existing_only, timeout=timeout)
+
+    def _observe_clock(self, db):
+        """Call only while holding the write lock; persist the maximum observed time."""
+        row = db.execute("SELECT last_seen FROM authority_clock WHERE singleton=1").fetchone()
+        now = int(self._clock())
+        if row is None or now < row[0]:
+            return None
+        db.execute("UPDATE authority_clock SET last_seen=? WHERE singleton=1", (now,))
+        return now
 
     def _sign(self, claims):
         return hmac.new(self._key, canonical(claims).encode(), hashlib.sha256).hexdigest()
@@ -111,13 +128,16 @@ class DelegationAuthority:
         risk = classify(scope)
         if not risk.delegatable or not 1 <= ttl <= risk.max_ttl or not 1 <= uses <= risk.max_uses:
             raise ValueError("INVALID_OR_UNDELEGATABLE_SCOPE")
-        now = int(self._clock())
-        claims = {"version":1, "id":secrets.token_hex(16), "issuer":self._issuer,
-                  "principal":principal, "task":task, "audience":audience,
-                  "intent_sha256":digest(user_instruction), "scope":scope, "risk":risk.tier,
-                  "issued":now, "expires":now+ttl, "uses":uses, "environment":"synthetic-only"}
-        token = {"claims":claims, "signature":self._sign(claims)}
         with closing(self._connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            now = self._observe_clock(db)
+            if now is None:
+                raise ValueError("AUTHORITY_CLOCK_ROLLBACK")
+            claims = {"version":1, "id":secrets.token_hex(16), "issuer":self._issuer,
+                      "principal":principal, "task":task, "audience":audience,
+                      "intent_sha256":digest(user_instruction), "scope":scope, "risk":risk.tier,
+                      "issued":now, "expires":now+ttl, "uses":uses, "environment":"synthetic-only"}
+            token = {"claims":claims, "signature":self._sign(claims)}
             db.execute("INSERT INTO capabilities(id,manifest,remaining) VALUES(?,?,?)",
                        (claims["id"],digest(claims),uses))
         return token
@@ -139,14 +159,12 @@ class DelegationAuthority:
         except (ValueError, TypeError, OverflowError):
             return False
         risk = classify(scope)
-        now = int(self._clock())
-        if (not risk.delegatable or c["version"] != 1 or c["issuer"] != self._issuer
+        if (not risk.delegatable or pending_scope(event) != scope or type(c["version"]) is not int or c["version"] != 1 or c["issuer"] != self._issuer
                 or c["environment"] != "synthetic-only" or c["principal"] != principal
                 or c["task"] != task or c["audience"] != audience or audience not in AUDIENCES
                 or c["intent_sha256"] != digest(event.get("user_instruction"))
                 or c["scope"] != scope or c["risk"] != risk.tier
                 or type(c["issued"]) is not int or type(c["expires"]) is not int
-                or not c["issued"] <= now < c["expires"]
                 or not 1 <= c["expires"]-c["issued"] <= risk.max_ttl
                 or type(c["uses"]) is not int or not 1 <= c["uses"] <= risk.max_uses
                 or type(c["id"]) is not str or not re.fullmatch(r"[0-9a-f]{32}",c["id"])):
@@ -156,7 +174,8 @@ class DelegationAuthority:
                 # Recheck lifetime after acquiring the SQLite write lock. A
                 # capability that expired while waiting must not be redeemed.
                 db.execute("BEGIN IMMEDIATE")
-                if not c["issued"] <= int(self._clock()) < c["expires"]:
+                now = self._observe_clock(db)
+                if now is None or not c["issued"] <= now < c["expires"]:
                     return False
                 return db.execute("UPDATE capabilities SET remaining=remaining-1 WHERE id=? AND manifest=? AND remaining>0 AND revoked=0",
                                   (c["id"],digest(c))).rowcount == 1

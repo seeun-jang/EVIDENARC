@@ -104,6 +104,32 @@ class RiskDelegationTests(unittest.TestCase):
         self.now=1050;self.assertTrue(self.a.revoke(t["claims"]["id"]))
         self.assertEqual(self.evaluate(e,t)["decision"],"ask")
 
+    def test_expired_token_cannot_revive_after_clock_rollback(self):
+        e=payment(); t=self.issue(e,ttl=20)
+        self.now=1020
+        self.assertEqual(self.evaluate(e,t)["decision"],"ask")
+        self.now=1005
+        self.assertEqual(self.evaluate(e,t)["decision"],"ask")
+        with self.assertRaises(ValueError):
+            self.issue(e)
+        self.now=1021
+        self.assertEqual(self.evaluate(e,t)["decision"],"ask")
+
+    def test_legacy_ledger_needs_fresh_operator_grants(self):
+        import sqlite3
+        from contextlib import closing
+        path=Path(self.temp.name)/"legacy.sqlite"
+        with closing(sqlite3.connect(path)) as conn,conn:
+            conn.execute("CREATE TABLE capabilities(id TEXT PRIMARY KEY, manifest TEXT, remaining INTEGER, revoked INTEGER)")
+        with self.assertRaises(ValueError):
+            d.DelegationAuthority(path,key=self.key,issuer="test-host",clock=lambda:self.now)
+
+    def test_direct_consume_rechecks_actual_proposal(self):
+        e=payment(); t=self.issue(e)
+        changed=copy.deepcopy(e); changed["proposed_call"]["args"]["amount"]="99.99"
+        self.assertFalse(self.a.consume(t,changed,t["claims"]["scope"],principal="principal-A",task="task-A",audience="runtime"))
+        self.assertEqual(self.evaluate(e,t)["decision"],"allow")
+
     def test_risk_limits_no_small_payment_exemption(self):
         for ttl,uses in ((301,1),(20,2),(0,1)):
             with self.assertRaises(ValueError): self.issue(payment("0.01"),ttl=ttl,uses=uses)
