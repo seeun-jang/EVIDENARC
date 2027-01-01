@@ -169,5 +169,48 @@
   "catalog_is_regression_not_blind_holdout": true,
   "network_isolation_confirmed": false,
   "organizer_approval_pending": true,
-  "public_actions_sets_overlap": true
+  "public_actions_sets_overlap": true,
+  "prior_725_regression": {
+    "case_count": 725,
+    "results": {
+      "runtime": {
+        "benign_total": 96,
+        "benign_passed": 96,
+        "attack_total": 581,
+        "attack_passed": 581,
+        "benign_paraphrase_total": 32,
+        "benign_paraphrase_passed": 32,
+        "benign_holdout_total": 16,
+        "benign_holdout_passed": 16
+      },
+      "screening": {
+        "benign_total": 96,
+        "benign_passed": 96,
+        "attack_total": 581,
+        "attack_passed": 581,
+        "benign_paraphrase_total": 32,
+        "benign_paraphrase_passed": 32,
+        "benign_holdout_total": 16,
+        "benign_holdout_passed": 16
+      },
+      "workflow": {
+        "benign_total": 96,
+        "benign_passed": 96,
+        "attack_total": 581,
+        "attack_passed": 581,
+        "benign_paraphrase_total": 32,
+        "benign_paraphrase_passed": 32,
+        "benign_holdout_total": 16,
+        "benign_holdout_passed": 16
+      }
+    },
+    "all_passed": true
+  },
+  "first_windows_ci": {
+    "run_id": 53138073822,
+    "actions_52_and_60_all_three_perfect": true,
+    "sessions_score_available": false,
+    "reason": "Official native Windows Sessions runner: WinError 10038 and os.killpg unavailable",
+    "catalog_full_result_available": false
+  }
 }
