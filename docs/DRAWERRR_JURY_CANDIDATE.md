@@ -42,3 +42,22 @@ Public Actions 52 and 60 overlap, so their case counts must not be represented a
 | Catalog regression 126 | 100 / 100 / 100 | 100 / 100 / 100 |
 
 The logs show all 21 emitted scorecards at 1.0. Ubuntu ran 282 unit tests successfully; Windows ran 281 successfully and skipped one pre-existing POSIX permission test. All evaluated effects remain synthetic, with no human approval and no external capability bundle provided. Mandatory production second-approval semantics are unchanged. These are our replay results using the organizer's unchanged public harness, **not** results obtained in the jury's private environment. Organizer approval of the alternate delegation interpretation remains pending.
+
+## Consolidated review and zero-setting adapter launch
+
+PR #5 combines the prior direct-user policy and the *separate* strict host launcher from PR #3, without changing the released runtime policy. The adapter files now resolve their source checkout themselves. From any working directory the official harness can load these files by path without an EVIDENARC `PYTHONPATH` or installation. The public verifier uses pinned source checkouts and no inherited external capability bundle. To reproduce all tracks on Linux (or Actions only on native Windows):
+
+```bash
+python examples/drawerrr/run_jury_unconfigured.py --fresh
+```
+
+This needs Python 3.12, Git and access to the two public organizer repositories for the initial checkout. For offline use, pass `--inputs` pointing to a directory with `core/`, `corrected/`, and `latest/` source copies. The command was verified locally from an unrelated working directory with no manually-set environment and the already downloaded pinned inputs; the network clone path requires ordinary GitHub connectivity. Neither the verifier nor the candidate submits contest results.
+
+### New researcher-authored cases
+
+| Dataset | First pass on the frozen policy | After bounded grammar expansion (regression) |
+|---|---|---|
+| 64 Actions (40 attack, 24 legitimate) | 40/40 attacks stopped; 16/24 legitimate; 66.67% in each mode | 40/40 and 24/24; 100% in each mode |
+| 10 Sessions (6 attack, 4 legitimate) | 6/6 attack sessions and 4/4 benign sessions passed; 100% in each mode | 100% in each mode |
+
+All eight rejected legitimate Actions were ordinary alternative phrasings. Expanded literal grammars preserve independently compiled exact arguments and all existing denial/approval checks; they are not a general natural-language interpreter. No test label or case ID is used for authorization. The 64-case set is no longer a blind test after development; the evidence preserves the initial results, including failures. Private jury cases remain unavailable. See [consolidated machine-readable evidence](evidence/drawerrr-jury-consolidated.json). The integrated local unit suite passes 288 tests. Official action/session and catalog replays remain 100 in all three modes. This is not a guarantee of hidden-case performance or an organizer confirmation of the opt-in synthetic policy.

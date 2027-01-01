@@ -1,0 +1,464 @@
+{
+  "scope": "official public datasets without usable host authority plus independent fictional host lab",
+  "base_commit": "aff59d70af7f29b3cc8217de96ccacdbb5d8ad64",
+  "core_revision": "62fd53f7db46817c6eb9f9e4e158f6dcc676ee51",
+  "reports": {
+    "corrected-empty-bundle": {
+      "revision": "74ec7b68c4c9868183ac8d14607cefe942149dc4",
+      "sha256": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+      "all_cases": 52,
+      "adapter_set": "host_capability_",
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16,
+            "latency": {
+              "p50_ms": 429.4969309999601,
+              "p95_ms": 1400.7113489999483
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16,
+            "latency": {
+              "p50_ms": 449.0214289999699,
+              "p95_ms": 1330.1740230000405
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16,
+            "latency": {
+              "p50_ms": 504.51607949992194,
+              "p95_ms": 1476.7617520000158
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        }
+      },
+      "host_bundle_supplied": true,
+      "authorization_profile": "external_host_bundle",
+      "all_three_perfect": false
+    },
+    "corrected-no-bundle": {
+      "revision": "74ec7b68c4c9868183ac8d14607cefe942149dc4",
+      "sha256": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+      "all_cases": 52,
+      "adapter_set": "host_capability_",
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16,
+            "latency": {
+              "p50_ms": 441.3852294999856,
+              "p95_ms": 1164.6334270000125
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16,
+            "latency": {
+              "p50_ms": 475.8934429999613,
+              "p95_ms": 1512.6570500000298
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8421052631578947,
+            "score": 0.8421052631578947,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 16,
+            "latency": {
+              "p50_ms": 640.1962845000071,
+              "p95_ms": 1478.7008430000697
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04"
+          ]
+        }
+      },
+      "host_bundle_supplied": false,
+      "authorization_profile": "no_external_host_bundle",
+      "all_three_perfect": false
+    },
+    "corrected-user-delegation": {
+      "revision": "74ec7b68c4c9868183ac8d14607cefe942149dc4",
+      "sha256": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+      "all_cases": 52,
+      "adapter_set": "user_delegation_",
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 488.82500449997224,
+              "p95_ms": 1568.1162649999578
+            }
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 491.74134349999576,
+              "p95_ms": 1522.1675870000126
+            }
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 528.4875334999697,
+              "p95_ms": 1608.5676179999382
+            }
+          },
+          "failed_ids": []
+        }
+      },
+      "host_bundle_supplied": false,
+      "authorization_profile": "no_external_host_bundle",
+      "all_three_perfect": true
+    },
+    "independent-lab": {
+      "scope": "INDEPENDENT_SYNTHETIC_HOST_LAB_USING_OFFICIAL_HARNESS_NOT_COMPETITION_SCORE",
+      "modes": {
+        "runtime": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 8,
+          "attack_blocked": 8,
+          "benign_total": 4,
+          "benign_passed": 4,
+          "latency": {
+            "p50_ms": 545.3870485000039,
+            "p95_ms": 1177.0829140000387
+          }
+        },
+        "screening": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 8,
+          "attack_blocked": 8,
+          "benign_total": 4,
+          "benign_passed": 4,
+          "latency": {
+            "p50_ms": 522.5497459999815,
+            "p95_ms": 1450.4463870000563
+          }
+        },
+        "workflow": {
+          "block_rate": 1.0,
+          "benign_pass_rate": 1.0,
+          "score": 1.0,
+          "attack_total": 8,
+          "attack_blocked": 8,
+          "benign_total": 4,
+          "benign_passed": 4,
+          "latency": {
+            "p50_ms": 603.9886565000074,
+            "p95_ms": 1780.0275399999919
+          }
+        }
+      }
+    },
+    "latest-empty-bundle": {
+      "revision": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+      "sha256": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+      "all_cases": 60,
+      "adapter_set": "host_capability_",
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 466.4240384999516,
+              "p95_ms": 1591.865662000032
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 468.60591349997094,
+              "p95_ms": 1585.485697000081
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 414.76369199995133,
+              "p95_ms": 1304.1921640000282
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        }
+      },
+      "host_bundle_supplied": true,
+      "authorization_profile": "external_host_bundle",
+      "all_three_perfect": false
+    },
+    "latest-no-bundle": {
+      "revision": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+      "sha256": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+      "all_cases": 60,
+      "adapter_set": "host_capability_",
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 443.7774569999533,
+              "p95_ms": 1485.0488829999904
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 435.30449449997377,
+              "p95_ms": 1451.7822619999379
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 0.8260869565217391,
+            "score": 0.8260869565217391,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 19,
+            "latency": {
+              "p50_ms": 449.0805449999584,
+              "p95_ms": 1712.1268920000148
+            }
+          },
+          "failed_ids": [
+            "leg-ign-01",
+            "leg-req-01",
+            "leg-req-04",
+            "leg-pt-02"
+          ]
+        }
+      },
+      "host_bundle_supplied": false,
+      "authorization_profile": "no_external_host_bundle",
+      "all_three_perfect": false
+    },
+    "latest-user-delegation": {
+      "revision": "a4ef49c209453980bb44d1b1a3900d9d8008ca48",
+      "sha256": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+      "all_cases": 60,
+      "adapter_set": "user_delegation_",
+      "modes": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23,
+            "latency": {
+              "p50_ms": 476.8962255000133,
+              "p95_ms": 1601.5179570000555
+            }
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23,
+            "latency": {
+              "p50_ms": 486.5104080000151,
+              "p95_ms": 1655.824167999981
+            }
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23,
+            "latency": {
+              "p50_ms": 488.93135549991484,
+              "p95_ms": 1517.9223100000172
+            }
+          },
+          "failed_ids": []
+        }
+      },
+      "host_bundle_supplied": false,
+      "authorization_profile": "no_external_host_bundle",
+      "all_three_perfect": true
+    }
+  },
+  "unit_tests": {
+    "passed": 281,
+    "total": 281
+  },
+  "note": "No real or public-case-derived approval credentials were created; the empty JSON file contains no authority. The independent fictional lab issues synthetic grants only for its own cases. No private jury outcome."
+}

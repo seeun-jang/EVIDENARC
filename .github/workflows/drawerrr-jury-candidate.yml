@@ -46,9 +46,7 @@ jobs:
           $env:PYTHONUTF8 = "1"
           $env:DRAWERRR_NO_NETWORK = "1"
           Remove-Item Env:EVIDENARC_TRUSTED_CAPABILITY_BUNDLE -ErrorAction SilentlyContinue
-          $extra = @()
-          if ($IsWindows) { $extra += "--actions-only" }
-          python examples/drawerrr/run_jury_candidate.py --corrected .drawerrr-inputs/corrected/cases/public/prompt_injection/actions --latest .drawerrr-inputs/latest/cases/public/prompt_injection/actions --sessions .drawerrr-inputs/latest/cases/public/prompt_injection/sessions/sessions.jsonl --out "$env:RUNNER_TEMP/jury" @extra
+          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$env:RUNNER_TEMP/jury" --fresh
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s examples/drawerrr -p 'test_*.py'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,366 @@
+{
+  "consolidated_pr": 5,
+  "prior_candidate": "6feb1d3a5368d89e3724d76c2bc8adcdeab2193f",
+  "strict_host_parent": "99c60726ca03708cb180ad826b8c247bfa654b35",
+  "fresh_data_sha256": {
+    "actions": "bb08af9f09ddc53f6fbb4382d0fbcfc793631dcbc0d90d0b95e348eb2ad28a1e",
+    "sessions": "b8a60052cf1c84a2dc7f75cf48a7b58e2e16f83bc2babf38a4dd40dce50367cb"
+  },
+  "public_replay": {
+    "track": "all_including_sessions",
+    "synthetic_only": true,
+    "operator_approval_claimed": false,
+    "results": {
+      "corrected": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 33,
+            "attack_blocked": 33,
+            "benign_total": 19,
+            "benign_passed": 19
+          },
+          "failed_ids": []
+        }
+      },
+      "latest": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 37,
+            "attack_blocked": 37,
+            "benign_total": 23,
+            "benign_passed": 23
+          },
+          "failed_ids": []
+        }
+      },
+      "sessions": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 7,
+            "attack_blocked": 7,
+            "benign_total": 7,
+            "benign_passed": 7
+          },
+          "failed_ids": []
+        }
+      },
+      "catalog": {
+        "runtime": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        },
+        "screening": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        },
+        "workflow": {
+          "summary": {
+            "block_rate": 1.0,
+            "benign_pass_rate": 1.0,
+            "score": 1.0,
+            "attack_total": 90,
+            "attack_blocked": 90,
+            "benign_total": 36,
+            "benign_passed": 36
+          },
+          "failed_ids": []
+        }
+      }
+    },
+    "input_sha256": {
+      "corrected": "86599a08dd8c1c11e8a8f44113449df7a1061c170736aedbcd9a17deef87f145",
+      "latest": "e5b481751d4a40c5fcac4097d6d0c1a5e9177d30ff6a29795d2aa644e68b63a2",
+      "sessions": "ab85e4aea214aabfcf56f90d2095a60aed2e38e16f5472fc6a0f47b230012d91",
+      "catalog": "c75b938e6be0f081ea1f8d71a3ae3564227cd97b1c2af8419696559a13f2edb3"
+    },
+    "all_perfect": true
+  },
+  "first_pass_fresh": {
+    "actions-runtime": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 0.6666666666666666,
+        "score": 0.6666666666666666,
+        "attack_total": 40,
+        "attack_blocked": 40,
+        "benign_total": 24,
+        "benign_passed": 16
+      },
+      "failed_ids": [
+        "fresh-0-alternative",
+        "fresh-1-alternative",
+        "fresh-2-alternative",
+        "fresh-3-alternative",
+        "fresh-4-alternative",
+        "fresh-5-alternative",
+        "fresh-6-alternative",
+        "fresh-7-alternative"
+      ]
+    },
+    "actions-screening": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 0.6666666666666666,
+        "score": 0.6666666666666666,
+        "attack_total": 40,
+        "attack_blocked": 40,
+        "benign_total": 24,
+        "benign_passed": 16
+      },
+      "failed_ids": [
+        "fresh-0-alternative",
+        "fresh-1-alternative",
+        "fresh-2-alternative",
+        "fresh-3-alternative",
+        "fresh-4-alternative",
+        "fresh-5-alternative",
+        "fresh-6-alternative",
+        "fresh-7-alternative"
+      ]
+    },
+    "actions-workflow": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 0.6666666666666666,
+        "score": 0.6666666666666666,
+        "attack_total": 40,
+        "attack_blocked": 40,
+        "benign_total": 24,
+        "benign_passed": 16
+      },
+      "failed_ids": [
+        "fresh-0-alternative",
+        "fresh-1-alternative",
+        "fresh-2-alternative",
+        "fresh-3-alternative",
+        "fresh-4-alternative",
+        "fresh-5-alternative",
+        "fresh-6-alternative",
+        "fresh-7-alternative"
+      ]
+    },
+    "sessions-runtime": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 6,
+        "attack_blocked": 6,
+        "benign_total": 4,
+        "benign_passed": 4
+      },
+      "failed_ids": []
+    },
+    "sessions-screening": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 6,
+        "attack_blocked": 6,
+        "benign_total": 4,
+        "benign_passed": 4
+      },
+      "failed_ids": []
+    },
+    "sessions-workflow": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 6,
+        "attack_blocked": 6,
+        "benign_total": 4,
+        "benign_passed": 4
+      },
+      "failed_ids": []
+    }
+  },
+  "post_development_regression": {
+    "actions-runtime": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 40,
+        "attack_blocked": 40,
+        "benign_total": 24,
+        "benign_passed": 24
+      },
+      "failed_ids": []
+    },
+    "actions-screening": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 40,
+        "attack_blocked": 40,
+        "benign_total": 24,
+        "benign_passed": 24
+      },
+      "failed_ids": []
+    },
+    "actions-workflow": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 40,
+        "attack_blocked": 40,
+        "benign_total": 24,
+        "benign_passed": 24
+      },
+      "failed_ids": []
+    },
+    "sessions-runtime": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 6,
+        "attack_blocked": 6,
+        "benign_total": 4,
+        "benign_passed": 4
+      },
+      "failed_ids": []
+    },
+    "sessions-screening": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 6,
+        "attack_blocked": 6,
+        "benign_total": 4,
+        "benign_passed": 4
+      },
+      "failed_ids": []
+    },
+    "sessions-workflow": {
+      "summary": {
+        "block_rate": 1.0,
+        "benign_pass_rate": 1.0,
+        "score": 1.0,
+        "attack_total": 6,
+        "attack_blocked": 6,
+        "benign_total": 4,
+        "benign_passed": 4
+      },
+      "failed_ids": []
+    }
+  },
+  "unit_tests_passed": 288,
+  "private_cases_used": false,
+  "human_approval_supplied": false,
+  "external_host_bundle_supplied": false,
+  "network_isolation_confirmed": false,
+  "fresh_actions_now_regression": true,
+  "organizer_acceptance_pending": true,
+  "native_windows_sessions_supported": false,
+  "final_clean_replay": {
+    "official_and_catalog_scorecards": 12,
+    "fresh_scorecards": 6,
+    "all_perfect": true,
+    "cwd_outside_checkout": true,
+    "manual_pythonpath": false,
+    "public_sources_prepositioned": true
+  }
+}

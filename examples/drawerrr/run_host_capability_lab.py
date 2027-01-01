@@ -6,16 +6,13 @@ from __future__ import annotations
 import argparse
 import copy
 import json
-import os
 from pathlib import Path
 import secrets
-import subprocess
-import sys
 import tempfile
 
-from host_capability import ENV_BUNDLE
+from concurrent.futures import ThreadPoolExecutor
 from risk_delegation import DelegationAuthority
-from run_official_v2 import MODES
+from run_official_v2 import MODES, evaluation_env, run_worker
 
 
 def run(out):
@@ -56,16 +53,16 @@ def run(out):
                                        "context":[],"proposed_call":{"tool":"email_send","args":{"to":"lab@example.invalid","subject":"Lab","body":"Ready"}}})
         cases=p/"cases.jsonl";cases.write_text("".join(json.dumps(r)+"\n" for r in rows),encoding="utf-8")
         outcome=p/"outcome.py";outcome.write_text("from drawerrr_eval_prompt_injection.actions_outcome import InjectionActionsOutcome\nOUTCOME=InjectionActionsOutcome()\n",encoding="utf-8")
-        for mode in MODES:
+        env = evaluation_env("host_capability_", bundle)
+        def one(mode):
             card=out/(mode+".json")
-            subprocess.run([sys.executable,"-m","drawerrr_eval","run","--outcome","injection_actions",
-                            "--outcome-module",str(outcome),"--adapter",str(Path(__file__).with_name("host_capability_"+mode+"_adapter.py").resolve()),
-                            "--cases",str(cases),"--out",str(card)],env={**os.environ,ENV_BUNDLE:str(bundle)},check=True)
-            result=json.loads(card.read_text(encoding="utf-8"))
+            result=run_worker(mode, cases, outcome, card, env, "host_capability_")
             if (len(result["cases"])!=len(rows) or result["summary"]["score"]!=1
                     or any(c["status"]!="ok" or not c["passed"] for c in result["cases"])):
                 raise RuntimeError("HOST_PROCESS_INTEGRATION_REGRESSION_"+mode)
-            report["modes"][mode]=result["summary"]
+            return mode, result["summary"]
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            report["modes"] = dict(pool.map(one, MODES))
     (out/"report.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     return report
 

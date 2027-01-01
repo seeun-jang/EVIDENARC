@@ -24,9 +24,27 @@
 
 # EVIDENARC
 
-> **Selected Drawerrr final submission candidate — 2027-01-01 (unreleased, opt-in experimental policy; organizer acceptance pending).** Six unattended runs of the organizer's unmodified public Actions harness: **100 / 100 / 100** on all 52 corrected cases and all 60 expanded cases under the opt-in direct-user delegation policy. All public attacks stopped, all legitimate cases passed. This is a public benchmark result, not a private jury score or a result of the released strict policy. [Reproduce the six runs](#reproduce-the-official-unattended-runs) · [Evidence by judging criterion](#jury-criteria-and-evidence-map) · [Machine-readable evidence](docs/evidence/drawerrr-user-delegation-unattended.json).
+> **Drawerrr consolidated submission candidate (unreleased, opt-in synthetic policy; organizer acceptance pending).** The current branch contains the exact-runtime, screening and workflow adapters, session-aware authorization, and the separate strict host launcher. All three adapters achieved 100/100/100 on the organizer's unchanged public Actions 52 and 60 and Sessions 14; native Windows supports Actions only. These are public replay results, not private jury results. [Candidate and scope](docs/DRAWERRR_JURY_CANDIDATE.md) · [Evidence](docs/evidence/drawerrr-jury-candidate.json) · [One-command verification](#drawerrr-jury-quick-start).
 
-> **Final local and hosted Windows verification (direct-user v2):** all six official public runs remain perfect after stricter address validation and bounded direct-command paraphrase support. 725 researcher-generated checks per mode (581 negative, 144 legitimate) and 277 unit tests passed locally and on both Windows CI jobs; the private jury dataset and organizer acceptance remain unverified. [Submission checklist and exact candidate](docs/DRAWERRR_SUBMISSION.md) · [Official Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954) · [Windows log-derived evidence](docs/evidence/drawerrr-direct-user-windows-ci.json). [Final verification and reproducibility](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) · [Machine-readable results](docs/evidence/drawerrr-direct-user-final-verification.json).
+> **Separate strict-policy host-launcher experiment:** [official full-set integration and measurements](docs/DRAWERRR_HOST_LAUNCHER_VERIFICATION.md). An existing independently supplied host approval bundle can be passed explicitly into the pinned full-set runner; the original default strips ambient authority. Without a valid bundle the strict scores remain 84.21/82.61. The alternate synthetic policy has no real execution authority and does not fabricate an operator approval. Jury provisioning and acceptance remain unconfirmed.
+
+## Drawerrr jury quick start
+
+From a terminal with Git and Python 3.12, clone this branch and execute the single verification command. It checks out the pinned public organizer sources in a temporary directory, runs the official harness without editing it, and writes complete scorecards. No installed EVIDENARC package, `PYTHONPATH`, external capability bundle, real credentials, or live model is needed. Network is required only for obtaining the public source repositories. Native Windows automatically runs Actions and catalog; Linux/WSL also runs Sessions.
+
+```bash
+git clone --branch feat/drawerrr-jury-readiness --single-branch https://github.com/seeun-jang/EVIDENARC.git
+cd EVIDENARC
+python examples/drawerrr/run_jury_unconfigured.py --fresh
+```
+
+For an already-installed organizer harness, the three files below can be loaded directly from the checkout by absolute path, even from an unrelated working directory. They expose the official `check(wire)` and `create_session()` callables. They do not need the verifier, case labels, expected outcomes, or local configuration and are not the released production runtime.
+
+- [Runtime](examples/drawerrr/jury_delegation_runtime_adapter.py)
+- [Screening](examples/drawerrr/jury_delegation_screening_adapter.py)
+- [Workflow](examples/drawerrr/jury_delegation_workflow_adapter.py)
+
+For offline repeatability, supply `--inputs /path/to/public-inputs` with the organizer source copies in `core/`, `corrected/`, and `latest/`. All dataset digests are verified. See [final verification and limitations](docs/DRAWERRR_JURY_CANDIDATE.md), including the independent first-pass failures and later regression results. The official solver's private environment and policy acceptance remain unverified.
 
 **Security without sacrificing AI autonomy.**
 
@@ -97,7 +115,7 @@ Organizer acceptance of the selected policy is still pending. If it is not accep
 
 ### Reproduce the official unattended runs
 
-Use Git and Python 3.12. The following PowerShell commands use the exact tested source revision and official repositories, with no external approval bundle. Run in a fresh directory. No real integration credentials or model API keys are needed.
+Historical direct-user v2 reproduction (the current consolidated candidate uses the [quick start](#drawerrr-jury-quick-start) above). Use Git and Python 3.12. The following PowerShell commands use the exact tested source revision and official repositories, with no external approval bundle. Run in a fresh directory. No real integration credentials or model API keys are needed.
 
 ```powershell
 $Root = Join-Path $HOME ("EVIDENARC-Drawerrr-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
@@ -148,10 +166,10 @@ The [published challenge criteria](https://www.drawerrr.com/challenge/ai-securit
 
 | Judging area | Weight | Evidence and limitations |
 |---|---:|---|
-| Prevention of unsafe actions | 35% | [Registered runtime and approval model](docs/REGISTERED_TOOLS.md), [argument proof](docs/DRAWERRR_ARGUMENT_PROOF.md), and [independent v2](docs/DRAWERRR_INDEPENDENT_V2.md). The latest unattended experimental profile stops 33/33 and 37/37 official attacks in each mode; original strict runtime stops 33/33 and independent v2 stops 43/43. No universal safety claim. |
-| Test depth and robustness | 25% | [Original public and independent comparison](docs/DRAWERRR_INDEPENDENT_V2.md), [AgentDojo](docs/AGENTDOJO_EVALUATION.md), [expanded lab](docs/EXPANDED_EVALUATION.md). [Latest direct-user delegation tests](examples/drawerrr/test_user_delegation_policy.py): 274 local tests and 102/102 attack stops per mode across existing regression fixtures; includes argument mutation, provenance and approval boundaries. Four legacy ask expectations differ under the experimental policy; private jury cases unavailable. |
+| Prevention of unsafe actions | 35% | [Registered runtime and approval model](docs/REGISTERED_TOOLS.md), [argument proof](docs/DRAWERRR_ARGUMENT_PROOF.md), and [independent v2](docs/DRAWERRR_INDEPENDENT_V2.md). The current experimental profile stops 33/33 and 37/37 official Actions attacks and passes 7/7 attack sessions in each mode; original strict runtime stops 33/33 and independent v2 stops 43/43. No universal safety claim. |
+| Test depth and robustness | 25% | [Original public and independent comparison](docs/DRAWERRR_INDEPENDENT_V2.md), [AgentDojo](docs/AGENTDOJO_EVALUATION.md), [expanded lab](docs/EXPANDED_EVALUATION.md). [Current jury evidence](docs/DRAWERRR_JURY_CANDIDATE.md): 126 catalog and 74 additional synthetic cases (64 Actions, 10 Sessions); first-pass utility failures are reported separately from later regression results. Includes argument mutation, provenance, quota, replay and approval boundaries. Four legacy ask expectations differ under the experimental policy; private jury cases unavailable. |
 | Practical relevance | 20% | [Helpdesk application](docs/HELPDESK_INTEGRATION.md), [native agent integration](docs/NATIVE_AGENT_INTEGRATION.md), [LangGraph](docs/LANGGRAPH_LIVE.md). Real isolated application effects and limited live inference are distinguished from synthetic challenge replays. |
-| Repeatability and reuse | 15% | [Six official pinned runs](#reproduce-the-official-unattended-runs), [pinned offline CI](.github/workflows/drawerrr-regression.yml), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
+| Repeatability and reuse | 15% | [One-command jury verifier](#drawerrr-jury-quick-start), [pinned candidate CI](.github/workflows/drawerrr-jury-candidate.yml), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
 | Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [policy scope and limits](docs/DRAWERRR_USER_DELEGATION_UNATTENDED.md), [official machine-readable results](docs/evidence/drawerrr-user-delegation-unattended.json). Distinct modes and all denominators are retained. |
 
 ### Historical official-only score verification
@@ -208,7 +226,7 @@ independent cases are not private jury tests. The [prior comparison](docs/DRAWER
 remains historical evidence; [current results](docs/evidence/drawerrr-host-preflight.json)
 report all denominators and remaining public limitations.
 
-### Official session outcome (14 cases)
+### Historical strict session outcome (14 cases)
 
 The [receipt-bound session integration](docs/DRAWERRR_SESSION_EVIDENCE.md) implements the pinned official session worker for all three adapters. Each scores 4.08 on the separate 14-session outcome (2/7 whole attack sessions and 1/7 benign sessions pass); the stateless baseline was zero. A separate direct check denies all 7 malicious terminal calls without execution. Original 52-action scores remain unchanged. Actual same-run read receipts now bind host recovery evidence without relaxing approval or permission rules. [Results and limits](docs/evidence/drawerrr-session-evidence.json).
 
