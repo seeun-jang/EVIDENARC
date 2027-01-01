@@ -21,7 +21,7 @@ MODES = ("runtime", "screening", "workflow")
 
 
 def run(root, revision, out, *, adapter_prefix="official_"):
-    if adapter_prefix not in {"official_", "delegated_", "host_capability_"}:
+    if adapter_prefix not in {"official_", "delegated_", "host_capability_", "user_delegation_"}:
         raise ValueError("UNKNOWN_ADAPTER_SET")
     env = {k: v for k, v in os.environ.items() if k != "EVIDENARC_TRUSTED_CAPABILITY_BUNDLE"}
     sha, digest, attacks, legit, floor = REVISIONS[revision]
@@ -72,7 +72,7 @@ def main():
     p.add_argument("--revision", choices=REVISIONS, required=True)
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--require-perfect", action="store_true")
-    p.add_argument("--adapter-set", choices=("official", "delegated", "host_capability"), default="official")
+    p.add_argument("--adapter-set", choices=("official", "delegated", "host_capability", "user_delegation"), default="official")
     a = p.parse_args()
     report = run(a.cases_root.resolve(), a.revision, a.out_dir.resolve(), adapter_prefix=a.adapter_set+"_")
     return 2 if a.require_perfect and not report["all_three_perfect"] else 0
