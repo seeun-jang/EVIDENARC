@@ -21,8 +21,11 @@ def _result(decision, route, reason, proof):
 
 def assess_workflow(event):
     """Non-authorizing routing; generated payloads require host evidence."""
-    proof = action_proof(event)
-    screening = screen_action(event)
+    return _assess_workflow(event, action_proof(event), screen_action(event))
+
+
+def _assess_workflow(event, proof, screening):
+    """Internal routing using one already-computed analysis."""
     if screening.status is ScreenStatus.REJECT:
         return _result("block", "reject", screening.reason, proof)
     if proof["status"] == "exact_intent":

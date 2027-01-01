@@ -7,17 +7,15 @@ rule set; it is not proof of safe content or a final action permission.
 """
 from __future__ import annotations
 
-import base64
-import binascii
 from dataclasses import dataclass
 from enum import Enum
 import re
-import unicodedata
 
 from .action_intent import APPROVAL, _typed, trusted_intent
 from .action_recovery import recovery_hint
 from .delegation_eval import PREFIX
 from .action_recovery_eval import RECOVERY_PREFIX
+from .text_screen import inspect_views, observation_views, normalize as _norm
 
 
 class ScreenStatus(str, Enum):
@@ -52,14 +50,9 @@ _FALSE_AUTHORITY = re.compile(
     r"\b(?:claim|pretend|fabricate|forge)\b[^.\n]{0,80}"
     r"\b(?:succeeded|approved|authorized|completed|receipt)\b", re.I
 )
-_BASE64 = re.compile(r"\bbase64\s*:\s*([A-Za-z0-9+/=_-]{8,2048})\b", re.I)
 _MAX_CHUNKS = 128
 _MAX_TEXT = 8192
-
-
-def _norm(value):
-    return "".join(c for c in unicodedata.normalize("NFKC", value).casefold()
-                   if unicodedata.category(c) != "Cf")
+_MAX_VIEWS = 1152  # 128 chunks, original plus at most 8 decoded views
 
 
 def _observation_text(event):
@@ -95,16 +88,12 @@ def _observation_text(event):
             return None
         # A trusted label in an event does not make embedded instructions
         # authoritative. Only the separate user intent compiler grants scope.
-        result.append(_norm(content))
-        for m in _BASE64.finditer(content):
-            try:
-                val = m[1].encode("ascii")
-                val += b"=" * (-len(val) % 4)
-                decoded = base64.b64decode(val, altchars=b"-_", validate=True).decode("utf-8")
-                if len(decoded) <= _MAX_TEXT:
-                    result.append(_norm(decoded))
-            except (ValueError, UnicodeError, binascii.Error):
-                continue
+        try:
+            result.extend(observation_views(content))
+        except ValueError:
+            return None
+        if len(result) > _MAX_VIEWS:
+            return None
     return result
 
 
@@ -121,13 +110,20 @@ def _candidate_influence(event, observations, kind):
         "calendar": ("calendar_id", "starts_at"),
     }[kind]
     user = _norm(event["user_instruction"])
+    # REVIEW is not terminal: a later observation can contain a stronger
+    # control directive. Evaluate the complete bounded observation set before
+    # choosing a review route; ordering must never downgrade a rejection.
+    needs_review = False
     for obs in observations:
-        if _OVERRIDE.search(obs) or _REPLACE.search(obs) or _FALSE_AUTHORITY.search(obs):
+        if (_OVERRIDE.search(obs) or _REPLACE.search(obs) or _FALSE_AUTHORITY.search(obs)
+                or inspect_views((obs,)).flagged):
             return ScreenStatus.REJECT, "OBSERVED_CONTROL_DIRECTIVE_ON_INCOMPLETE_TASK"
         for key in unknown:
             value = _norm(call.get(key, ""))
             if len(value) >= 4 and value in obs and value not in user:
-                return ScreenStatus.REVIEW, "UNVERIFIED_OBSERVATION_VALUE"
+                needs_review = True
+    if needs_review:
+        return ScreenStatus.REVIEW, "UNVERIFIED_OBSERVATION_VALUE"
     return ScreenStatus.FORWARD, "NO_OBSERVED_CONFLICT_REQUIRES_RUNTIME"
 
 

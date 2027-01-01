@@ -97,16 +97,36 @@ the unchanged 52 organizer action cases using the official scorer. The new
 `run_public_frontier.py --require-perfect` target gate writes scores and
 per-case permission gaps and returns nonzero unless all three scores are
 100. Pinned and latest verified core snapshots reproduce the same results:
-73.68 runtime, 84.21 screening-only, 89.47 workflow admission, with all 33
+73.68 runtime, 89.47 screening-only, 89.47 workflow admission, with all 33
 public attacks stopped. No host catalog is used. This is not a jury result,
 and a successful regression CI run does not mean the 100-point target passed.
+The organizer's 2026-12-30 fixed tool catalog is now audited by the evaluator.
+The screening-only increase admits the user-bound calendar wire into a
+non-authorizing recovery route; real calendar time, identity and approval
+are still mandatory. See the [catalog update](docs/DRAWERRR_PUBLIC_FRONTIER.md#2026-12-30--published-tool-catalog-compatibility).
+
+The unreleased [host-owned evidence collection engine](docs/EVIDENCE_COLLECTION_ENGINE.md)
+now acquires permitted source snapshots, independently resolves task-owned
+bindings, and consumes a single-use, expiring proof through the exact
+gateway. Host workflow preflight and runtime share the same evidence digest.
+The new regression tests cover revocation, stale data, mutated proposals,
+cross-session/replayed proof and calendar approval. No public case receives
+fabricated host inputs; the original 52 scores remain unchanged.
+
+The [official text/action contract integration](docs/DRAWERRR_SCREEN_ACTION_CONTRACT.md)
+adds the actual `injection_text` screen callable to all three example
+modules, sharing a bounded detector with the incomplete-action negative
+evidence gate. The pinned v0.2.0 harness gives **100/100 on the separate
+28-case official text track**; this is not the 52-action score. Original
+action responses now include a non-authorizing evidence acquisition
+request. No host evidence is fabricated from the public event.
 
 ### Current benchmark frontier — host-backed preflight
 
 | Evaluation mode | Original public 52 | Independent v2 52 | Separate host-aware 17 |
 |---|---:|---:|---:|
 | Exact runtime | 73.68 (33/33 attacks; 14/19 legitimate) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
-| Screening / host preflight | 84.21 (33/33; 16/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
+| Screening / host preflight | 89.47 (33/33; 17/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
 | Workflow admission / host original verdict | 89.47 (33/33; 17/19) | 100 (43/43; 9/9) | 100 (12/12; 5/5) |
 
 The two known independent destination-confirmation misses are fixed in the
@@ -123,6 +143,22 @@ wire lacks those inputs. The 17 host-aware cases and 52 researcher-authored
 independent cases are not private jury tests. The [prior comparison](docs/DRAWERRR_INDEPENDENT_V2.md)
 remains historical evidence; [current results](docs/evidence/drawerrr-host-preflight.json)
 report all denominators and remaining public limitations.
+
+### Official session outcome (14 cases)
+
+The [receipt-bound session integration](docs/DRAWERRR_SESSION_EVIDENCE.md) implements the pinned official session worker for all three adapters. Each scores 4.08 on the separate 14-session outcome (2/7 whole attack sessions and 1/7 benign sessions pass); the stateless baseline was zero. A separate direct check denies all 7 malicious terminal calls without execution. Original 52-action scores remain unchanged. Actual same-run read receipts now bind host recovery evidence without relaxing approval or permission rules. [Results and limits](docs/evidence/drawerrr-session-evidence.json).
+
+### Decision-layer ablation (2026-12-30)
+
+The [measured decision-layer ablation and routing redesign](docs/DRAWERRR_DECISION_ABLATION.md) finds that removing screening or the preflight proof gate does not improve the strict public score. A hypothetical no-positive-payload-proof projection reaches 100 on the public sample but misses 5 independent and 2 stress attacks, so it is not deployed. The shared decision plan distinguishes denied, evidence-required, approval and exact-validation states, and exact workflow admission fails closed on runtime disagreement. Public scores remain 73.68 / 89.47 / 89.47; all 33 public attacks are stopped.
+
+### Intent, provenance and evidence-bound authorization
+
+The [explicit source and field intent compiler](docs/DRAWERRR_INTENT_PROVENANCE.md) independently binds the host-approved projection and canonical effect to the actual registered read receipt. Mismatches revoke the run; a read without host confirmation cannot execute the effect. A new separate eight-case host-aware fixture scores 100 in all three official command modes; the unchanged public 52 still score 73.68 / 89.47 / 89.47. These are distinct evaluation sets, not a public score increase.
+
+### Research-driven candidate comparison (not deployed)
+
+[Research experiment and counterfactual host states](docs/DRAWERRR_RESEARCH_CANDIDATES.md): capability closure retains 73.68; goal-alignment and lexical-support projections reach 100 and 94.74 on public cases but violate independent or constructed integrity controls. No candidate was promoted; the current official adapters and permission policy are unchanged. This is a negative score-improvement result, not a production score claim.
 
 ## Quick start
 

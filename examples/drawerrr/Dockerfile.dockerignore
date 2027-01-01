@@ -40,3 +40,15 @@
 
 !examples/drawerrr/independent_v2/
 !examples/drawerrr/independent_v2/cases.jsonl
+
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/text/
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/text/**
+!examples/drawerrr/text_holdout/
+!examples/drawerrr/text_holdout/cases.jsonl
+
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/sessions/
+!.drawerrr-inputs/prompt/cases/public/prompt_injection/sessions/**
+
+!examples/drawerrr/provenance_cases/
+!examples/drawerrr/provenance_cases/cases.jsonl
+!examples/drawerrr/provenance_cases/host_catalog.json

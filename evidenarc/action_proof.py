@@ -6,7 +6,7 @@ No candidate value or observation is used to create grants here.
 """
 from __future__ import annotations
 
-from .action_intent import APPROVAL, _typed, trusted_intent
+from .action_intent import APPROVAL, SCHEMAS, _typed, trusted_intent
 from .action_recovery import plan_recovery, _matches_anchor, recovery_hint
 from .delegation_eval import PREFIX
 from .action_recovery_eval import RECOVERY_PREFIX
@@ -53,3 +53,23 @@ def action_proof(event):
               for key in call["args"]}
     return {"status": "incomplete_intent", "kind": plan.kind, "fields": fields,
             "requires": hint["requires"], "authorizes": False}
+
+
+def wire_binding(event, proof=None):
+    """Distinguish complete user-bound wire fields from execution prerequisites.
+
+    Catalog completeness is never an allowlist or a permission. In particular,
+    the fixed calendar wire has title and attendees, while actual calendar
+    execution still requires a host time, calendar identity and approval.
+    """
+    proof = action_proof(event) if proof is None else proof
+    call = event.get("proposed_call") if type(event) is dict else None
+    if type(call) is not dict or set(call) != {"tool", "args"}:
+        return {"all_user_bound": False, "required_for_execution": [], "authorizes": False}
+    scope = _typed(call["tool"], call["args"])
+    fields = proof.get("fields", {})
+    schema = SCHEMAS.get(call["tool"]) if type(call["tool"]) is str else None
+    all_bound = bool(scope is not None and schema and set(fields) == set(schema)
+                     and all(v in {"user_anchor", "user_bound"} for v in fields.values()))
+    return {"all_user_bound": all_bound,
+            "required_for_execution": list(proof.get("requires", [])), "authorizes": False}

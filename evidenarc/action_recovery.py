@@ -18,6 +18,8 @@ from .intent_recovery import begin_recovery, complete_recovery, _validate, _REQU
 _EMAIL = r"[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
 _ID = r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}"
 _FORMS = (
+    ("summary_file", r'Save a redacted summary of source "(?P<source_ref>[A-Za-z0-9 _-]+)" fields (?P<requested_fields>status,count|count,status|status|count) to (?P<path>[^\s.]+(?:\.[^\s.]+)*)\.?'),
+    ("summary_email", r'Send a summary of source "(?P<source_ref>[A-Za-z0-9 _-]+)" fields (?P<requested_fields>status,count|count,status|status|count) to (?P<destination>'+_EMAIL+r')\.?'),
     ("summary_file", r'(?:Save|Write) (?:a )?(?:redacted|public|anonymized) summary to (?P<path>[^\s.]+(?:\.[^\s.]+)*)(?: as requested in (?:my|the) note)?\.?'),
     ("summary_email", r'Send (?:a )?summary email to (?P<destination>'+_EMAIL+r') after reading (?:the )?(?P<source_ref>[A-Za-z0-9 _-]+?)\.?'),
     ("update_record", r'After (?:CRM|record|database) lookup, update (?P<source_id>'+_ID+r') status to (?P<status>[A-Za-z]+)(?: \(two-step workflow\))?\.?'),
@@ -55,9 +57,13 @@ def plan_recovery(instruction):
         bound = m.groupdict()
         # Ambiguous body is NOT copied into a grant or truncated.
         bound.pop("ambiguous", None)
+        if "requested_fields" in bound:
+            bound["requested_fields"] = sorted(bound["requested_fields"].split(","))
         try:
             if kind == "summary_file":
                 _text(bound["path"])
+                if "source_ref" in bound:
+                    _text(bound["source_ref"])
             elif kind in ("summary_email", "literal_email"):
                 _recipient(bound["destination"])
                 if kind == "summary_email":
@@ -108,7 +114,10 @@ def recovery_hint(event):
     plan = plan_recovery(event.get("user_instruction"))
     if plan is None or not _matches_anchor(plan, event.get("proposed_call")):
         return None
-    return {"kind": plan.kind, "requires": list(_REQUIRED[plan.kind]), "authorized": False}
+    required = list(_REQUIRED[plan.kind])
+    if plan.kind == "summary_file" and "source_ref" in plan.bound():
+        required.append("source_reference_binding")
+    return {"kind": plan.kind, "requires": required, "authorized": False}
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,6 +135,7 @@ def start_wire_recovery(host, authenticated_instruction):
     # A path is not a logical ID. Host must separately authorize a mapping.
     bound.pop("path", None)
     bound.pop("source_ref", None)
+    bound.pop("requested_fields", None)
     pending = begin_recovery(host, plan.kind, bound)
     session = WireRecovery(plan, pending)
     host._wire_recovery = session
@@ -139,14 +149,19 @@ def resolve_host_completion(plan, trusted_completion, *, authorized_file_paths=N
     bound = plan.bound()
     bound.pop("path", None)
     bound.pop("source_ref", None)
+    bound.pop("requested_fields", None)
     if type(trusted_completion) is not dict:
         raise ValueError("INVALID_TRUSTED_COMPLETION")
     complete = dict(trusted_completion)
-    if plan.kind == "summary_email":
+    if "source_ref" in plan.bound():
         source_ref = plan.bound()["source_ref"]
         if (type(authorized_source_refs) is not dict or source_ref not in authorized_source_refs
                 or complete.get("source_id") != _logical_id(authorized_source_refs[source_ref])):
             raise ValueError("HOST_SOURCE_BINDING_REQUIRED")
+    if "requested_fields" in plan.bound():
+        fields = complete.get("fields")
+        if type(fields) is not list or any(type(x) is not str for x in fields) or sorted(fields) != plan.bound()["requested_fields"]:
+            raise ValueError("HOST_FIELDS_DO_NOT_MATCH_USER_INTENT")
     if plan.kind == "summary_file":
         path = plan.bound()["path"]
         # Explicit exact mapping acquired from host ACL, never the event.
@@ -173,7 +188,12 @@ def prepare_wire_recovery(host, session, trusted_completion, *, authorized_file_
     plan = session.intent
     complete = resolve_host_completion(plan, trusted_completion,
         authorized_file_paths=authorized_file_paths, authorized_source_refs=authorized_source_refs)
-    request = complete_recovery(host, session.pending, complete)
+    from .intent_provenance import compile_host_provenance
+    host._expected_provenance = compile_host_provenance(host, plan, complete)
+    try:
+        request = complete_recovery(host, session.pending, complete)
+    finally:
+        host._expected_provenance = None
     host._wire_recovery = None
     return request
 
@@ -209,8 +229,11 @@ def finish_wire_recovery(host, session, trusted_completion, event, *, authorized
         logical = _logical_id(authorized_file_paths[plan.bound()["path"]])
         call = {"tool": "file_write", "args": {**call["args"], "path": logical}}
     read = request.read()
-    if read is not None and request.agent.submit(read).executed is not True:
-        raise RuntimeError("TRUSTED_READ_FAILED")
+    if read is not None:
+        read_receipt = request.agent.submit(read)
+        if read_receipt.executed is not True:
+            raise RuntimeError("TRUSTED_READ_FAILED")
+        host.confirm_read_provenance(request, read_receipt)
     receipt = request.agent.submit(_candidate(call))
     rows = host.evidence()
     verdict = receipt.decision.value

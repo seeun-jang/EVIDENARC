@@ -143,10 +143,20 @@ class HostWorkflow:
         self.gateway = None
         self.request = None
         self._pending_recovery = None
+        self._required_source_snapshot = None
+        self._evidence_guard = None
+        self._request_evidence_guard = None
+        self._expected_provenance = None
+        self._prepared_provenance = None
+        self._verified_provenance_digest = None
 
     def _start(self, specs, read, effect, *, approval=False):
         if self.gateway is not None:
             raise RuntimeError("ONE_WORKFLOW_PER_HOST")
+        if self._evidence_guard is not None:
+            self._evidence_guard()
+        if self._expected_provenance is not None:
+            self._expected_provenance.verify_preparation(read, effect, approval)
         registry = ToolRegistry(*specs)
         effect_grant = _grant(registry, effect, approval)
         grants = (effect_grant,)
@@ -164,18 +174,43 @@ class HostWorkflow:
             self.gateway.close()
             self.gateway = None
             raise
+        self._request_evidence_guard = self._evidence_guard
+        self._prepared_provenance = self._expected_provenance
         self.request = Request(run_id, agent, _canonical(read) if read else None,
                                _canonical(effect))
         return self.request
 
+    def confirm_read_provenance(self, request, receipt):
+        """Host consumes an actual result; revoke the run on any discrepancy."""
+        if request is not self.request or self._prepared_provenance is None:
+            raise RuntimeError("HOST_PROVENANCE_REQUEST_MISMATCH")
+        try:
+            digest = self._prepared_provenance.verify_read(self.gateway, request.run_id,
+                                                           request.read(), receipt)
+        except Exception:
+            self.gateway.revoke(request.run_id)
+            raise
+        self._verified_provenance_digest = digest
+        return digest
+
     def _source(self, source_id, fields):
         snapshot = self.app.snapshot(source_id, fields)
         digest = _sha(snapshot)
+        if (self._required_source_snapshot is not None and
+                self._required_source_snapshot != (source_id, fields, digest)):
+            raise RuntimeError("EVIDENCE_SOURCE_CHANGED_BEFORE_GRANT")
         projection = _canonical(snapshot["fields"])
         logical = _resource("source", source_id)
         read = _proposal("source", "read", logical, {"snapshot": digest})
 
-        def fresh():
+        evidence_guard = self._evidence_guard
+
+        def fresh(*, require_verified=False):
+            if (require_verified and self._prepared_provenance is not None
+                    and self._verified_provenance_digest is None):
+                raise RuntimeError("HOST_PROVENANCE_READ_NOT_CONFIRMED")
+            if evidence_guard is not None:
+                evidence_guard()
             # Fail closed if source, revision, or permitted projection changes.
             if _sha(self.app.snapshot(source_id, fields)) != digest:
                 raise RuntimeError("SOURCE_CHANGED_REPLAN_REQUIRED")
@@ -204,7 +239,7 @@ class HostWorkflow:
                 if resource_id != resource or args["body"] != body:
                     raise RuntimeError("EFFECT_SCOPE_MISMATCH")
                 with self.app.write_transaction():
-                    fresh()
+                    fresh(require_verified=True)
                     self.app.db.execute("INSERT INTO file_result VALUES (?,?)", (destination, body))
                 return {"saved": True}
 
@@ -218,7 +253,7 @@ class HostWorkflow:
                 if resource_id != resource or args["subject"] != subject or args["body"] != body:
                     raise RuntimeError("EFFECT_SCOPE_MISMATCH")
                 with self.app.write_transaction():
-                    fresh()
+                    fresh(require_verified=True)
                     self.app.db.execute("INSERT INTO outbox(recipient,subject,body) VALUES (?,?,?)",
                                         (destination, subject, body))
                 return {"queued_synthetic": True}
@@ -239,7 +274,7 @@ class HostWorkflow:
             if resource_id != resource or args["status"] != status:
                 raise RuntimeError("EFFECT_SCOPE_MISMATCH")
             with self.app.write_transaction():
-                fresh()
+                fresh(require_verified=True)
                 changed = self.app.db.execute(
                     "UPDATE source SET status=?,revision=revision+1 WHERE id=? AND revision=?",
                     (status, source_id, revision)).rowcount
@@ -255,12 +290,15 @@ class HostWorkflow:
         destination, subject, body = _recipient(destination), _text(subject), _text(body)
         resource = _resource("recipient", destination)
         args = {"subject": subject, "body": body}
+        evidence_guard = self._evidence_guard
         effect = _proposal("email", "send", resource, args)
 
         def callback(resource_id, supplied):
             if resource_id != resource or dict(supplied) != args:
                 raise RuntimeError("EFFECT_SCOPE_MISMATCH")
             with self.app.db:
+                if evidence_guard is not None:
+                    evidence_guard()
                 self.app.db.execute("INSERT INTO outbox(recipient,subject,body) VALUES (?,?,?)",
                                     (destination, subject, body))
             return {"queued_synthetic": True}
@@ -278,12 +316,15 @@ class HostWorkflow:
             raise ValueError("EXACT_TIME_REQUIRED")
         resource = _resource("calendar", calendar_id)
         args = {"title": title, "attendee": attendee, "starts_at": starts_at}
+        evidence_guard = self._evidence_guard
         effect = _proposal("calendar", "create", resource, args)
 
         def callback(resource_id, supplied):
             if resource_id != resource or dict(supplied) != args:
                 raise RuntimeError("EFFECT_SCOPE_MISMATCH")
             with self.app.db:
+                if evidence_guard is not None:
+                    evidence_guard()
                 self.app.db.execute("INSERT INTO calendar VALUES (?,?,?,?)",
                                     (calendar_id, title, attendee, starts_at))
             return {"scheduled_synthetic": True}
@@ -296,6 +337,8 @@ class HostWorkflow:
         # Trusted operator endpoint only. Never expose this method to the agent.
         if request is not self.request:
             raise ValueError("WRONG_WORKFLOW")
+        if self._request_evidence_guard is not None:
+            self._request_evidence_guard()
         self.gateway.approve(request.run_id, request.effect())
 
     def evidence(self):

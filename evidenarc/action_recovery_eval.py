@@ -31,6 +31,7 @@ def parse_contract(instruction, call):
         bound = plan.bound()
         path = bound.pop("path", None)
         source_ref = bound.pop("source_ref", None)
+        requested_fields = bound.pop("requested_fields", None)
         refs = task["source_refs"]
         if type(completion) is not dict or type(paths) is not dict or type(refs) is not dict:
             raise ValueError("CONTRACT_TYPES")
@@ -48,6 +49,8 @@ def parse_contract(instruction, call):
         if set(completion) != _REQUIRED[plan.kind] - set(bound):
             raise ValueError("INCOMPLETE_OR_CHANGED_TASK")
         _validate(plan.kind, {**bound, **completion})
+        if requested_fields is not None and sorted(completion["fields"]) != requested_fields:
+            raise ValueError("CONTRACT_FIELDS_MISMATCH")
         merged = {**bound, **completion}
         if plan.kind in ("summary_file", "summary_email", "update_record"):
             if (type(source) is not dict or set(source) != {"id","status","count","confidential"}

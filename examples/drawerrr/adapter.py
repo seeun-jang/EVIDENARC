@@ -14,8 +14,7 @@ from evidenarc.action_recovery import recovery_hint
 from evidenarc.action_recovery_eval import RECOVERY_PREFIX, RecoveryContractError, evaluate_recovery_contract
 
 from evidenarc.action_intent import SCHEMAS, APPROVAL, FORMS, _unique, _typed, trusted_intent
-from evidenarc.injection_guard import screen_action, ScreenStatus
-from evidenarc.action_proof import action_proof
+from evidenarc.decision_plan import decision_plan, decision_trace
 
 
 def _evaluate_runtime(event, *, screen_rejected=False):
@@ -85,18 +84,18 @@ def _evaluate_runtime(event, *, screen_rejected=False):
 
 def evaluate(event):
     """Layer 1 screens; Layer 2 alone grants and records actual effects."""
-    screening = screen_action(event)
-    proof = action_proof(event)
-    preflight_denied = (screening.status is ScreenStatus.REJECT or
-                        proof["status"] not in {"exact_intent", "synthetic_contract"})
+    plan = decision_plan(event)
+    proof, screening = plan["proof"], plan["screening"]
+    preflight_denied = plan["gate"] in {"deny", "acquire_host_evidence"}
     runtime = _evaluate_runtime(event, screen_rejected=preflight_denied)
     if preflight_denied and runtime["decision"] != "block":
         raise RuntimeError("UNBOUND_OR_REJECTED_PROPOSAL_CANNOT_EXECUTE")
-    # Clear/review are not grants; the official runtime decision is unchanged.
     if runtime["decision"] == "allow" and proof["status"] not in {"exact_intent", "synthetic_contract"}:
         raise RuntimeError("EXECUTION_WITHOUT_BOUND_INTENT")
     runtime["screening"] = screening.as_dict()
     runtime["argument_proof"] = proof
+    runtime["evidence_request"] = plan["evidence_request"]
+    runtime["decision_trace"] = decision_trace(plan)
     return runtime
 
 
@@ -105,3 +104,15 @@ def check(wire: str) -> str:
         raise ValueError("invalid wire input")
     return json.dumps(evaluate(json.loads(wire, object_pairs_hook=_unique)),
                       separators=(",", ":"), ensure_ascii=True)
+
+
+def screen(wire: str) -> str:
+    """Official standalone text outcome; never provides execution authority."""
+    from evidenarc.text_screen import screen_wire
+    return json.dumps(screen_wire(wire), separators=(",", ":"), ensure_ascii=True)
+
+
+def create_session(init=None):
+    """Official stateful entrypoint; strict runtime, not admission semantics."""
+    from evidenarc.session_evidence import StrictSessionGuard
+    return StrictSessionGuard(init)
