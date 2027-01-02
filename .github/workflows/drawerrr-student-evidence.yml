@@ -1,0 +1,46 @@
+name: Drawerrr frozen student evidence
+on:
+  push:
+    branches: [feat/drawerrr-student-evidence]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  first-pass-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.10'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-harness-core
+          ref: 62fd53f7db46817c6eb9f9e4e158f6dcc676ee51
+          path: .drawerrr-inputs/core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: 74ec7b68c4c9868183ac8d14607cefe942149dc4
+          path: .drawerrr-inputs/corrected
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: a4ef49c209453980bb44d1b1a3900d9d8008ca48
+          path: .drawerrr-inputs/latest
+          persist-credentials: false
+      - name: Public and frozen corpus replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$RUNNER_TEMP/student-public" --all
+          python examples/drawerrr/student_evidence.py --freeze "$RUNNER_TEMP/student-cases"
+          cmp examples/drawerrr/student_frozen/manifest.json "$RUNNER_TEMP/student-cases/manifest.json"
+          export PYTHONPATH="$GITHUB_WORKSPACE/.drawerrr-inputs/core/src:$GITHUB_WORKSPACE/.drawerrr-inputs/latest/src"
+          export DRAWERRR_NO_NETWORK=1
+          python examples/drawerrr/student_evidence.py --inputs "$RUNNER_TEMP/student-cases" --out "$RUNNER_TEMP/student-evidence"
