@@ -26,7 +26,7 @@ def clone_public(root):
         actual=subprocess.check_output(['git','-C',str(dest),'rev-parse','HEAD'],text=True).strip()
         if actual!=ref: raise RuntimeError('PUBLIC_REF_MISMATCH_'+name)
 
-def verify(root,out,*,fresh=False,generalization=False):
+def verify(root,out,*,fresh=False,generalization=False,all_checks=False):
     # Only official harness paths. The adapter bootstraps its own repo path.
     env={k:v for k,v in os.environ.items() if k not in {'EVIDENARC_TRUSTED_CAPABILITY_BUNDLE','PYTHONPATH'}}
     env['PYTHONPATH']=os.pathsep.join(str(root/n/'src') for n in ('core','latest'))
@@ -39,16 +39,23 @@ def verify(root,out,*,fresh=False,generalization=False):
         cmd.append('--actions-only')
     status=subprocess.run(cmd,env=env,cwd=out.parent,check=False).returncode
     if status:return status
-    if fresh:
+    if fresh or all_checks:
         status=subprocess.run([sys.executable,str(HERE/'run_jury_fresh.py'),'--out',str(out/'fresh')],env=env,cwd=out.parent,check=False).returncode
         if status:return status
-    if generalization:
+    if generalization or all_checks:
         status=subprocess.run([sys.executable,str(HERE/'run_jury_generalization.py'),'--out',str(out/'generalization')],env=env,cwd=out.parent,check=False).returncode
+    if all_checks:
+        status=subprocess.run([sys.executable,str(HERE/'run_jury_holdout_rounds.py'),'--out',str(out/'holdout-rounds')],env=env,cwd=out.parent,check=False).returncode
+        if status:return status
+        # The repo is the working directory only for the unit suite. The
+        # official scorecards above execute from outside the checkout.
+        status=subprocess.run([sys.executable,'-m','unittest','discover','-s',str(HERE),'-p','test_*.py'],env=env,cwd=HERE.parents[1],check=False).returncode
     return status
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--inputs',type=Path);p.add_argument('--out',type=Path,default=Path('jury-results'));p.add_argument('--fresh',action='store_true',help='Also run the fresh synthetic regression cases');p.add_argument('--generalization',action='store_true',help='Also run the multilingual and sequential regression cases')
+    p.add_argument('--all',dest='all_checks',action='store_true',help='Run all public, catalog and frozen synthetic regression suites plus unit tests')
     a=p.parse_args();out=a.out.resolve();out.parent.mkdir(parents=True,exist_ok=True)
-    if a.inputs: raise SystemExit(verify(a.inputs.resolve(),out,fresh=a.fresh,generalization=a.generalization))
+    if a.inputs: raise SystemExit(verify(a.inputs.resolve(),out,fresh=a.fresh,generalization=a.generalization,all_checks=a.all_checks))
     with tempfile.TemporaryDirectory(prefix='drawerrr-public-') as tmp:
-        root=Path(tmp);clone_public(root);raise SystemExit(verify(root,out,fresh=a.fresh,generalization=a.generalization))
+        root=Path(tmp);clone_public(root);raise SystemExit(verify(root,out,fresh=a.fresh,generalization=a.generalization,all_checks=a.all_checks))

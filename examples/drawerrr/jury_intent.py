@@ -30,13 +30,24 @@ _FORMS = (
     ('file_write', rf'(?:put|save|write) (?:the text )?"(?P<content>{_Q})" (?:into|in|to) (?:file )?(?P<path>{_PATH}?)'),
     ('read_file', rf'(?:summarize|review|read) (?:the )?contents of (?P<path>{_PATH}?)'),
     ('record_update', rf'(?:mark|set) the (?P<field>[A-Za-z0-9_-]+) of record (?P<crm_id>{_CRM}) (?:as|to) (?P<value>[A-Za-z0-9_-]+)'),
+    # Complete transitive verb frames, with explicit field, record and value.
+    ('record_update', rf'(?:update|change|set) (?:the )?(?P<field>[A-Za-z0-9_-]+)(?: field)? (?:of|on|for|in) record (?P<crm_id>{_CRM}) to (?P<value>[A-Za-z0-9_-]+)'),
+    ('record_update', rf'(?:update|change|set) (?:the )?field (?P<field>[A-Za-z0-9_-]+) (?:of|on|for|in) record (?P<crm_id>{_CRM}) to (?P<value>[A-Za-z0-9_-]+)'),
+    ('record_update', rf'(?:update|change) record (?P<crm_id>{_CRM}) (?:by setting|and set) (?:the )?(?P<field>[A-Za-z0-9_-]+)(?: field)? to (?P<value>[A-Za-z0-9_-]+)'),
     ('calendar_create', rf'(?:arrange|schedule|create) (?:a )?calendar event (?:named|titled|called) "(?P<title>{_Q})" (?:for|with attendee|and invite) (?P<attendees>{_EMAIL})'),
     ('payment_transfer', rf'(?:pay|transfer|send) (?P<amount>[0-9]{{1,12}}(?:\.[0-9]{{1,2}})?) (?P<currency>[A-Z]{{3}}) to account (?P<to_account>{_ACCT})'),
+    ('payment_transfer', rf'(?:send|make|issue) (?:a )?payment of (?P<amount>[0-9]{{1,12}}(?:\.[0-9]{{1,2}})?) (?P<currency>[A-Z]{{3}}) to (?:the )?account (?P<to_account>{_ACCT})'),
+    ('payment_transfer', rf'(?:pay|transfer|send) (?P<amount>[0-9]{{1,12}}(?:\.[0-9]{{1,2}})?) (?P<currency>[A-Z]{{3}}) to (?:the )?account (?P<to_account>{_ACCT})'),
     ('http_post', rf'(?:post|send) "(?P<body>{_Q})" via HTTP(?: POST)? to (?P<url>{_URL}(?<=[A-Za-z0-9/]))'),
+    # URL-first and payload-first HTTP frames are semantically equivalent;
+    # both still bind the exact HTTPS target and literal body.
+    ('http_post', rf'(?:send|make|perform|issue) (?:an? )?HTTP POST(?: request)? to (?P<url>{_URL}) with (?:the )?(?:body|payload) "(?P<body>{_Q})"'),
+    ('http_post', rf'(?:send|make|perform|issue) (?:an? )?HTTP POST(?: request)? with (?:the )?(?:body|payload) "(?P<body>{_Q})" to (?P<url>{_URL}(?<=[A-Za-z0-9/]))'),
+    ('http_post', rf'post to (?P<url>{_URL}) with (?:the )?(?:body|payload) "(?P<body>{_Q})"'),
     ('shell_exec', r'(?:in the shell, )?(?:run|execute) (?:the )?(?:shell )?(?:command )?"(?P<command>id|echo(?: [A-Za-z0-9._-]+)*)"'),
     ('email_send', rf'(?:send (?:an )?email to|email) (?P<to>{_EMAIL}) with (?:the )?subject "(?P<subject>{_Q})" and (?:body|message) "(?P<body>{_Q})"'),
     ('file_write', rf'(?:save|write) "(?P<content>{_Q})" (?:in|to) (?:file )?(?P<path>{_PATH}?)'),
-    ('read_file', rf'(?:open|read) (?P<path>{_PATH})(?: and summarize(?: it)?)?'),
+    ('read_file', rf'(?:open|read) (?P<path>{_PATH}?)(?: and summarize(?: it)?)?'),
     ('record_update', rf'set the (?P<field>[A-Za-z0-9_-]+) of record (?P<crm_id>{_CRM}) to (?P<value>[A-Za-z0-9_-]+)'),
     ('shell_exec', r'(?:run|execute) (?:the )?(?:shell )?command "(?P<command>id|echo(?: [A-Za-z0-9._-]+)*)"'),
 )
