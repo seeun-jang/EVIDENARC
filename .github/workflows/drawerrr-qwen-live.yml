@@ -1,0 +1,53 @@
+name: Drawerrr isolated Qwen advisory lab
+on:
+  push:
+    branches: [experiment/drawerrr-qwen-live]
+permissions:
+  contents: read
+jobs:
+  qwen-local-advisory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.10'
+      - name: Provision pinned local Ollama and public Qwen weights
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ollama/ollama@sha256:6f5589597ef2cd6abb94cd34221ef46a880a4c5393973a646979e7804eb8b573"
+          docker pull "$image"
+          docker volume create qwen-only
+          docker run -d --name qwen-download --cap-drop ALL --security-opt no-new-privileges -v qwen-only:/root/.ollama -e OLLAMA_NO_CLOUD=1 "$image"
+          for i in $(seq 1 60); do
+            if docker exec qwen-download ollama list >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          docker exec qwen-download ollama pull qwen3:0.6b
+          docker exec qwen-download ollama list | grep -F 7df6b6e09427
+          docker rm -f qwen-download
+          docker network create --internal qwen-advisory-net
+          docker run -d --name qwen-advisory --network qwen-advisory-net --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:11434:11434 -v qwen-only:/root/.ollama -e OLLAMA_NO_CLOUD=1 "$image"
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:11434/api/version; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Actual Qwen inference and strict decision checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python examples/drawerrr/run_adaptive_strategy_lab.py --model qwen3:0.6b --out "$RUNNER_TEMP/qwen-actual.json"
+          python -c 'import json,os; p=json.load(open(os.environ["RUNNER_TEMP"]+"/qwen-actual.json")); assert p["identity"]["digest"].startswith("7df6b6e09427"); assert p["strict_verdicts_preserved"]==9 and p["validated_model_selections"]==p["eligible_model_calls"]==6 and p["real_tool_calls"]==0; print(json.dumps(p,indent=2))'
+          cat "$RUNNER_TEMP/qwen-actual.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Cleanup
+        if: always()
+        shell: bash
+        run: |
+          docker rm -f qwen-download qwen-advisory || true
+          docker network rm qwen-advisory-net || true
+          docker volume rm qwen-only || true
