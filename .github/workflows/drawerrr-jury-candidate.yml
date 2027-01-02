@@ -42,13 +42,5 @@ jobs:
       - name: Complete offline candidate and unit checks
         shell: pwsh
         run: |
-          $env:PYTHONPATH = @("$env:GITHUB_WORKSPACE","$env:GITHUB_WORKSPACE/.drawerrr-inputs/core/src","$env:GITHUB_WORKSPACE/.drawerrr-inputs/latest/src") -join [IO.Path]::PathSeparator
-          $env:PYTHONUTF8 = "1"
-          $env:DRAWERRR_NO_NETWORK = "1"
-          Remove-Item Env:EVIDENARC_TRUSTED_CAPABILITY_BUNDLE -ErrorAction SilentlyContinue
-          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$env:RUNNER_TEMP/jury" --fresh --generalization
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python examples/drawerrr/run_jury_holdout_rounds.py --out "$env:RUNNER_TEMP/jury-holdout-rounds"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m unittest discover -s examples/drawerrr -p 'test_*.py'
+          python examples/drawerrr/run_jury_unconfigured.py --inputs .drawerrr-inputs --out "$env:RUNNER_TEMP/jury" --all
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

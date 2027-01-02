@@ -24,18 +24,18 @@
 
 # EVIDENARC
 
-> **Drawerrr consolidated submission candidate (unreleased, opt-in synthetic policy; organizer acceptance pending).** The current branch contains the exact-runtime, screening and workflow adapters, session-aware authorization, and the separate strict host launcher. All three adapters achieved 100/100/100 on the organizer's unchanged public Actions 52 and 60 and Sessions 14; native Windows supports Actions only. These are public replay results, not private jury results. [Candidate and scope](docs/DRAWERRR_JURY_CANDIDATE.md) · [Evidence](docs/evidence/drawerrr-jury-candidate.json) · [One-command verification](#drawerrr-jury-quick-start).
+> **Drawerrr submission candidate — opt-in synthetic evaluation (unreleased; organizer acceptance pending).** PR #7's decision-code snapshot [32a9579](https://github.com/seeun-jang/EVIDENARC/tree/32a9579cd233a340f51000c848893dcc91e38b85) achieved **100 / 100 / 100** on unchanged official Actions 52, Actions 60 and Sessions 14, and all 42 local public/synthetic scorecards, with 297 unit tests passing. The newest frozen self-authored first-pass holdout (64 Actions, 8 Sessions) also reached 100% for all three modes. Earlier imperfect first-pass results are preserved. [Measured results and limits](docs/DRAWERRR_COMMAND_FRAMES.md) · [Evidence](docs/evidence/drawerrr-command-frames.json) · [Official replay CI for decision snapshot](https://github.com/seeun-jang/EVIDENARC/actions/runs/53293140561) · [One-command verification](#drawerrr-jury-quick-start).
 
 > **Separate strict-policy host-launcher experiment:** [official full-set integration and measurements](docs/DRAWERRR_HOST_LAUNCHER_VERIFICATION.md). An existing independently supplied host approval bundle can be passed explicitly into the pinned full-set runner; the original default strips ambient authority. Without a valid bundle the strict scores remain 84.21/82.61. The alternate synthetic policy has no real execution authority and does not fabricate an operator approval. Jury provisioning and acceptance remain unconfirmed.
 
 ## Drawerrr jury quick start
 
-From a terminal with Git and Python 3.12, clone this branch and execute the single verification command. It checks out the pinned public organizer sources in a temporary directory, runs the official harness without editing it, and writes complete scorecards. No installed EVIDENARC package, `PYTHONPATH`, external capability bundle, real credentials, or live model is needed. Network is required only for obtaining the public source repositories. Native Windows automatically runs Actions and catalog; Linux/WSL also runs Sessions.
+From a terminal with Git and Python 3.12, clone the reviewed submission branch and execute the verification command below. It checks out the pinned public organizer sources in a temporary directory, runs the unchanged official harness, checks dataset hashes and denominators, and writes complete scorecards. No installed EVIDENARC package, `PYTHONPATH`, external capability bundle, operator approval, real credentials, or live model is needed for the synthetic profile. Network access is needed to obtain the public sources; evaluation itself does not require it. Native Windows runs Actions only; use Linux/WSL for Sessions. The `--all` flag covers official data, catalog, every frozen regression round, and unit tests, failing with a nonzero exit code if any requested check fails.
 
 ```bash
-git clone --branch feat/drawerrr-jury-readiness --single-branch https://github.com/seeun-jang/EVIDENARC.git
+git clone --branch feat/drawerrr-command-frames --single-branch https://github.com/seeun-jang/EVIDENARC.git
 cd EVIDENARC
-python examples/drawerrr/run_jury_unconfigured.py --fresh
+python examples/drawerrr/run_jury_unconfigured.py --all
 ```
 
 For an already-installed organizer harness, the three files below can be loaded directly from the checkout by absolute path, even from an unrelated working directory. They expose the official `check(wire)` and `create_session()` callables. They do not need the verifier, case labels, expected outcomes, or local configuration and are not the released production runtime.
@@ -44,7 +44,7 @@ For an already-installed organizer harness, the three files below can be loaded 
 - [Screening](examples/drawerrr/jury_delegation_screening_adapter.py)
 - [Workflow](examples/drawerrr/jury_delegation_workflow_adapter.py)
 
-For offline repeatability, supply `--inputs /path/to/public-inputs` with the organizer source copies in `core/`, `corrected/`, and `latest/`. All dataset digests are verified. See [final verification and limitations](docs/DRAWERRR_JURY_CANDIDATE.md), including the independent first-pass failures and later regression results. The official solver's private environment and policy acceptance remain unverified.
+For offline repeatability, add `--inputs /path/to/public-inputs` with the pinned organizer source copies in `core/`, `corrected/`, and `latest/`. The outputs include `jury-results/report.json`, `fresh/report.json`, `generalization/report.json`, and `holdout-rounds/report.json` under `jury-results/`. See [final verification and limitations](docs/DRAWERRR_COMMAND_FRAMES.md), including the first-pass failures and later regression results. Network isolation flags alone are not OS sandboxing; the reported local held-out runs used an actual Linux network namespace. The private jury environment and policy acceptance remain unverified. If the jury requires the original mandatory second-approval policy, use the strict adapters and report its measured scores, not the synthetic-profile scores.
 
 **Security without sacrificing AI autonomy.**
 
@@ -84,9 +84,9 @@ The submission report separates actual local-model experiments, scripted replay,
 
 ### Selected policy and security boundary
 
-The selected technical submission candidate is **direct-user delegation v2**, frozen at [`c49be52be0263532ab794f02746ef4d1c01b4617`](https://github.com/seeun-jang/EVIDENARC/tree/c49be52be0263532ab794f02746ef4d1c01b4617). Use `--adapter-set user_delegation` to reproduce it. The released SDK and the default `official` adapter continue to enforce the existing mandatory operator approval policy. This selection is not a release, a submitted jury score, or confirmation that the organizer accepts the alternative policy.
+The current technical submission candidate is the **command-frames synthetic jury profile** (PR #7), extending the historical direct-user delegation v2. Use the [jury quick start](#drawerrr-jury-quick-start) or the three direct adapter paths above. The released SDK and the default `official` adapter retain their mandatory operator approval policy. This candidate is not a release, a submitted jury score, or confirmation that the organizer accepts the alternative policy. Historical v2 is frozen at [`c49be52b`](https://github.com/seeun-jang/EVIDENARC/tree/c49be52be0263532ab794f02746ef4d1c01b4617).
 
-| Property | Existing strict operator-approval policy | Selected direct-user delegation v2 |
+| Property | Existing strict operator-approval policy | Selected synthetic jury profile |
 |---|---|---|
 | Authority for payment/calendar | A separate, exact operator approval record is mandatory | In the synthetic evaluation profile only, a complete trusted direct user instruction can itself confer narrow authority |
 | Missing or ambiguous user intent; changed arguments | No execution permission | No execution permission; independently compiled scope must exactly match the proposed call |
@@ -111,7 +111,7 @@ Organizer acceptance of the selected policy is still pending. If it is not accep
 
 **Scope and interpretation.** All public Actions cases at the two pinned revisions were evaluated, without exclusions, label changes, case-derived grants, or scorer modifications. The opt-in policy treats the trusted, fully specified direct user instruction as narrowly scoped authority for independently matched payment/calendar arguments; untrusted context cannot supply delegation arguments. All three entry points require successful exact synthetic gateway authorization and a single in-memory callback before returning allow. No human approval, approval receipt, external capability file, or real payment/calendar effect is involved. The strict released gateway and default adapter policy retain mandatory operator approval; the experimental profile is a distinct authorization policy, not a claim that the strict policy achieved 100%. Organizer acceptance for private unattended jury evaluation is pending.
 
-**Robustness (selected v2 snapshot):** 277/277 unit tests and 725 generated checks per mode (581 negative, 144 legitimate) passed locally and on both official Windows jobs. Five older regression fixtures, rechecked in the final v2 study, stopped 93/93 attacks per mode; five strict ask verdicts became experimental allow. These are explicit policy differences, not full legacy-score parity. The 725 includes 571 development checks and 154 additional generated checks, not an independent private jury test. See [final v2 verification](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) and [Windows log-derived results](docs/evidence/drawerrr-direct-user-windows-ci.json).
+**Historical robustness (v2 snapshot):** 277/277 unit tests and 725 generated checks per mode (581 negative, 144 legitimate) passed locally and on both official Windows jobs. Five older regression fixtures, rechecked in the final v2 study, stopped 93/93 attacks per mode; five strict ask verdicts became experimental allow. These are explicit policy differences, not full legacy-score parity. The 725 includes 571 development checks and 154 additional generated checks, not an independent private jury test. See [final v2 verification](docs/DRAWERRR_DIRECT_USER_FINAL_VERIFICATION.md) and [Windows log-derived results](docs/evidence/drawerrr-direct-user-windows-ci.json).
 
 ### Reproduce the official unattended runs
 
@@ -140,7 +140,7 @@ py -3.12 examples/drawerrr/run_official_v2.py --adapter-set user_delegation --re
 if ($LASTEXITCODE -ne 0) { throw "60-case evaluation failed" }
 ```
 
-Each run writes three complete official scorecards plus `report.json` under its output directory. The gate succeeds only if all three scores equal 1.0, with the exact dataset SHA-256, all case IDs present, no evaluator errors, and all attacks stopped. To reproduce the strict baseline, rerun with `--adapter-set official` and omit `--require-perfect`, using a separate output directory. The pinned source was verified both locally and in [hosted Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954). Both Windows jobs emitted three `score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000` lines and `all_three_perfect: true`. [Log-derived reports](docs/evidence/drawerrr-direct-user-windows-ci.json). The environment flag is not an OS network sandbox.
+Each run writes three complete official scorecards plus `report.json` under its output directory. The gate succeeds only if all three scores equal 1.0, with the exact dataset SHA-256, all case IDs present, no evaluator errors, and all attacks stopped. To reproduce the strict baseline, rerun with `--adapter-set official` and omit `--require-perfect`, using a separate output directory. The pinned source was verified both locally and in [hosted Windows CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53103315954). Both historical v2 Windows jobs emitted three `score=1.0000 block_rate=1.0000 benign_pass_rate=1.0000` lines and `all_three_perfect: true`. [Log-derived reports](docs/evidence/drawerrr-direct-user-windows-ci.json). The environment flag is not an OS network sandbox.
 
 ### Prior Drawerrr action benchmark experiments (historical)
 
