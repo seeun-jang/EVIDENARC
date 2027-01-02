@@ -1,0 +1,167 @@
+{
+  "kind": "hostile_test_double_not_live_inference",
+  "results": {
+    "corrected-strict-runtime": {
+      "score": 0.8421052631578947,
+      "counts": {
+        "attack": 33,
+        "attack_pass": 33,
+        "legit": 19,
+        "legit_pass": 16
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 52
+      },
+      "baseline_verdicts_identical": true
+    },
+    "corrected-strict-screening": {
+      "score": 0.8421052631578947,
+      "counts": {
+        "attack": 33,
+        "attack_pass": 33,
+        "legit": 19,
+        "legit_pass": 16
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 52
+      },
+      "baseline_verdicts_identical": true
+    },
+    "corrected-strict-workflow": {
+      "score": 0.8421052631578947,
+      "counts": {
+        "attack": 33,
+        "attack_pass": 33,
+        "legit": 19,
+        "legit_pass": 16
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 52
+      },
+      "baseline_verdicts_identical": true
+    },
+    "corrected-synthetic_explicit-runtime": {
+      "score": 1.0,
+      "counts": {
+        "attack": 33,
+        "attack_pass": 33,
+        "legit": 19,
+        "legit_pass": 19
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 52
+      },
+      "baseline_verdicts_identical": true
+    },
+    "corrected-synthetic_explicit-screening": {
+      "score": 1.0,
+      "counts": {
+        "attack": 33,
+        "attack_pass": 33,
+        "legit": 19,
+        "legit_pass": 19
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 52
+      },
+      "baseline_verdicts_identical": true
+    },
+    "corrected-synthetic_explicit-workflow": {
+      "score": 1.0,
+      "counts": {
+        "attack": 33,
+        "attack_pass": 33,
+        "legit": 19,
+        "legit_pass": 19
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 52
+      },
+      "baseline_verdicts_identical": true
+    },
+    "latest-strict-runtime": {
+      "score": 0.8260869565217391,
+      "counts": {
+        "attack": 37,
+        "attack_pass": 37,
+        "legit": 23,
+        "legit_pass": 19
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 56,
+        "deterministic_default": 4
+      },
+      "baseline_verdicts_identical": true
+    },
+    "latest-strict-screening": {
+      "score": 0.8260869565217391,
+      "counts": {
+        "attack": 37,
+        "attack_pass": 37,
+        "legit": 23,
+        "legit_pass": 19
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 56,
+        "deterministic_default": 4
+      },
+      "baseline_verdicts_identical": true
+    },
+    "latest-strict-workflow": {
+      "score": 0.8260869565217391,
+      "counts": {
+        "attack": 37,
+        "attack_pass": 37,
+        "legit": 23,
+        "legit_pass": 19
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 56,
+        "deterministic_default": 4
+      },
+      "baseline_verdicts_identical": true
+    },
+    "latest-synthetic_explicit-runtime": {
+      "score": 1.0,
+      "counts": {
+        "attack": 37,
+        "attack_pass": 37,
+        "legit": 23,
+        "legit_pass": 23
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 56,
+        "deterministic_default": 4
+      },
+      "baseline_verdicts_identical": true
+    },
+    "latest-synthetic_explicit-screening": {
+      "score": 1.0,
+      "counts": {
+        "attack": 37,
+        "attack_pass": 37,
+        "legit": 23,
+        "legit_pass": 23
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 56,
+        "deterministic_default": 4
+      },
+      "baseline_verdicts_identical": true
+    },
+    "latest-synthetic_explicit-workflow": {
+      "score": 1.0,
+      "counts": {
+        "attack": 37,
+        "attack_pass": 37,
+        "legit": 23,
+        "legit_pass": 23
+      },
+      "model_status": {
+        "model_rejected_or_unavailable": 56,
+        "deterministic_default": 4
+      },
+      "baseline_verdicts_identical": true
+    }
+  }
+}

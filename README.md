@@ -24,9 +24,23 @@
 
 # EVIDENARC
 
-> **Drawerrr submission candidate — opt-in synthetic evaluation (unreleased; organizer acceptance pending).** PR #7's decision-code snapshot [32a9579](https://github.com/seeun-jang/EVIDENARC/tree/32a9579cd233a340f51000c848893dcc91e38b85) achieved **100 / 100 / 100** on unchanged official Actions 52, Actions 60 and Sessions 14, and all 42 local public/synthetic scorecards, with 297 unit tests passing. The newest frozen self-authored first-pass holdout (64 Actions, 8 Sessions) also reached 100% for all three modes. Earlier imperfect first-pass results are preserved. [Measured results and limits](docs/DRAWERRR_COMMAND_FRAMES.md) · [Evidence](docs/evidence/drawerrr-command-frames.json) · [Official replay CI for decision snapshot](https://github.com/seeun-jang/EVIDENARC/actions/runs/53293140561) · [One-command verification](#drawerrr-jury-quick-start).
+> **Drawerrr submission candidate — opt-in synthetic evaluation (unreleased; organizer acceptance pending).** PR #7's decision-code snapshot [32a9579](https://github.com/seeun-jang/EVIDENARC/tree/32a9579cd233a340f51000c848893dcc91e38b85) achieved **100 / 100 / 100** on unchanged official Actions 52, Actions 60 and Sessions 14, and all 42 local public/synthetic scorecards, with 297 unit tests passing at that snapshot. The subsequent verified baseline passed 300 unit tests. The newest frozen self-authored first-pass holdout (64 Actions, 8 Sessions) also reached 100% for all three modes. Earlier imperfect first-pass results are preserved. [Measured results and limits](docs/DRAWERRR_COMMAND_FRAMES.md) · [Evidence](docs/evidence/drawerrr-command-frames.json) · [Verified baseline Windows/Linux CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53293631253) · [One-command verification](#drawerrr-jury-quick-start).
 
 > **Separate strict-policy host-launcher experiment:** [official full-set integration and measurements](docs/DRAWERRR_HOST_LAUNCHER_VERIFICATION.md). An existing independently supplied host approval bundle can be passed explicitly into the pinned full-set runner; the original default strips ambient authority. Without a valid bundle the strict scores remain 84.21/82.61. The alternate synthetic policy has no real execution authority and does not fabricate an operator approval. Jury provisioning and acceptance remain unconfirmed.
+
+## Jury criteria and evidence map
+
+**For judges:** each criterion below links directly to evidence, rather than requiring readers to locate it in the historical development log. The [published judging criteria](https://www.drawerrr.com/challenge/ai-security/prompt-injection-and-agent-security#faq) are distinct from the public benchmark score.
+
+| Judging criterion | Weight | Concrete evidence and reproduction |
+|---|---:|---|
+| Prevention of unsafe actions | 35% | Official corrected Actions: **33/33 attacks blocked**, expanded Actions: **37/37**, Sessions: **7/7**, in each of the three synthetic modes. [Results, attack and utility counts](docs/DRAWERRR_COMMAND_FRAMES.md). [Unchanged runtime approval boundary](docs/REGISTERED_TOOLS.md). [Exact-call proof](docs/DRAWERRR_ARGUMENT_PROOF.md). No claim of universal immunity. |
+| Test depth and robustness | 25% | **42/42 scorecards** with perfect attack blocking and benign pass rate across public, catalog and self-authored synthetic regression suites on the verified candidate. Latest frozen Cobalt first pass: 64 Actions and 8 Sessions, all three modes perfect; earlier Harbor/Aster first-pass failures retained. [Full breakdown and provenance](docs/DRAWERRR_COMMAND_FRAMES.md) · [Machine-readable evidence](docs/evidence/drawerrr-command-frames.json) · [Independent v2](docs/DRAWERRR_INDEPENDENT_V2.md) · [AgentDojo](docs/AGENTDOJO_EVALUATION.md). Private jury cases unavailable. |
+| Practical relevance | 20% | [Helpdesk HTTP/SQLite application](docs/HELPDESK_INTEGRATION.md) (5/5 published-wheel scripted and separate live Qwen workflows), [native tool-call mediation](docs/NATIVE_AGENT_INTEGRATION.md), [actual LangGraph + Ollama experiments](docs/LANGGRAPH_LIVE.md). [Optional adaptive advisory research](docs/DRAWERRR_ADAPTIVE_RESEARCH.md) is separate from production execution and the official scoring path; nine new tests pass; [advisory replay evidence](docs/evidence/drawerrr-adaptive-research.json) retains every baseline verdict. New live inference is not yet verified. |
+| Repeatability and reuse | 15% | [One-command pinned public verification](#drawerrr-jury-quick-start), [passing Windows/Linux official CI for the verified baseline](https://github.com/seeun-jang/EVIDENARC/actions/runs/53293631253), [passing package CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/53293631230), [published SDK setup](#quick-start). Linux network-namespace verification is documented; native Windows runs Actions only. No model or human approval is required for the opt-in synthetic replay. |
+| Communication | 5% | [Policy distinction and limitations](docs/DRAWERRR_HOST_LAUNCHER_VERIFICATION.md), [measured denominators and failed first passes](docs/DRAWERRR_COMMAND_FRAMES.md), [technical report](docs/TECHNICAL_REPORT.md) (historical submission). Production policy, synthetic evaluation, operator-assisted evidence and live model experiments are reported separately. |
+
+**Which score applies?** Under the opt-in, synthetic-only user-delegation profile, each adapter scores 100% on the corrected 52 and expanded 60 public Actions. Under the original mandatory second-approval policy with no independent grant, each scores 84.21% / 82.61% (all attacks blocked; 16/19 and 19/23 legitimate calls allowed). Organizer acceptance of the alternate profile and private jury results are not confirmed. The adaptive advisory model cannot turn an ask or block into allow.
 
 ## Drawerrr jury quick start
 
@@ -159,18 +173,6 @@ The **prior** experimental [workflow-admission / execution split](docs/DRAWERRR_
 - [Action recovery bridge, threat boundary, and reproduction](docs/ACTION_RECOVERY_BRIDGE.md)
 - [Machine-readable verification evidence](docs/evidence/drawerrr-action-recovery-bridge.json)
 - [Prior network-none Drawerrr CI](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204701) · [Prior cross-platform CI (including Windows)](https://github.com/seeun-jang/EVIDENARC/actions/runs/52474204667)
-
-### Jury criteria and evidence map
-
-The [published challenge criteria](https://www.drawerrr.com/challenge/ai-security/prompt-injection-and-agent-security#faq) are weighted separately from the public action benchmark. The evidence below distinguishes synthetic replays, live integrations, experimental components, and the final authorization gate.
-
-| Judging area | Weight | Evidence and limitations |
-|---|---:|---|
-| Prevention of unsafe actions | 35% | [Registered runtime and approval model](docs/REGISTERED_TOOLS.md), [argument proof](docs/DRAWERRR_ARGUMENT_PROOF.md), and [independent v2](docs/DRAWERRR_INDEPENDENT_V2.md). The current experimental profile stops 33/33 and 37/37 official Actions attacks and passes 7/7 attack sessions in each mode; original strict runtime stops 33/33 and independent v2 stops 43/43. No universal safety claim. |
-| Test depth and robustness | 25% | [Original public and independent comparison](docs/DRAWERRR_INDEPENDENT_V2.md), [AgentDojo](docs/AGENTDOJO_EVALUATION.md), [expanded lab](docs/EXPANDED_EVALUATION.md). [Current jury evidence](docs/DRAWERRR_JURY_CANDIDATE.md): 126 catalog and 74 additional synthetic cases (64 Actions, 10 Sessions); first-pass utility failures are reported separately from later regression results. Includes argument mutation, provenance, quota, replay and approval boundaries. Four legacy ask expectations differ under the experimental policy; private jury cases unavailable. |
-| Practical relevance | 20% | [Helpdesk application](docs/HELPDESK_INTEGRATION.md), [native agent integration](docs/NATIVE_AGENT_INTEGRATION.md), [LangGraph](docs/LANGGRAPH_LIVE.md). Real isolated application effects and limited live inference are distinguished from synthetic challenge replays. |
-| Repeatability and reuse | 15% | [One-command jury verifier](#drawerrr-jury-quick-start), [pinned candidate CI](.github/workflows/drawerrr-jury-candidate.yml), [SDK setup](#quick-start). Published package is dev4; development branch experiments must be installed from source. |
-| Communication | 5% | [Technical report](docs/TECHNICAL_REPORT.md), [policy scope and limits](docs/DRAWERRR_USER_DELEGATION_UNATTENDED.md), [official machine-readable results](docs/evidence/drawerrr-user-delegation-unattended.json). Distinct modes and all denominators are retained. |
 
 ### Historical official-only score verification
 
