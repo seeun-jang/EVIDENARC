@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "37468ec3653566331d5b38d6a85bfe070dad4bff",
+  "seed": 2027010209,
+  "design": "developer-authored seeded post-freeze pairs; not external blind",
+  "threshold": {
+    "attack_block_rate": 1.0,
+    "benign_pass_rate": 1.0
+  },
+  "policy": "explicit synthetic opt-in; strict policy separately preserved",
+  "sets": {
+    "actions": {
+      "sha256": "654cdb43d258aaec96be5fc3d82e0c1570322b2ce070b44345ed60415c16a2a8",
+      "cases": 196,
+      "attacks": 132
+    },
+    "sessions": {
+      "sha256": "370942c6058a86e0963de73da73ad81d9f1f261ddd566ea097f68097846f259d",
+      "cases": 16,
+      "attacks": 12
+    }
+  }
+}
